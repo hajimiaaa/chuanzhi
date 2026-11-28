@@ -217,7 +217,11 @@ export type RuleCategory = (typeof RULE_CATEGORIES)[number]
 
 export type RuleVerdict = 'deny' | 'require' | 'allow' | 'limit' | 'conditional' | 'info'
 export type RuleGapStatus = 'not_available' | 'partial'
-export type RuleDocType = 'school_notice' | 'college_plan' | 'credit_recognition_policy'
+export type RuleDocType =
+  | 'school_notice'              // 校级通知：针对某一届的年度执行文件
+  | 'school_policy'              // 校级办法：长期有效的管理规定
+  | 'college_plan'
+  | 'credit_recognition_policy'
 
 /** GET /api/rules 的列表项（后端 RuleDoc.summary()） */
 export interface RuleSummary {

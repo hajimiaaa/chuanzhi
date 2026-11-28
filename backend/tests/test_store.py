@@ -67,6 +67,33 @@ def test_rules_paths_not_empty():
     assert store.rules_paths()
 
 
+def test_every_rule_file_loads_and_keeps_provenance():
+    """data/rules/ 下**每一份**规则都必须能被模型加载，且溯源可倒推。
+
+    刻意不针对某一份文件写断言：每新增一份规则（如转专业管理办法），
+    它自动被这条测试覆盖。硬编码文件数量的测试会在加数据时变红——
+    那考的是"记得改测试"，不是"数据是好的"。
+    """
+    rules = store.load_rules()
+    assert rules, "data/rules/ 为空"
+
+    for rule in rules:
+        assert rule.provisions, f"{rule.id} 没有任何条款"
+        assert rule.data_status == "official", f"{rule.id} 的数据状态不是 official"
+        assert rule.source.generator.startswith("tools/"), f"{rule.id} 缺转换脚本"
+        assert rule.source.raw_file, f"{rule.id} 缺原文路径"
+        # 溯源要真的能倒推回仓库里的一个文件，而不是一句写在 JSON 里的漂亮话
+        assert (REPO_ROOT / rule.source.raw_file).is_file(), (
+            f"{rule.id} 的 raw_file 在仓库里不存在: {rule.source.raw_file}"
+        )
+
+    # 类别不许悄悄消失：每份文件里，八类问题要么有条款、要么有缺口
+    for rule in rules:
+        covered = {p.category for p in rule.provisions} | {g.category for g in rule.gaps}
+        missing = sorted(set(RULE_CATEGORIES) - covered)
+        assert not missing, f"{rule.id} 对这几类问题既没有条款也没有缺口: {missing}"
+
+
 def test_load_rule_keeps_provenance():
     rule = store.load_rule(RULE_ID)
     assert rule.data_status == "official"

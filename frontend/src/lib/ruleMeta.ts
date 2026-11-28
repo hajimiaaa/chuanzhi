@@ -11,11 +11,22 @@
  * 这条路径一路查下来的。
  */
 
-import type { Provision, RuleCategory, RuleGap, RuleGapStatus, RuleStats, RuleVerdict } from '@/api/types'
+import type { Provision, RuleCategory, RuleDocType, RuleGap, RuleGapStatus, RuleStats, RuleVerdict } from '@/api/types'
 import { RULE_CATEGORIES } from '@/api/types'
 import { VERDICT_COLOR } from './colors'
 
 export const RULE_CATEGORY_ORDER: readonly RuleCategory[] = RULE_CATEGORIES
+
+/**
+ * 文件种类的短名：多份规则共存时，切换器上放得下的那种长度。
+ * 完整标题挂在按钮的 title 上，鼠标悬停可见 —— 短名是排版需要，不是信息删减。
+ */
+export const RULE_DOC_KIND: Record<RuleDocType, string> = {
+  school_notice: '校级通知',
+  school_policy: '校级办法',
+  college_plan: '学院方案',
+  credit_recognition_policy: '认定办法',
+}
 
 /** 类别短名：芯片与分组标题用 */
 export const CATEGORY_LABEL: Record<RuleCategory, string> = {

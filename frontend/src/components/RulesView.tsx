@@ -20,6 +20,7 @@ import { useRuleDoc, useRuleList } from '@/hooks/useRules'
 import {
   CATEGORY_QUESTION,
   RULE_CATEGORY_ORDER,
+  RULE_DOC_KIND,
   categoriesWithoutProvisions,
   categoryLabel,
   gapByCategory,
@@ -29,9 +30,13 @@ import {
 export function RulesView() {
   const list = useRuleList()
   const [category, setCategory] = useState<RuleCategory | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
 
-  // 目前只有一份校级通知。未来 21 份学院方案进来时，这里换成选择器即可，接口不用改。
-  const ruleId = list.items[0]?.id ?? null
+  // 多份文件共存后的选择器。接口从一开始就返回 items 列表，所以这里只是兑现
+  // 当初留的那个口子，不需要动后端。
+  // 切换文件时**刻意保留 category**：同一类别在两份文件里对照着看，正是认知入口的用法
+  //（例如"分数门槛"在年度通知里 0 条、在管理办法里 2 条）。
+  const ruleId = selectedId ?? list.items[0]?.id ?? null
   const rule = useRuleDoc(ruleId, category)
   const doc = rule.doc
 
@@ -73,6 +78,22 @@ export function RulesView() {
   return (
     <div className={`shell__body ${rule.loading ? 'rules--loading' : ''}`}>
       <main className="shell__main">
+        {list.items.length > 1 && (
+          <div className="rules__docs" role="group" aria-label="切换规则文件">
+            {list.items.map((item) => (
+              <button
+                key={item.id}
+                className={`chip ${item.id === ruleId ? 'chip--active' : ''}`}
+                onClick={() => setSelectedId(item.id)}
+                title={`${item.title}｜${item.provision_count} 条条款，${item.gap_count} 处缺口`}
+              >
+                {RULE_DOC_KIND[item.doc_type]}
+                <span className="rules__count">{item.provision_count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         <header className="panel rules__header">
           <div className="rules__title-row">
             <h2 className="rules__title">{doc.title}</h2>

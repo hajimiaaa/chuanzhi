@@ -1051,6 +1051,15 @@
   gap: 6px;
 }
 
+/* 文件切换器：多份规则共存时才有。放在标题卡之上，因为「看哪份文件」
+   比「看哪一类条款」更高一层。 */
+.rules__docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
 .rules__count {
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);

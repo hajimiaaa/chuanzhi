@@ -39,8 +39,17 @@ sys.path.insert(0, str(REPO_ROOT / "backend"))
 from app.models import RULE_CATEGORIES, RuleDoc  # noqa: E402
 from app.store import DataError, load_rule_by_path  # noqa: E402
 
-CLAUSE_TOKEN = re.compile(r"[一二三四五六七八九十]+、|（[一二三四五六七八九十]+）|（\d+）|\d+\.")
+# 两种条号写法都要认：年度通知用「一、（一）」，管理办法用「第六条（三）」。
+CLAUSE_TOKEN = re.compile(
+    r"[一二三四五六七八九十]+、|第[一二三四五六七八九十]+条|（[一二三四五六七八九十]+）|（\d+）|\d+\."
+)
 WHITESPACE = re.compile(r"\s+")
+
+# 允许出现在 source.generator 里的脚本。加一份数据 = 加一个转换脚本。
+GENERATORS = {
+    "tools/build_rules_json.py",
+    "tools/build_transfer_rules_json.py",
+}
 
 
 def normalize(text: str) -> str:
@@ -75,7 +84,7 @@ def check_shape(path: Path, doc: RuleDoc) -> list[str]:
 def check_doc(doc: RuleDoc) -> list[str]:
     problems = []
 
-    if doc.source.generator != "tools/build_rules_json.py":
+    if doc.source.generator not in GENERATORS:
         problems.append(f"source.generator 不是本项目的转换脚本: {doc.source.generator!r}")
 
     flat, read_problems = read_source(doc)

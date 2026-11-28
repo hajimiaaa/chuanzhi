@@ -81,6 +81,16 @@ def test_unknown_doc_type_raises():
         RuleDoc.from_dict(payload(doc_type="随便编的类型"))
 
 
+def test_school_policy_is_a_valid_doc_type():
+    """校级办法与校级通知是两种不同的文件，模型必须能区分。
+
+    通知（school_notice）针对某一届，办法（school_policy）长期有效。
+    把管理办法标成通知，界面会把一份长期文件说成"年度执行"，这是会误导学生的错误。
+    """
+    doc = RuleDoc.from_dict(payload(doc_type="school_policy"))
+    assert doc.doc_type == "school_policy"
+
+
 def test_bad_data_status_raises():
     with pytest.raises(ModelError):
         RuleDoc.from_dict(payload(data_status="差不多是真的"))

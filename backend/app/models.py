@@ -45,7 +45,12 @@ PASS_MARK = 60.0
 # 规则条款按「学生想知道什么」分类，而不是按原文的章节顺序分类。
 # 认知入口要回答的问题正是这几类，缺哪一类、哪一类没数据，一眼可见。
 
-RULE_DOC_TYPES = ("school_notice", "college_plan", "credit_recognition_policy")
+RULE_DOC_TYPES = (
+    "school_notice",              # 校级通知：针对某一届的年度执行文件
+    "school_policy",              # 校级办法：长期有效的管理规定
+    "college_plan",
+    "credit_recognition_policy",
+)
 
 RULE_CATEGORIES = (
     "eligibility",          # 什么情形下可以转（含必须经谁批准）
