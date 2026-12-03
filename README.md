@@ -154,7 +154,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   │   ├── sse.py           SSE 帧格式与响应头（纯标准库）
 │   │   ├── schemas.py       API 请求模型（Pydantic 只出现在这一层与 main.py）
 │   │   └── main.py          FastAPI 入口
-│   ├── tests/               约束引擎、接口、流式、规则与补修单测（161 项）
+│   ├── tests/               约束引擎、接口、流式、规则与补修单测（165 项）
 │   ├── pytest.ini
 │   └── requirements.txt
 ├── frontend/                React 前端

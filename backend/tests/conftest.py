@@ -39,7 +39,8 @@ def slot(day, start, end, weeks=()):
     return TimeSlot(day=day, start_period=start, end_period=end, weeks=tuple(weeks))
 
 
-def course(code, name=None, credits=3, category="必修", prereqs=(), terms=(), slots=()):
+def course(code, name=None, credits=3, category="必修", prereqs=(), terms=(), slots=(),
+           elective=False):
     return Course(
         code=code,
         name=name or code,
@@ -48,6 +49,7 @@ def course(code, name=None, credits=3, category="必修", prereqs=(), terms=(), 
         prerequisites=tuple(prereqs),
         terms=tuple(terms),
         slots=tuple(slots),
+        elective=elective,
     )
 
 

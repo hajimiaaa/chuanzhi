@@ -146,3 +146,57 @@ def test_output_is_deterministic():
     first = plan_completion_order(program)
     second = plan_completion_order(program)
     assert first == second
+
+
+# ---------- 选修课是可选池，不是每门都修 ----------
+
+def test_electives_are_capped_at_the_required_credits():
+    """「专业选修至少选 9 学分」而池里有 5 门 × 3 学分时，只应排出 3 门。
+
+    真实培养方案就是这样：表里列 27 学分的选修课，要求却是 9 学分。
+    把整池排进四年会得出一个没人需要、也没人能做到的规划。
+    """
+    p = make_program(
+        [course("M1", credits=3, terms=[1])]
+        + [course(f"E{i}", credits=3, category="专业选修", terms=[i], elective=True)
+           for i in range(1, 6)],
+        [CreditRule("必修", 3), CreditRule("专业选修", 9)],
+        total_min=12.0,
+    )
+    codes = {i.course_code for i in plan_completion_order(p).items}
+    assert "M1" in codes
+    assert len([c for c in codes if c.startswith("E")]) == 3
+
+
+def test_electives_are_skipped_when_compulsory_already_covers_the_requirement():
+    p = make_program(
+        [course("M1", credits=9, terms=[1])]
+        + [course("E1", credits=3, category="必修", terms=[2], elective=True)],
+        [CreditRule("必修", 9)],
+        total_min=9.0,
+    )
+    codes = {i.course_code for i in plan_completion_order(p).items}
+    assert codes == {"M1"}
+
+
+def test_electives_prefer_earlier_terms():
+    """挑课时学期靠前的先选——否则会出现「第 8 学期才开的课被排到第 1 学期」。"""
+    p = make_program(
+        [course(f"E{i}", credits=3, category="专业选修", terms=[t], elective=True)
+         for i, t in ((1, 6), (2, 2), (3, 4))],
+        [CreditRule("专业选修", 3)],
+        total_min=3.0,
+    )
+    codes = {i.course_code for i in plan_completion_order(p).items}
+    assert codes == {"E2"}   # 第 2 学期那门
+
+
+def test_course_without_elective_flag_is_compulsory():
+    """缺省（老 JSON / 样例数据）一律按必修处理，行为与改动前一致。"""
+    p = make_program(
+        [course("A", credits=2, terms=[1]), course("B", credits=2, terms=[2])],
+        [CreditRule("必修", 4)],
+        total_min=4.0,
+    )
+    codes = {i.course_code for i in plan_completion_order(p).items}
+    assert codes == {"A", "B"}

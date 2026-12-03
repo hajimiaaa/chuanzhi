@@ -228,6 +228,10 @@ class Course:
     prerequisites: tuple[str, ...] = ()
     terms: tuple[int, ...] = ()
     slots: tuple[TimeSlot, ...] = ()
+    # 选修课是**可选池**：官方方案写「专业选修至少选 9 学分」，表里却可能列 27 学分。
+    # 必修课（False）全部要修；选修课（True）只需修够学分要求，不是每门都修。
+    # 缺省 False 让样例数据与旧 JSON 保持原语义（每门都算必修）。
+    elective: bool = False
 
     @classmethod
     def from_dict(cls, d: dict, where: str = "course") -> "Course":
@@ -246,6 +250,7 @@ class Course:
             prerequisites=tuple(str(p) for p in (d.get("prerequisites") or [])),
             terms=_sorted_terms(d.get("terms") or [], where),
             slots=tuple(TimeSlot.from_dict(s, f"{where} 的 slots") for s in slots),
+            elective=bool(d.get("elective") or False),
         )
 
     def to_dict(self) -> dict:
@@ -257,6 +262,7 @@ class Course:
             "prerequisites": list(self.prerequisites),
             "terms": list(self.terms),
             "slots": [s.to_dict() for s in self.slots],
+            "elective": self.elective,
         }
 
 

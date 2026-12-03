@@ -288,6 +288,40 @@ def _topological_order(active: dict, available: set):
     return order, stuck
 
 
+def _pick_electives(program: Program, by_code, active, done, blocked) -> list[str]:
+    """按各课程类别的最低学分要求，从选修池里挑够数量的课。
+
+    挑课顺序用「最早开课学期 + 课号」：学期靠前的先选，让候选课落在能上的学期，
+    避免出现「只剩第 8 学期才开的课，却被排到第 1 学期」这类假冲突。
+    返回被选中的课号；没被选中的仍留在课程库，前端会列在「未排入」里。
+    """
+    required = {r.category: r.min_credits for r in program.credit_rules}
+    picked: list[str] = []
+
+    for category, need in sorted(required.items()):
+        have = sum(c.credits for c in active.values() if c.category == category)
+        if have >= need:
+            continue
+        pool = sorted(
+            (
+                c for c in by_code.values()
+                if c.elective
+                and c.category == category
+                and c.code not in done
+                and c.code not in blocked
+                and c.code not in active
+            ),
+            key=lambda c: (c.terms[0] if c.terms else 99, c.code),
+        )
+        for course in pool:
+            if have >= need:
+                break
+            picked.append(course.code)
+            have += course.credits
+
+    return picked
+
+
 def plan_completion_order(program: Program, completed=(), max_credits_per_term=None) -> PlanSuggestion:
     by_code = program.by_code()
     done = {c.course_code for c in completed if c.passed}
@@ -306,7 +340,23 @@ def plan_completion_order(program: Program, completed=(), max_credits_per_term=N
                 blocked[code] = f"先修课「{prereq}」不在课程库中且未修读"
                 break
 
-    active = {c: by_code[c] for c in sorted(by_code) if c not in done and c not in blocked}
+    # 必修课全部排；选修课是可选池，只补到学分要求为止。
+    # 官方方案里「专业选修至少选 9 学分」而表里列了 27 学分——把整池排进四年
+    # 会得出一个学生根本不可能（也不需要）修完的规划。
+    active = {
+        c: by_code[c]
+        for c in sorted(by_code)
+        if c not in done and c not in blocked and not by_code[c].elective
+    }
+    chosen_elective = _pick_electives(program, by_code, active, done, blocked)
+    for code in chosen_elective:
+        active[code] = by_code[code]
+    if chosen_elective:
+        notes.append(
+            f"选修课按学分要求挑了 {len(chosen_elective)} 门排入；"
+            f"其余选修课仍在课程库里，可自行拖入"
+        )
+
     for code, reason in sorted(blocked.items()):
         unscheduled.append(code)
         notes.append(f"课程「{code}」无法排课：{reason}")

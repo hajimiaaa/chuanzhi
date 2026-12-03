@@ -172,6 +172,9 @@ def extract_courses(pdf_path: Path, pages: range) -> tuple[list[dict], list[str]
                         "credits": credits,
                         "category": to_category(category),
                         "source_category": category,
+                        # 官方方案里「选修」是可选池：要求 9 学分，表里可能列 27 学分。
+                        # 标记出来，规划器才不会把整池课都排进四年。
+                        "elective": "选修" in category,
                         "terms": parse_terms(cells[idx_map["term"]]),
                         "exam": cells[idx_map["exam"]],
                         "note": cells[idx_map["note"]],
@@ -259,7 +262,10 @@ def main() -> int:
         "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
         "total_terms": 8,
         "total_min_credits": total,
-        "max_credits_per_term": 0,
+        # 出处：《枣庄学院学分制管理办法》（2024）第九条——
+        # 「每学期学生选课学分最高不超过 30 学分（在校期间最后一学期除外），最低不低于 15 学分」。
+        # 这是校级硬规则，不取培养方案表，方案表里没有这个数。
+        "max_credits_per_term": 30,
         "credit_rules": rules,
         "courses": [
             {
@@ -267,7 +273,10 @@ def main() -> int:
                 "name": c["name"],
                 "credits": c["credits"],
                 "category": c["category"],
+                "elective": c["elective"],
                 "terms": c["terms"],
+                # 培养方案不列先修关系，这里刻意留空，不做推断
+                "prerequisites": [],
             }
             for c in courses
         ],

@@ -37,6 +37,11 @@ export interface Course {
   terms: number[]
   /** 样例培养方案里为空 —— 上课时段来自排课表，不是培养方案的字段 */
   slots: TimeSlot[]
+  /**
+   * 选修课 = 可选池（方案写「至少选 9 学分」，表里可能列 27 学分）。
+   * 缺省 false，把缺省当必修，与样例数据的历史语义一致。
+   */
+  elective?: boolean
 }
 
 export interface CreditRule {
