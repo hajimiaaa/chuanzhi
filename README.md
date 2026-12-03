@@ -171,12 +171,14 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   │   ├── 转专业管理办法-枣庄学院-2025.json   21 条 / 2 处缺口
 │   │   └── 转专业通知-枣庄学院-2024级.json     17 条 / 5 处缺口
 │   └── programs/            培养方案
-│       └── 样例-计算机科学与技术.json   ⚠️ 样例数据，课程与学分为演示用，待替换
+│       ├── 计算机科学与技术-云计算-2023级.json   ✅ 官方方案，81 门课
+│       └── 样例-计算机科学与技术.json            ⚠️ 样例数据（41 门，演示用）
 ├── tools/
 │   ├── export_prompts.py          开发过程留痕导出工具
 │   ├── build_majors_json.py       官方专业目录 xlsx → JSON（可复现的数据管道）
 │   ├── build_rules_json.py        转专业通知 txt → JSON（引用逐字回溯）
 │   ├── build_transfer_rules_json.py  转专业管理办法 txt → JSON（同上，另一条独立管道）
+│   ├── build_program_from_pdf.py  培养方案 PDF → JSON（⚠️ 唯一需要第三方库的脚本）
 │   ├── validate_programs_json.py  培养方案自检（纯标准库，可零依赖运行）
 │   ├── validate_rules_json.py     转专业规则自检（引用回溯 + 缺口反证，扫全目录）
 │   └── build_tech_pdf.py          技术文档 md → PDF（pandoc + 无头 Edge）
@@ -207,6 +209,19 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 这样分层是为了：**约束引擎与数据校验完全不依赖 web 栈**，因此
 `py -3.11 tools/validate_programs_json.py` 可以在不装 fastapi、不开 venv 的情况下跑通，
 形成一条独立的复现链。
+
+**唯一的例外是 `tools/build_program_from_pdf.py`**（培养方案 PDF → JSON）：
+表格的行列结构只能靠字符坐标还原，因此需要 `pdfplumber`。
+这只影响**重新生成**那一步；产出的 JSON 仍然由零依赖的校验脚本检查，
+所以评审"读产物、跑校验"不需要装任何东西。要重跑生成：
+
+```bash
+pip install pdfplumber
+py -3.11 tools/build_program_from_pdf.py \
+    --pdf "docs/调研原始材料/校方文件/培养方案-2023-信息科学与工程学院.pdf" \
+    --major "计算机科学与技术（云计算）" --pages 92-98 \
+    --out "data/programs/计算机科学与技术-云计算-2023级.json"
+```
 
 ---
 
