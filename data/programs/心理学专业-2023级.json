@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（心理与教育科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 147.0,
+  "total_min_credits": 145.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,11 +16,11 @@
     },
     {
       "category": "必修",
-      "min_credits": 85.0
+      "min_credits": 57.0
     },
     {
       "category": "专业选修",
-      "min_credits": 1.0
+      "min_credits": 27.0
     },
     {
       "category": "实践",
@@ -375,8 +375,8 @@
       "code": "N122101",
       "name": "普通心理学实验",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -386,8 +386,8 @@
       "code": "N122102",
       "name": "生理心理学实验",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -397,8 +397,8 @@
       "code": "N122103",
       "name": "音乐基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -408,8 +408,8 @@
       "code": "N122104",
       "name": "美术基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -419,8 +419,8 @@
       "code": "N122105",
       "name": "教师礼仪",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -430,8 +430,8 @@
       "code": "N122106",
       "name": "课程与教学论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -441,8 +441,8 @@
       "code": "N122107",
       "name": "感觉统合训练设计与指导",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -452,8 +452,8 @@
       "code": "N122108",
       "name": "临床心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -463,8 +463,8 @@
       "code": "N122109",
       "name": "认知心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -474,8 +474,8 @@
       "code": "N122110",
       "name": "中学生发展心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -485,8 +485,8 @@
       "code": "N122111",
       "name": "行为矫正技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -496,8 +496,8 @@
       "code": "N122112",
       "name": "学校心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -507,8 +507,8 @@
       "code": "N122113",
       "name": "家庭与社区教育",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -518,8 +518,8 @@
       "code": "N122114",
       "name": "中外教育史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -529,8 +529,8 @@
       "code": "N122115",
       "name": "特殊教育学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -540,8 +540,8 @@
       "code": "N122117",
       "name": "专业英语",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -551,8 +551,8 @@
       "code": "N122118",
       "name": "管理心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -562,8 +562,8 @@
       "code": "N122119",
       "name": "文化心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -573,8 +573,8 @@
       "code": "N122120",
       "name": "积极心理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -584,8 +584,8 @@
       "code": "N122121",
       "name": "心理学名著选读",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -595,8 +595,8 @@
       "code": "N122122",
       "name": "教育学名著选读",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -606,8 +606,8 @@
       "code": "N122123",
       "name": "心理科学新进展",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         8
       ],
@@ -617,8 +617,8 @@
       "code": "N122124",
       "name": "学术训练",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -628,8 +628,8 @@
       "code": "N122125",
       "name": "心理咨询技术专题",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -639,8 +639,8 @@
       "code": "N122126",
       "name": "箱庭疗法",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -650,8 +650,8 @@
       "code": "N122127",
       "name": "青少年心理健康教育",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

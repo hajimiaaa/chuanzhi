@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（传媒学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 120.0,
+  "total_min_credits": 151.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 14.0
+      "min_credits": 45.0
     },
     {
       "category": "实践",
@@ -375,8 +375,8 @@
       "code": "P132003",
       "name": "思维拓展训练",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -386,8 +386,8 @@
       "code": "K121004",
       "name": "中外美术史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -397,8 +397,8 @@
       "code": "P132004",
       "name": "精品动画赏析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -408,8 +408,8 @@
       "code": "P121208",
       "name": "数字媒体艺术概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -419,8 +419,8 @@
       "code": "P132102",
       "name": "二维动画软件（Ⅰ）",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -430,8 +430,8 @@
       "code": "P132005",
       "name": "三维建模",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -441,8 +441,8 @@
       "code": "P132006",
       "name": "三维材质贴图渲染技术",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -452,8 +452,8 @@
       "code": "P132001",
       "name": "动画声音设计",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -463,8 +463,8 @@
       "code": "P132007",
       "name": "三维角色绑定及动画",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -474,8 +474,8 @@
       "code": "P132008",
       "name": "三维特效动力学",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -485,8 +485,8 @@
       "code": "P132009",
       "name": "影片临摹",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -496,8 +496,8 @@
       "code": "P132105",
       "name": "动画后期编辑与合成",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -507,8 +507,8 @@
       "code": "P132106",
       "name": "二维动画软件（Ⅱ）",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -518,8 +518,8 @@
       "code": "P132013",
       "name": "漫画创作",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -529,8 +529,8 @@
       "code": "P132103",
       "name": "定格动画",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -540,8 +540,8 @@
       "code": "P132011",
       "name": "动画艺术创作1",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -551,8 +551,8 @@
       "code": "P132012",
       "name": "动画艺术创作2",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -562,8 +562,8 @@
       "code": "P152101",
       "name": "二维动画短片创作",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -573,8 +573,8 @@
       "code": "P152102",
       "name": "三维动画短片创作",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

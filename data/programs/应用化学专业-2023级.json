@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（化学化工与材料科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 137.0,
+  "total_min_credits": 150.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 10.0
+      "min_credits": 23.0
     },
     {
       "category": "实践",
@@ -360,8 +360,8 @@
       "code": "F132030",
       "name": "中级无机化学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -371,8 +371,8 @@
       "code": "F132135",
       "name": "绿色化学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -382,8 +382,8 @@
       "code": "F132031",
       "name": "有机波谱分析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -393,8 +393,8 @@
       "code": "F132045",
       "name": "化学分离方法",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -404,8 +404,8 @@
       "code": "F132040",
       "name": "工业分析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -415,8 +415,8 @@
       "code": "F162015",
       "name": "环境化学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -426,8 +426,8 @@
       "code": "F162002",
       "name": "化工仪表及自动化",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -437,8 +437,8 @@
       "code": "F132046",
       "name": "环境监测与分析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -448,8 +448,8 @@
       "code": "F132133",
       "name": "专业英语",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -459,8 +459,8 @@
       "code": "F132047",
       "name": "食品分析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -470,8 +470,8 @@
       "code": "F132050",
       "name": "分析检验的质量保证与计量认证",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -481,8 +481,8 @@
       "code": "F132076",
       "name": "药物分析与检测",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -492,8 +492,8 @@
       "code": "F132078",
       "name": "在线分析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -503,8 +503,8 @@
       "code": "F132079",
       "name": "精细化学品检验技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -514,8 +514,8 @@
       "code": "F132051",
       "name": "材料导论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -525,8 +525,8 @@
       "code": "F132016",
       "name": "生物化学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -536,8 +536,8 @@
       "code": "F132068",
       "name": "精细化学品合成实验",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -547,8 +547,8 @@
       "code": "F132082",
       "name": "有机合成路线设计",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -558,8 +558,8 @@
       "code": "F132011",
       "name": "精细化工工艺学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -569,8 +569,8 @@
       "code": "F162003",
       "name": "电子电工技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -580,8 +580,8 @@
       "code": "F132014",
       "name": "表面活性剂化学与应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -591,8 +591,8 @@
       "code": "F132083",
       "name": "精细化学品化学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -602,8 +602,8 @@
       "code": "F132130",
       "name": "化学反应工程",
       "credits": 3.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -613,8 +613,8 @@
       "code": "F132017",
       "name": "高分子化学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -624,8 +624,8 @@
       "code": "F132080",
       "name": "化工技术经济学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

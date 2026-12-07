@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（生命科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 133.5,
+  "total_min_credits": 152.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,11 +16,11 @@
     },
     {
       "category": "必修",
-      "min_credits": 52.5
+      "min_credits": 47.5
     },
     {
       "category": "专业选修",
-      "min_credits": 12.0
+      "min_credits": 35.5
     },
     {
       "category": "实践",
@@ -386,8 +386,8 @@
       "code": "G132003",
       "name": "文献检索与论文写作",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -397,8 +397,8 @@
       "code": "G132006",
       "name": "生物统计学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -408,8 +408,8 @@
       "code": "G132007",
       "name": "基因工程",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -419,8 +419,8 @@
       "code": "G132020",
       "name": "酶工程",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -430,8 +430,8 @@
       "code": "G132021",
       "name": "发酵工程",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -441,8 +441,8 @@
       "code": "G132040",
       "name": "植物生理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -452,8 +452,8 @@
       "code": "G132009",
       "name": "专业英语",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -463,8 +463,8 @@
       "code": "G132022",
       "name": "立体无土栽培技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -474,8 +474,8 @@
       "code": "G132023",
       "name": "植物营养技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -485,8 +485,8 @@
       "code": "G132024",
       "name": "植物病理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -496,8 +496,8 @@
       "code": "G132025",
       "name": "智能光合技术",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -507,8 +507,8 @@
       "code": "G132026",
       "name": "植物病虫害防治",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -518,8 +518,8 @@
       "code": "G132027",
       "name": "植物生产后期技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -529,8 +529,8 @@
       "code": "G132028",
       "name": "植物脱毒技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -540,8 +540,8 @@
       "code": "G132029",
       "name": "互联网+农业",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -551,8 +551,8 @@
       "code": "G132030",
       "name": "农业信息技术",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -562,8 +562,8 @@
       "code": "G132031",
       "name": "生物信息学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -573,8 +573,8 @@
       "code": "G132008",
       "name": "生化分离技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -584,8 +584,8 @@
       "code": "G132041",
       "name": "解剖生理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -595,8 +595,8 @@
       "code": "G132019",
       "name": "免疫学导论",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -606,8 +606,8 @@
       "code": "G132032",
       "name": "生物制品分析与检测",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -617,8 +617,8 @@
       "code": "G132033",
       "name": "生物制药工艺技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -628,8 +628,8 @@
       "code": "G132034",
       "name": "生物制品生产技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -639,8 +639,8 @@
       "code": "G132035",
       "name": "细胞毒理学",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -650,8 +650,8 @@
       "code": "G132036",
       "name": "生物制品标准与法规",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -661,8 +661,8 @@
       "code": "G132037",
       "name": "生物制品市场营销",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -672,8 +672,8 @@
       "code": "G132038",
       "name": "抗体工程",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -683,8 +683,8 @@
       "code": "G132039",
       "name": "生物技术制药",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

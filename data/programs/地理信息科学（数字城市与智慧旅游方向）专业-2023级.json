@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（旅游与资源环境学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 134.0,
+  "total_min_credits": 152.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 11.5
+      "min_credits": 29.5
     },
     {
       "category": "实践",
@@ -386,8 +386,8 @@
       "code": "H132101",
       "name": "大数据应用开发语言（Python）",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -397,8 +397,8 @@
       "code": "H132102",
       "name": "操作系统原理与应用（Linux）",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -408,8 +408,8 @@
       "code": "H132103",
       "name": "Java程序设计",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -419,8 +419,8 @@
       "code": "H132104",
       "name": "☆分布式数据库原理与应用",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -430,8 +430,8 @@
       "code": "H132105",
       "name": "☆数据仓库与挖掘技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -441,8 +441,8 @@
       "code": "H132106",
       "name": "数据库技术原理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -452,8 +452,8 @@
       "code": "H132107",
       "name": "大数据地理信息系统",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -463,8 +463,8 @@
       "code": "H132115",
       "name": "卫星导航定位原理与应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -474,8 +474,8 @@
       "code": "H132108",
       "name": "三维地图设计",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -485,8 +485,8 @@
       "code": "H132109",
       "name": "区域分析方法",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -496,8 +496,8 @@
       "code": "H132110",
       "name": "空间数据库",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -507,8 +507,8 @@
       "code": "H132111",
       "name": "土地测量与评价",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -518,8 +518,8 @@
       "code": "H132113",
       "name": "AutoCAD制图",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -529,8 +529,8 @@
       "code": "H132114",
       "name": "地理科学导论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],

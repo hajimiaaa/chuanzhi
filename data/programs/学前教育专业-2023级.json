@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（心理与教育科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 118.0,
+  "total_min_credits": 150.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,11 +16,11 @@
     },
     {
       "category": "必修",
-      "min_credits": 47.0
+      "min_credits": 63.0
     },
     {
       "category": "专业选修",
-      "min_credits": 21.0
+      "min_credits": 37.0
     },
     {
       "category": "实践",
@@ -298,8 +298,8 @@
       "code": "N122001",
       "name": "教师礼仪",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -309,8 +309,8 @@
       "code": "N122002",
       "name": "声乐",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -320,8 +320,8 @@
       "code": "N122003",
       "name": "绘本设计",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -331,8 +331,8 @@
       "code": "N122004",
       "name": "科学实验与科技制作",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -342,8 +342,8 @@
       "code": "N122005",
       "name": "书法",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -353,8 +353,8 @@
       "code": "N122006",
       "name": "课件制作",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -364,8 +364,8 @@
       "code": "N122007",
       "name": "中华优秀传统文化",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -375,8 +375,8 @@
       "code": "N122008",
       "name": "行为矫正技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -386,8 +386,8 @@
       "code": "N122009",
       "name": "儿童戏剧创编与表演",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -397,8 +397,8 @@
       "code": "N122010",
       "name": "学术训练",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -408,8 +408,8 @@
       "code": "N122011",
       "name": "手语",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

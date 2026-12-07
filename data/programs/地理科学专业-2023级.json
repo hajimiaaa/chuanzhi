@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（旅游与资源环境学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 150.0,
+  "total_min_credits": 156.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 4.0
+      "min_credits": 10.0
     },
     {
       "category": "实践",
@@ -463,8 +463,8 @@
       "code": "H132001",
       "name": "自然资源学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -474,8 +474,8 @@
       "code": "H132002",
       "name": "专业英语",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -485,8 +485,8 @@
       "code": "H132003",
       "name": "城市地理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -496,8 +496,8 @@
       "code": "H132004",
       "name": "第四纪研究进展",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -507,8 +507,8 @@
       "code": "H132005",
       "name": "旅游地理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -518,8 +518,8 @@
       "code": "H132006",
       "name": "环境科学概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -529,8 +529,8 @@
       "code": "H132007",
       "name": "灾害地理学",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -540,8 +540,8 @@
       "code": "H132008",
       "name": "基础生态学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -551,8 +551,8 @@
       "code": "H132009",
       "name": "资源生态学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -562,8 +562,8 @@
       "code": "H132011",
       "name": "自然保护与生态安全",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -573,8 +573,8 @@
       "code": "H132012",
       "name": "全球变化生态学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -584,8 +584,8 @@
       "code": "H132013",
       "name": "玉石学概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -595,8 +595,8 @@
       "code": "H132014",
       "name": "黄河流域生态系统概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -606,8 +606,8 @@
       "code": "H132015",
       "name": "黄河流域生态学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],

@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（化学化工与材料科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 134.0,
+  "total_min_credits": 155.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 11.0
+      "min_credits": 32.0
     },
     {
       "category": "实践",
@@ -354,8 +354,8 @@
       "code": "F132138",
       "name": "有机化学",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -365,8 +365,8 @@
       "code": "F132139",
       "name": "材料分析方法",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -376,8 +376,8 @@
       "code": "F132140",
       "name": "新能源材料概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -387,8 +387,8 @@
       "code": "F132143",
       "name": "材料综合实验",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -398,8 +398,8 @@
       "code": "F132144",
       "name": "材料专业实验",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -409,8 +409,8 @@
       "code": "F132146",
       "name": "先进材料制备技术",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -420,8 +420,8 @@
       "code": "F132148",
       "name": "电池原理与技术",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -431,8 +431,8 @@
       "code": "F132149",
       "name": "材料表面与界面",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -442,8 +442,8 @@
       "code": "F132142",
       "name": "专业英语",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -453,8 +453,8 @@
       "code": "F132141",
       "name": "材料加工成形",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -464,8 +464,8 @@
       "code": "F132145",
       "name": "现代分析测试技术及实验",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -475,8 +475,8 @@
       "code": "F132147",
       "name": "半导体物理与器件",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -486,8 +486,8 @@
       "code": "F132134",
       "name": "固体物理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -497,8 +497,8 @@
       "code": "F132017",
       "name": "高分子化学",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -508,8 +508,8 @@
       "code": "F132150",
       "name": "高分子物理",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -519,8 +519,8 @@
       "code": "F132152",
       "name": "高分子成型加工",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -530,8 +530,8 @@
       "code": "F132153",
       "name": "功能高分子材料",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -541,8 +541,8 @@
       "code": "F132135",
       "name": "聚合物改性",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

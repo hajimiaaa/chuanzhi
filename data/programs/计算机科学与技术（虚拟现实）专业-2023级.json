@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（信息科学与工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 125.0,
+  "total_min_credits": 150.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 11.0
+      "min_credits": 36.0
     },
     {
       "category": "实践",
@@ -342,8 +342,8 @@
       "code": "L131804",
       "name": "虚拟现实概论",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -353,8 +353,8 @@
       "code": "L132947",
       "name": "C#语言程序设计与开发",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -364,8 +364,8 @@
       "code": "L132948",
       "name": "虚拟现实基础模型设计",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -375,8 +375,8 @@
       "code": "L132908",
       "name": "虚拟现实引擎技术基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -386,8 +386,8 @@
       "code": "L132949",
       "name": "虚拟仿真平台建设应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -397,8 +397,8 @@
       "code": "L132070",
       "name": "增强现实技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -408,8 +408,8 @@
       "code": "L132260",
       "name": "虚拟现实场景与动画设计",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -419,8 +419,8 @@
       "code": "L132909",
       "name": "虚拟现实仿真交互程序设计",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -430,8 +430,8 @@
       "code": "L132930",
       "name": "虚拟现实高级技术应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -441,8 +441,8 @@
       "code": "L132950",
       "name": "虚拟现实面向对象编程",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -452,8 +452,8 @@
       "code": "L132951",
       "name": "虚拟现实产品策划与设计",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -463,8 +463,8 @@
       "code": "L132952",
       "name": "虚拟现实项目管理与应用",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -474,8 +474,8 @@
       "code": "L132953",
       "name": "虚拟现实VUE前端设计",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -485,8 +485,8 @@
       "code": "L132954",
       "name": "虚拟现实云识别设计与实现",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -496,8 +496,8 @@
       "code": "L132955",
       "name": "虚拟现实可视化数字媒体",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -507,8 +507,8 @@
       "code": "L132936",
       "name": "数字图像处理技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -518,8 +518,8 @@
       "code": "L1329",
       "name": "虚拟现实Lua",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -529,8 +529,8 @@
       "code": "L132939",
       "name": "虚拟现实多平台开发与框架结构",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -540,8 +540,8 @@
       "code": "L132940",
       "name": "虚拟现实技术与互联网",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -551,8 +551,8 @@
       "code": "L132941",
       "name": "虚拟现实自动化与运维",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -562,8 +562,8 @@
       "code": "L132942",
       "name": "Shader基础应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -573,8 +573,8 @@
       "code": "L132943",
       "name": "虚拟现实与运营开发",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -584,8 +584,8 @@
       "code": "L132944",
       "name": "虚拟现实数字可视化",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -595,8 +595,8 @@
       "code": "L132945",
       "name": "游戏策划",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -606,8 +606,8 @@
       "code": "L132946",
       "name": "游戏设计与制作",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],

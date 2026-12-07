@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（经济与管理学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 134.0,
+  "total_min_credits": 151.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 13.0
+      "min_credits": 30.0
     },
     {
       "category": "实践",
@@ -353,8 +353,8 @@
       "code": "M132001",
       "name": "社会科学研究与论文写作",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -364,8 +364,8 @@
       "code": "M132071",
       "name": "金融学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -375,8 +375,8 @@
       "code": "M132072",
       "name": "多元统计分析",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -386,8 +386,8 @@
       "code": "M132016",
       "name": "人力资源管理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -397,8 +397,8 @@
       "code": "M132041",
       "name": "国际贸易",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -408,8 +408,8 @@
       "code": "M132032",
       "name": "物流管理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -419,8 +419,8 @@
       "code": "M132015",
       "name": "广告设计与实务",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -430,8 +430,8 @@
       "code": "M132034",
       "name": "公共关系学",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -441,8 +441,8 @@
       "code": "M132057",
       "name": "营销策划",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -452,8 +452,8 @@
       "code": "M132045",
       "name": "企业战略与风险管理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -463,8 +463,8 @@
       "code": "M132046",
       "name": "投资学",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -474,8 +474,8 @@
       "code": "M132079",
       "name": "客户关系管理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -485,8 +485,8 @@
       "code": "M132037",
       "name": "营销策划",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

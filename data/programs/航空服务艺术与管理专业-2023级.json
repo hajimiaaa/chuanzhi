@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（音乐与舞蹈学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 129.0,
+  "total_min_credits": 150.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 4.0
+      "min_credits": 25.0
     },
     {
       "category": "实践",
@@ -394,8 +394,8 @@
       "code": "J132101-J132106",
       "name": "艺术实践1-6",
       "credits": 9.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1,
         2,
@@ -410,8 +410,8 @@
       "code": "J132117",
       "name": "职业形象塑造",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -421,8 +421,8 @@
       "code": "J132143",
       "name": "民航服务营销学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -432,8 +432,8 @@
       "code": "J132136",
       "name": "客舱英语口语",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -443,8 +443,8 @@
       "code": "J132122",
       "name": "航空服务管理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -454,8 +454,8 @@
       "code": "J132133",
       "name": "民航安全管理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -465,8 +465,8 @@
       "code": "J132114",
       "name": "艺术美学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -476,8 +476,8 @@
       "code": "J132137",
       "name": "基础韩国语",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -487,8 +487,8 @@
       "code": "J132105",
       "name": "旅游学概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -498,8 +498,8 @@
       "code": "J132108",
       "name": "陶笛与竖笛演奏",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -509,8 +509,8 @@
       "code": "J132115",
       "name": "东盟文化",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -520,8 +520,8 @@
       "code": "J132145",
       "name": "中国旅游地理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -531,8 +531,8 @@
       "code": "J132116",
       "name": "世界旅游地理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],

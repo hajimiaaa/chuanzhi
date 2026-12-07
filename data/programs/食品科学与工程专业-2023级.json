@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（食品科学与制药工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 175.0,
+  "total_min_credits": 157.5,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,11 +16,11 @@
     },
     {
       "category": "必修",
-      "min_credits": 101.0
+      "min_credits": 70.0
     },
     {
       "category": "专业选修",
-      "min_credits": 10.0
+      "min_credits": 23.5
     },
     {
       "category": "实践",
@@ -428,8 +428,8 @@
       "code": "U132001",
       "name": "肉制品加工技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -439,8 +439,8 @@
       "code": "U132002",
       "name": "石榴+果蔬贮藏加工技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -450,8 +450,8 @@
       "code": "U132003",
       "name": "食品发酵技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -461,8 +461,8 @@
       "code": "U132004",
       "name": "食品添加剂",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -472,8 +472,8 @@
       "code": "U132005",
       "name": "文献检索与论文写作",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -483,8 +483,8 @@
       "code": "U132006",
       "name": "实验设计与数据处理",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -494,8 +494,8 @@
       "code": "U132007",
       "name": "食品专业英语",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -505,8 +505,8 @@
       "code": "U132008",
       "name": "畜禽副产物利用技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -516,8 +516,8 @@
       "code": "U132009",
       "name": "软饮料加工技术",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -527,8 +527,8 @@
       "code": "U132010",
       "name": "功能食品学",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -538,8 +538,8 @@
       "code": "U132011",
       "name": "乳制品加工技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -549,8 +549,8 @@
       "code": "U132012",
       "name": "粮油食品加工技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -560,8 +560,8 @@
       "code": "U132013",
       "name": "天然产物提取技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -571,8 +571,8 @@
       "code": "U132014",
       "name": "仪器分析",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -582,8 +582,8 @@
       "code": "U132015",
       "name": "食品包装学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -593,8 +593,8 @@
       "code": "U132016",
       "name": "食品生物技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -604,8 +604,8 @@
       "code": "U132017",
       "name": "食品营销学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -615,8 +615,8 @@
       "code": "U132018",
       "name": "食品感官评定",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -626,8 +626,8 @@
       "code": "U132019",
       "name": "健康管理学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],

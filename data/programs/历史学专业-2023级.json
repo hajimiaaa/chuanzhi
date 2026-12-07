@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（马克思主义学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 130.5,
+  "total_min_credits": 154.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 10.0
+      "min_credits": 33.5
     },
     {
       "category": "实践",
@@ -342,8 +342,8 @@
       "code": "B132001",
       "name": "历史教师资格证考试专题",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -353,8 +353,8 @@
       "code": "B132002",
       "name": "课件制作",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -364,8 +364,8 @@
       "code": "B132003",
       "name": "教师技能训练",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -375,8 +375,8 @@
       "code": "B132004",
       "name": "中学历史教学相关史学理论问题",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -386,8 +386,8 @@
       "code": "B132005",
       "name": "世界古代文明研究导论",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -397,8 +397,8 @@
       "code": "B132006",
       "name": "世界史通论",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -408,8 +408,8 @@
       "code": "B132007",
       "name": "西方政治制度史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -419,8 +419,8 @@
       "code": "B132008",
       "name": "中国政治制度史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -430,8 +430,8 @@
       "code": "B132009",
       "name": "当代史学新潮",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -441,8 +441,8 @@
       "code": "B132010",
       "name": "中外关系史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -452,8 +452,8 @@
       "code": "B132011",
       "name": "国际关系史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -463,8 +463,8 @@
       "code": "B132012",
       "name": "中国经济史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -474,8 +474,8 @@
       "code": "B132013",
       "name": "中国社会史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -485,8 +485,8 @@
       "code": "B132014",
       "name": "历史专业英语",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -496,8 +496,8 @@
       "code": "B132015",
       "name": "西欧社会史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -507,8 +507,8 @@
       "code": "B132016",
       "name": "民俗学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -518,8 +518,8 @@
       "code": "B132017",
       "name": "西方文化史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -529,8 +529,8 @@
       "code": "B132018",
       "name": "中国思想史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -540,8 +540,8 @@
       "code": "B132019",
       "name": "中国教育史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -551,8 +551,8 @@
       "code": "B132020",
       "name": "中国文化史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -562,8 +562,8 @@
       "code": "B132021",
       "name": "中国科举考试史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -573,8 +573,8 @@
       "code": "B132022",
       "name": "博物馆学概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -584,8 +584,8 @@
       "code": "B132023",
       "name": "鲁南区域文化",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -595,8 +595,8 @@
       "code": "B132025",
       "name": "鲁南考古",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -606,8 +606,8 @@
       "code": "B132026",
       "name": "墨学研究",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -617,8 +617,8 @@
       "code": "B132024",
       "name": "考古学概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],

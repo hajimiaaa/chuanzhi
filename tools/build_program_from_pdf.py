@@ -40,7 +40,14 @@ COLS_12 = ["课程编号", "课程名称", "总学分", "总学时", "其中", "
            "建议修读学年", "开课学期", "周学时", "考核形式", "备注"]
 COLS_8 = ["课程编号", "课程名称", "总周数", "总学分", "建议修读学年", "开课学期", "周数", "备注"]
 
-CAT_HEAD = re.compile(r"^([一二三四五六七八九十]+、|\d+\.)\s*(.+)$")
+# 三种编号写法都要认：
+#   一、通识教育平台课程        （一级）
+#   （一）学科专业教育必修课    （二级，容易被漏！）
+#   1.学科基础课 17 学分        （三级）
+# 漏掉「（一）」这一种，整段「（二）专业方向选修课至少选 21 学分」就不会被识别，
+# 其下的课程会沿用上一个小节的类别——实测产品设计专业的 21 学分选修课
+# 因此全被当成必修，必修池虚高到 112.5（要求只有 48）。
+CAT_HEAD = re.compile(r"^([一二三四五六七八九十]+、|（[一二三四五六七八九十]+）|\d+\.)\s*(.+)$")
 YEAR_NUM = {"一": 1, "二": 2, "三": 3, "四": 4}
 
 # 官方方案的类别名（通识教育必修课 / 学科基础课 / 专业核心课 / 集中实践环节…）
@@ -81,17 +88,18 @@ def split_pages(spec: str) -> range:
 
 
 def page_lines(page) -> list[tuple[float, str]]:
-    """按 y 聚成行，返回 [(y, 该行文字)]，用于定位类别标题。"""
-    words = page.extract_words(use_text_flow=False, keep_blank_chars=False)
-    buckets: dict[int, list] = {}
-    for w in words:
-        key = round(w["top"] / 3)
-        buckets.setdefault(key, []).append(w)
-    lines = []
-    for key in sorted(buckets):
-        ws = sorted(buckets[key], key=lambda w: w["x0"])
-        lines.append((ws[0]["top"], "".join(w["text"] for w in ws)))
-    return lines
+    """按视觉行返回 [(y, 该行文字)]，用于定位类别标题。
+
+    必须用 pdfplumber 自己的 `extract_text_lines`：手工按词聚行时，
+    序号「1.」与标题「通识教育必修课40学分」的字号不同、基线差几个点，
+    会被拆成两行，导致正则匹配不到——于是只认出父类「通识教育平台课程」，
+    「选修课」的子类信息整个丢掉（这正是「必修超学分」的成因）。
+    """
+    try:
+        return [(ln["top"], ln["text"]) for ln in page.extract_text_lines()]
+    except Exception:                      # 老版本 pdfplumber 没有该方法
+        text = page.extract_text() or ""
+        return [(i * 10.0, line) for i, line in enumerate(text.split("\n"))]
 
 
 def extract_courses(pdf_path: Path, pages: range) -> tuple[list[dict], list[str], dict[str, float]]:

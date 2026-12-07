@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（数学与统计学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 140.0,
+  "total_min_credits": 148.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,11 +16,11 @@
     },
     {
       "category": "必修",
-      "min_credits": 66.0
+      "min_credits": 48.5
     },
     {
       "category": "专业选修",
-      "min_credits": 5.0
+      "min_credits": 30.5
     },
     {
       "category": "实践",
@@ -288,8 +288,8 @@
       "code": "D132101",
       "name": "会计学Accounting",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -299,8 +299,8 @@
       "code": "D132123",
       "name": "服务外包导论IntroductiontoServiceOutsourcing",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -310,8 +310,8 @@
       "code": "D132102",
       "name": "应用随机过程AppliedStochasticProcesses",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -321,8 +321,8 @@
       "code": "D132116",
       "name": "线性规划LinearProgramming",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -332,8 +332,8 @@
       "code": "D132118",
       "name": "数据库原理与应用PrincipleofDatabaseandApplication",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -343,8 +343,8 @@
       "code": "D132106",
       "name": "金融数学FinancialMathematics",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -354,8 +354,8 @@
       "code": "D132125",
       "name": "财务管理FinancialManagement",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -365,8 +365,8 @@
       "code": "D132126",
       "name": "金融企业经营学ManagementforFinancialEnterprises",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -376,8 +376,8 @@
       "code": "D132141",
       "name": "金融科技概论IntroductiontoFinTech",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -387,8 +387,8 @@
       "code": "D132110",
       "name": "国际金融学InternationalFinance",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -398,8 +398,8 @@
       "code": "D132114",
       "name": "统计学Statistics",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -409,8 +409,8 @@
       "code": "D132115",
       "name": "财务报表分析FinancialStatementAnalysis",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -420,8 +420,8 @@
       "code": "D132128",
       "name": "金融企业会计AccountingforFinancialEnterprises",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -431,8 +431,8 @@
       "code": "D132132",
       "name": "金融风险管理FinancialRiskManagement",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -442,8 +442,8 @@
       "code": "D132134",
       "name": "财政学PublicFinance",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -453,8 +453,8 @@
       "code": "D132133",
       "name": "政治经济学PoliticalEconomics",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -464,8 +464,8 @@
       "code": "D132142",
       "name": "金融英语FinanceEnglish",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -475,8 +475,8 @@
       "code": "D132129",
       "name": "Excel数据处理与财务分析DataprocessingandFinancialAnalysisinExcel",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -486,8 +486,8 @@
       "code": "D132161",
       "name": "金融外包职业素养ProfessionalQualityforFinancialOutsourcing",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -497,8 +497,8 @@
       "code": "Z041001",
       "name": "职业生涯与发展规划CareerDevelopmentandPlanning",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -508,8 +508,8 @@
       "code": "Z041002",
       "name": "就业指导CareersGuidance",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -519,8 +519,8 @@
       "code": "D161101",
       "name": "C语言程序设计Cprogramming",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -530,8 +530,8 @@
       "code": "D161103",
       "name": "金融数据分析FinancialDataAnalysis",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

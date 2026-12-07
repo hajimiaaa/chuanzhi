@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（美术与艺术设计学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 130.0,
+  "total_min_credits": 151.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 6.0
+      "min_credits": 27.0
     },
     {
       "category": "实践",
@@ -353,8 +353,8 @@
       "code": "K132501",
       "name": "产品界面设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -364,8 +364,8 @@
       "code": "K132502",
       "name": "首饰设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -375,8 +375,8 @@
       "code": "K132503",
       "name": "仿生设计",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -386,8 +386,8 @@
       "code": "K132504",
       "name": "系统创新设计",
       "credits": 4.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -397,8 +397,8 @@
       "code": "K132505",
       "name": "时尚饰品专题",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -408,8 +408,8 @@
       "code": "K132506",
       "name": "概念产品设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -419,8 +419,8 @@
       "code": "K132507",
       "name": "陶瓷产品设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -430,8 +430,8 @@
       "code": "K132508",
       "name": "视觉设计基础",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -441,8 +441,8 @@
       "code": "K132509",
       "name": "厨卫产品设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -452,8 +452,8 @@
       "code": "K132510",
       "name": "专题产品设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -463,8 +463,8 @@
       "code": "K132511",
       "name": "专业速写",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -474,8 +474,8 @@
       "code": "K132512",
       "name": "中外服装史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -485,8 +485,8 @@
       "code": "K132513",
       "name": "服装画表现技法",
       "credits": 4.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -496,8 +496,8 @@
       "code": "K132514",
       "name": "服装图案与色彩",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -507,8 +507,8 @@
       "code": "K132515",
       "name": "电脑服装画表现",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -518,8 +518,8 @@
       "code": "K132516",
       "name": "女装结构与工艺",
       "credits": 4.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -529,8 +529,8 @@
       "code": "K132517",
       "name": "服装款式设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -540,8 +540,8 @@
       "code": "K132518",
       "name": "品牌与名师作品分析",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -551,8 +551,8 @@
       "code": "K132519",
       "name": "包装设计",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

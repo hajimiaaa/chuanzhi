@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（生命科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 143.0,
+  "total_min_credits": 162.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 8.0
+      "min_credits": 27.0
     },
     {
       "category": "实践",
@@ -430,8 +430,8 @@
       "code": "G132001",
       "name": "生命科学发展史",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -441,8 +441,8 @@
       "code": "G132002",
       "name": "生物实验安全知识",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1
       ],
@@ -452,8 +452,8 @@
       "code": "G132003",
       "name": "文献检索与论文写作",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -463,8 +463,8 @@
       "code": "G132004",
       "name": "现代生物技术概论",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -474,8 +474,8 @@
       "code": "G132005",
       "name": "现代生物学研究进展",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -485,8 +485,8 @@
       "code": "G132006",
       "name": "生物统计学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -496,8 +496,8 @@
       "code": "G132007",
       "name": "生物绘图与标本制作技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -507,8 +507,8 @@
       "code": "G132008",
       "name": "保护生物学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -518,8 +518,8 @@
       "code": "G132009",
       "name": "专业英语",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -529,8 +529,8 @@
       "code": "G132010",
       "name": "生物进化论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -540,8 +540,8 @@
       "code": "G132011",
       "name": "发育生物学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -551,8 +551,8 @@
       "code": "G132012",
       "name": "神经生物学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -562,8 +562,8 @@
       "code": "G132013",
       "name": "免疫学导论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -573,8 +573,8 @@
       "code": "G132014",
       "name": "生物教育科研方法",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -584,8 +584,8 @@
       "code": "G132015",
       "name": "生物课件制作与应用",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -595,8 +595,8 @@
       "code": "G132016",
       "name": "中学生物学实验教学研究",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -606,8 +606,8 @@
       "code": "G132017",
       "name": "中学生物学课程标准与教材分析",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -617,8 +617,8 @@
       "code": "G132018",
       "name": "生物微格教学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],

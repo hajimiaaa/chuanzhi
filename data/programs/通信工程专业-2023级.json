@@ -7,20 +7,24 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（光电工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 68.5,
+  "total_min_credits": 151.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
       "category": "通识",
-      "min_credits": 10.0
+      "min_credits": 41.0
     },
     {
       "category": "必修",
-      "min_credits": 20.5
+      "min_credits": 66.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 23.0
     },
     {
       "category": "实践",
-      "min_credits": 38.0
+      "min_credits": 21.0
     }
   ],
   "courses": [
@@ -382,8 +386,8 @@
       "code": "E132413",
       "name": "数据结构",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -393,8 +397,8 @@
       "code": "E132410",
       "name": "光通信技术基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -404,8 +408,8 @@
       "code": "E132412",
       "name": "光电子技术",
       "credits": 3.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -415,8 +419,8 @@
       "code": "E132414",
       "name": "EDA技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -426,8 +430,8 @@
       "code": "E132415",
       "name": "单片机原理及应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -437,8 +441,8 @@
       "code": "E132411",
       "name": "光纤通信原理",
       "credits": 3.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -448,8 +452,8 @@
       "code": "E132416",
       "name": "光纤传感与测量技术",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -459,8 +463,8 @@
       "code": "E132417",
       "name": "DSP技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -470,8 +474,8 @@
       "code": "E132418",
       "name": "专业英语a",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -481,8 +485,8 @@
       "code": "E132419",
       "name": "光电子器件与集成技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -492,8 +496,8 @@
       "code": "E132420",
       "name": "电子测量技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -503,8 +507,8 @@
       "code": "E132433",
       "name": "计算机操作系统",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -514,8 +518,8 @@
       "code": "E132434",
       "name": "通信网基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -525,8 +529,8 @@
       "code": "E132439",
       "name": "微波与天线",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -536,8 +540,8 @@
       "code": "E132430",
       "name": "无线通信基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -547,8 +551,8 @@
       "code": "E132431",
       "name": "数据通信与计算机网络",
       "credits": 3.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -558,8 +562,8 @@
       "code": "E132432",
       "name": "现代移动通信技术",
       "credits": 3.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -569,8 +573,8 @@
       "code": "E132436",
       "name": "专业英语b",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -580,8 +584,8 @@
       "code": "E132437",
       "name": "现代交换技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -591,8 +595,8 @@
       "code": "E132438",
       "name": "5G技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -602,8 +606,8 @@
       "code": "E132440",
       "name": "信息论与编码",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -657,8 +661,8 @@
       "code": "E162101",
       "name": "网页设计基础",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -668,8 +672,8 @@
       "code": "E162102",
       "name": "微机原理及接口技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -679,8 +683,8 @@
       "code": "E162103",
       "name": "手机应用程序设计",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -734,8 +738,8 @@
       "code": "E142402",
       "name": "金工实习",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -745,8 +749,8 @@
       "code": "E142403",
       "name": "创业训练",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         7
       ],
@@ -756,8 +760,8 @@
       "code": "E142404",
       "name": "学科科技竞赛",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [],
       "prerequisites": []
     },
@@ -765,8 +769,8 @@
       "code": "E142405",
       "name": "电子技术实践与创新",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -841,7 +845,7 @@
       "name": "通信网络综合实践",
       "credits": 2.0,
       "category": "实践",
-      "elective": false,
+      "elective": true,
       "terms": [
         5
       ],
@@ -852,7 +856,7 @@
       "name": "单片机课程设计",
       "credits": 2.0,
       "category": "实践",
-      "elective": false,
+      "elective": true,
       "terms": [
         5
       ],
@@ -863,7 +867,7 @@
       "name": "FPGA课程设计",
       "credits": 2.0,
       "category": "实践",
-      "elective": false,
+      "elective": true,
       "terms": [
         5
       ],
@@ -874,7 +878,7 @@
       "name": "电子工艺实训",
       "credits": 32.0,
       "category": "实践",
-      "elective": false,
+      "elective": true,
       "terms": [
         2
       ],

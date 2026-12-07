@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（化学化工与材料科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 125.5,
+  "total_min_credits": 161.5,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "category": "必修",
-      "min_credits": 44.5
+      "min_credits": 80.5
     },
     {
       "category": "实践",
@@ -185,7 +185,7 @@
       "name": "★工程评价与项目管理EngineeringAssessmentandProjectManagement",
       "credits": 1.0,
       "category": "通识",
-      "elective": false,
+      "elective": true,
       "terms": [
         6
       ],
@@ -196,7 +196,7 @@
       "name": "★化工前沿讲座ChemicalIndustryFrontierLecture",
       "credits": 0.5,
       "category": "通识",
-      "elective": false,
+      "elective": true,
       "terms": [
         1
       ],
@@ -207,7 +207,7 @@
       "name": "★化工安全与环保ChemicalSafetyandEnvironmentalProtection",
       "credits": 2.0,
       "category": "通识",
-      "elective": false,
+      "elective": true,
       "terms": [
         3
       ],
@@ -218,7 +218,7 @@
       "name": "★计算机在化工中的应用ApplicationofComputerinChemicalEngineering",
       "credits": 1.5,
       "category": "通识",
-      "elective": false,
+      "elective": true,
       "terms": [
         5
       ],
@@ -229,7 +229,7 @@
       "name": "★专业英语SpecialityEnglish",
       "credits": 1.0,
       "category": "通识",
-      "elective": false,
+      "elective": true,
       "terms": [
         5
       ],

@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（信息科学与工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 123.0,
+  "total_min_credits": 144.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "category": "专业选修",
-      "min_credits": 4.0
+      "min_credits": 25.0
     },
     {
       "category": "实践",
@@ -331,8 +331,8 @@
       "code": "V132001",
       "name": "深度学习",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -342,8 +342,8 @@
       "code": "V132002",
       "name": "人工智能技术与应用",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -353,8 +353,8 @@
       "code": "V132003",
       "name": "HadoopMahout技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -364,8 +364,8 @@
       "code": "V132004",
       "name": "数据可视化技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -375,8 +375,8 @@
       "code": "V132309",
       "name": "数据库原理☆与应用",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -386,8 +386,8 @@
       "code": "V132006",
       "name": "离线分析",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -397,8 +397,8 @@
       "code": "V132008",
       "name": "Java框架技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -408,8 +408,8 @@
       "code": "V132304",
       "name": "☆Python语言程序设计",
       "credits": 1.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -419,8 +419,8 @@
       "code": "V132009",
       "name": "数据采集技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -430,8 +430,8 @@
       "code": "V132011",
       "name": "机器学习",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -441,8 +441,8 @@
       "code": "V132012",
       "name": "大数据Web开发框架",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -452,8 +452,8 @@
       "code": "V131305",
       "name": "数据导入与预处理应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -463,8 +463,8 @@
       "code": "V132014",
       "name": "Nosql数据库应用技术",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -474,8 +474,8 @@
       "code": "V132216",
       "name": "科学计算方法",
       "credits": 4.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -485,8 +485,8 @@
       "code": "V132217",
       "name": "操作系统应用实践",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -496,8 +496,8 @@
       "code": "V132218",
       "name": "数据算法分析",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -507,8 +507,8 @@
       "code": "V132128",
       "name": "自然语言处理",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -518,8 +518,8 @@
       "code": "V132126",
       "name": "虚拟化与云计算",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -529,8 +529,8 @@
       "code": "V131092",
       "name": "机器人技术基础",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -540,8 +540,8 @@
       "code": "V132154",
       "name": "智能机器人原理与技术",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -551,8 +551,8 @@
       "code": "V132134",
       "name": "大数据技Spark术与应用",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -562,8 +562,8 @@
       "code": "V132125",
       "name": "数字图像处理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -573,8 +573,8 @@
       "code": "V132127",
       "name": "语音信号处理",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -584,8 +584,8 @@
       "code": "V132005",
       "name": "JavaWeb编程技术",
       "credits": 2.5,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -595,8 +595,8 @@
       "code": "V131119",
       "name": "机器学习与☆模式识别",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -606,8 +606,8 @@
       "code": "V131121",
       "name": "深度学习☆",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         4
       ],
@@ -617,8 +617,8 @@
       "code": "V132129",
       "name": "高级神经网络",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],

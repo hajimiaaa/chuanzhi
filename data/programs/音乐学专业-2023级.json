@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（音乐与舞蹈学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 158.0,
+  "total_min_credits": 151.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,11 +16,11 @@
     },
     {
       "category": "必修",
-      "min_credits": 81.5
+      "min_credits": 57.5
     },
     {
       "category": "专业选修",
-      "min_credits": 6.5
+      "min_credits": 23.5
     },
     {
       "category": "实践",
@@ -324,8 +324,8 @@
       "code": "J132011-J132016",
       "name": "艺术实践1-6",
       "credits": 9.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         1,
         2,
@@ -340,8 +340,8 @@
       "code": "J132032",
       "name": "艺术概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         2
       ],
@@ -351,8 +351,8 @@
       "code": "J132001",
       "name": "音乐鉴赏",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         3
       ],
@@ -362,8 +362,8 @@
       "code": "J132002-J132004",
       "name": "钢琴5-7",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [],
       "prerequisites": []
     },
@@ -371,8 +371,8 @@
       "code": "J132005-J132007",
       "name": "声乐5-7",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [],
       "prerequisites": []
     },
@@ -380,8 +380,8 @@
       "code": "J132008-J132010",
       "name": "器乐5-7",
       "credits": 3.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [],
       "prerequisites": []
     },
@@ -389,8 +389,8 @@
       "code": "J132020",
       "name": "音乐美学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -400,8 +400,8 @@
       "code": "J132017",
       "name": "曲式与作品分析1",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -411,8 +411,8 @@
       "code": "J132018",
       "name": "曲式与作品分析2",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -422,8 +422,8 @@
       "code": "J132019",
       "name": "和声学",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -433,8 +433,8 @@
       "code": "J132021",
       "name": "民族音乐学概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         5
       ],
@@ -444,8 +444,8 @@
       "code": "J132022",
       "name": "音乐论文写作",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -455,8 +455,8 @@
       "code": "J132023",
       "name": "外国音乐概论",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -466,8 +466,8 @@
       "code": "J132024",
       "name": "竖笛、陶笛演奏",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -477,8 +477,8 @@
       "code": "J132025",
       "name": "配器法",
       "credits": 1.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         6
       ],
@@ -488,8 +488,8 @@
       "code": "J132030",
       "name": "复调",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         8
       ],
@@ -499,8 +499,8 @@
       "code": "J132031",
       "name": "二十世纪西方音乐",
       "credits": 2.0,
-      "category": "必修",
-      "elective": false,
+      "category": "专业选修",
+      "elective": true,
       "terms": [
         8
       ],
