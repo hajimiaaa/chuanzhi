@@ -1,0 +1,66 @@
+# 课径 CoursePath —— 持续集成
+#
+# 这台机器只做三件事，但三件都是"人不一定记得跑"的：
+#   1. 零依赖校验（故意放在装依赖**之前**，顺带证明那条独立复现链是真的）
+#   2. 文档数字一致性（本项目两次留过过期数字：67 passed、遗留的 9 个接口）
+#   3. 后端单测 + 前端 typecheck/单测
+#
+# 不做的：端到端 UI 测试、部署。前者没有稳定的无头浏览器方案，
+# 后者需要账号与域名，不适合放在公开仓库的 CI 里。
+
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  data-and-backend:
+    name: 数据校验 + 后端
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 这一步**不装任何依赖**。三条都只 import 标准库，
+      # 所以它同时验证了"评委不装 fastapi 也能跑通复现链"这句话。
+      - name: 零依赖数据校验
+        run: |
+          python tools/validate_programs_json.py
+          python tools/validate_rules_json.py
+          python tools/check_doc_consistency.py
+
+      - name: 安装后端依赖
+        run: pip install -r backend/requirements.txt
+
+      - name: 后端单测
+        working-directory: backend
+        run: python -m pytest -q
+
+  frontend:
+    name: 前端
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 安装依赖
+        working-directory: frontend
+        run: npm ci
+
+      - name: 类型检查
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: 单测
+        working-directory: frontend
+        run: npm test

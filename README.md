@@ -1,5 +1,7 @@
 # 课径 CoursePath
 
+[![CI](https://github.com/hajimiaaa/chuanzhi/actions/workflows/ci.yml/badge.svg)](https://github.com/hajimiaaa/chuanzhi/actions/workflows/ci.yml)
+
 > 把大学四年的培养方案，从一张看不懂的 PDF，变成一张能拖拽调整、实时算学分、自动查冲突的交互式路径图。
 
 **参赛作品** — 第九届传智杯 · 全国高校 Vibe Coding 开发挑战赛 · B 组（个人赛）
@@ -248,6 +250,23 @@ py -3.11 tools/build_program_from_pdf.py \
 > SQLite 顺延至「需要保存用户自己编辑的规划」时引入——在那之前引入只是多一层目前用不上的复杂度。
 
 ---
+
+## 持续集成
+
+每次 push 自动跑（`.github/workflows/ci.yml`）：
+
+| 步骤 | 内容 |
+|---|---|
+| 零依赖数据校验 | 三个脚本：培养方案、转专业规则、文档数字一致性 |
+| 后端 | 165 项单测 |
+| 前端 | typecheck + 82 项单测 |
+
+**零依赖那一步刻意排在 `pip install` 之前**——它同时证明了
+「评委不装 fastapi、不开 venv 也能跑通这条复现链」这句话不是修辞。
+
+文档数字一致性检查是后补的：这个项目两次在定稿里留过过期数字
+（技术文档写「67 passed」而实际 82；改 165 时漏掉一处 159）。
+机器一眼能查的事，不该靠人每次重扫。
 
 ## 开发过程留痕
 
