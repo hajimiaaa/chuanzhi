@@ -1,0 +1,994 @@
+{
+  "id": "舞蹈表演专业-2023",
+  "name": "舞蹈表演专业",
+  "college": "体育学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（体育学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 143.0,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 37.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 72.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 5.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 29.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111014",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111001",
+      "name": "大学语文",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121005",
+      "name": "☆艺术概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121006",
+      "name": "音乐基础理论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121090",
+      "name": "☆舞蹈解剖学",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121010",
+      "name": "☆运动生理学",
+      "credits": 4.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121094",
+      "name": "☆舞蹈艺术概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121021",
+      "name": "体育保健学",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121008",
+      "name": "☆中外舞蹈史",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121011",
+      "name": "学校体育学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121022",
+      "name": "体育绘图",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121091",
+      "name": "舞蹈心理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I121082",
+      "name": "☆运动训练学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131093",
+      "name": "健美操基础理论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131070-I131071",
+      "name": "☆大众健美操1-2",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1,
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131076-I131077",
+      "name": "☆竞技健美操1-2",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1,
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131072-I131075",
+      "name": "☆大众健美操3-6",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131078-I131081",
+      "name": "☆竞技健美操3-6",
+      "credits": 6.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131030",
+      "name": "☆芭蕾舞基础训练",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131083",
+      "name": "基本体操",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I13105-I131055",
+      "name": "☆啦啦操1-2",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "I141023",
+      "name": "体育科学研究方法",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131056",
+      "name": "☆体育舞蹈",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131036",
+      "name": "瑜伽",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131066",
+      "name": "排舞",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131039",
+      "name": "团体操创编",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131091",
+      "name": "舞蹈编导",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132032",
+      "name": "街舞",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132043",
+      "name": "古典舞",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132044",
+      "name": "现代舞基础训练",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132034",
+      "name": "爵士舞",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132042",
+      "name": "搏击操",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132041",
+      "name": "健身秧歌",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132037",
+      "name": "轻器械健身操",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132061",
+      "name": "有氧舞蹈",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132051",
+      "name": "艺术体操",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132052",
+      "name": "民族民间舞",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132053",
+      "name": "田径",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132054",
+      "name": "武术",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132055",
+      "name": "羽毛球",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132056",
+      "name": "篮球",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132060",
+      "name": "排球",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132058",
+      "name": "形体健美",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I132059",
+      "name": "足球",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I161001",
+      "name": "大众健身流行课程1-动感单车",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I161002",
+      "name": "大众健身流行课程2-轻器械球操",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I161003",
+      "name": "大众健身流行课程3-普拉提",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I161004",
+      "name": "大众健身流行课程4-肚皮舞",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I161006",
+      "name": "推拿按摩",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I161007",
+      "name": "体育教学技能",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I162001",
+      "name": "社会体育指导员培训",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I162002",
+      "name": "健身教练员培训",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I162003",
+      "name": "体育舞蹈裁判培训与实践",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I162004",
+      "name": "健美操裁判培训与实践",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I141006",
+      "name": "艺术实践1",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I141007",
+      "name": "艺术实践2",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I141005",
+      "name": "音乐制作",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I141021",
+      "name": "体育市场营销",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I141008",
+      "name": "艺术实践3",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I131040",
+      "name": "化妆",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I142021",
+      "name": "体育产业导论",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I142022",
+      "name": "体育场馆经营与管理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I142023",
+      "name": "健身俱乐部经营管理",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I142024",
+      "name": "创新创业指导",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051001",
+      "name": "军事技能训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I151004",
+      "name": "专业实习",
+      "credits": 10.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I152009",
+      "name": "健美操教学实践",
+      "credits": 4.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I152008",
+      "name": "艺术实践4",
+      "credits": 5.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I152011",
+      "name": "舞蹈采风",
+      "credits": 5.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    }
+  ]
+}

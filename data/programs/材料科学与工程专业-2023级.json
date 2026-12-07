@@ -1,0 +1,871 @@
+{
+  "id": "材料科学与工程专业-2023",
+  "name": "材料科学与工程专业",
+  "college": "化学化工与材料科学学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（化学化工与材料科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 134.0,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 41.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 58.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 11.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 24.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111014",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I111001-I111004",
+      "name": "大学体育1-4",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111001",
+      "name": "大学语文",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121003/D121004",
+      "name": "高等数学B1-B2",
+      "credits": 10.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1,
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121034",
+      "name": "大学化学",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121035",
+      "name": "大学化学实验",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121020",
+      "name": "AutoCAD与工程制图A",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121016",
+      "name": "大学物理",
+      "credits": 4.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121036",
+      "name": "程序设计",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121010",
+      "name": "线性代数B",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121014",
+      "name": "概率论与数理统计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131043",
+      "name": "☆工程力学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131044",
+      "name": "☆物理化学",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131045",
+      "name": "物理化学实验",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131046",
+      "name": "☆材料科学与工程基础",
+      "credits": 6.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131047",
+      "name": "材料基础实验",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131048",
+      "name": "☆材料性能学",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132138",
+      "name": "有机化学",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132139",
+      "name": "材料分析方法",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132140",
+      "name": "新能源材料概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132143",
+      "name": "材料综合实验",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132144",
+      "name": "材料专业实验",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132146",
+      "name": "先进材料制备技术",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132148",
+      "name": "电池原理与技术",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132149",
+      "name": "材料表面与界面",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132142",
+      "name": "专业英语",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132141",
+      "name": "材料加工成形",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132145",
+      "name": "现代分析测试技术及实验",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132147",
+      "name": "半导体物理与器件",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132134",
+      "name": "固体物理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132017",
+      "name": "高分子化学",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132150",
+      "name": "高分子物理",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132152",
+      "name": "高分子成型加工",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132153",
+      "name": "功能高分子材料",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132135",
+      "name": "聚合物改性",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F161005",
+      "name": "电子电工技术",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F161006",
+      "name": "机械设计基础",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F161003",
+      "name": "实验室安全及管理",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162008",
+      "name": "多元化沟通",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162007",
+      "name": "商业头脑和项目管理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162019",
+      "name": "金相技能培训",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162009",
+      "name": "综合顶点课程",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162020",
+      "name": "热处理技能培训",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132123",
+      "name": "文献检索与科技论文写作",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042045",
+      "name": "创新和解决问题",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042010",
+      "name": "工程项目管理",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F161008",
+      "name": "工程伦理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042021",
+      "name": "明辨性思维",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042022",
+      "name": "绿色公民",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042005",
+      "name": "行业现状与发展前景调研",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051001",
+      "name": "军事技能训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151001",
+      "name": "认识实习",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151002",
+      "name": "金工实习",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151008",
+      "name": "专业实习",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152020",
+      "name": "AutoCAD与工程制图A课程设计",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152021",
+      "name": "材料性能学课程设计",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152022",
+      "name": "新能源材料综合课程设计",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152023",
+      "name": "高分子材料综合课程设计",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    }
+  ]
+}

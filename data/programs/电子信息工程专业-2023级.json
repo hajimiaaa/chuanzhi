@@ -1,0 +1,837 @@
+{
+  "id": "电子信息工程专业-2023",
+  "name": "电子信息工程专业",
+  "college": "光电工程学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（光电工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 141.5,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 40.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 70.5
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 7.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 24.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111014",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I111001-I111004",
+      "name": "大学体育1-4",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121003",
+      "name": "高等数学B1",
+      "credits": 6.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121004",
+      "name": "高等数学B2",
+      "credits": 5.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121201",
+      "name": "线性代数",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121204",
+      "name": "大学物理",
+      "credits": 5.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121215",
+      "name": "大学物理实验",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121202",
+      "name": "概率统计",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121216",
+      "name": "复变函数",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121217",
+      "name": "AutoCAD工程制图",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121200",
+      "name": "C语言程序设计",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121205",
+      "name": "☆电路分析",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121206",
+      "name": "☆模拟电子技术",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E121208",
+      "name": "☆信号与系统",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122218",
+      "name": "数据结构",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122207",
+      "name": "数字电子技术",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122219",
+      "name": "Linux操作系统",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122220",
+      "name": "Java语言程序设计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122200",
+      "name": "单片机原理",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122221",
+      "name": "EDA技术",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122222",
+      "name": "嵌入式系统",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122223",
+      "name": "高频电子线路",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122224",
+      "name": "Matlab程序设计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122225",
+      "name": "随机信号分析",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122226",
+      "name": "信息论与编码",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122227",
+      "name": "现代交换技术",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122228",
+      "name": "语音信号处理",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122229",
+      "name": "通信系统建模",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122230",
+      "name": "数字图像处理",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E122231",
+      "name": "现代移动通信",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E161209",
+      "name": "数字信号处理",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E161203",
+      "name": "通信原理",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E162232",
+      "name": "JavaWeb应用技术开发",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E162233",
+      "name": "微机原理与接口技术",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E141203",
+      "name": "电子工艺实训",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E141234",
+      "name": "Python语言程序设计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E141100",
+      "name": "传感器与检测技术",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E142204",
+      "name": "学科竞赛",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E142200",
+      "name": "专业讲座",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E142235",
+      "name": "HTML5网页设计",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E142201",
+      "name": "MySQL数据库技术",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E142107",
+      "name": "DSP技术",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051001",
+      "name": "军事技能训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E151202",
+      "name": "专业见习",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E151200",
+      "name": "企业实习",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152200",
+      "name": "C语言课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152205",
+      "name": "Python语言课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152201",
+      "name": "Java语言课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152206",
+      "name": "EDA课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152212",
+      "name": "单片机课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152207",
+      "name": "语音信号处理课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152208",
+      "name": "数字图像处理课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152209",
+      "name": "通信系统建模实践",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152210",
+      "name": "智能信息处理应用实践",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E152211",
+      "name": "嵌入式系统应用实践",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    }
+  ]
+}

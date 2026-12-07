@@ -171,7 +171,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   │   ├── 转专业管理办法-枣庄学院-2025.json   21 条 / 2 处缺口
 │   │   └── 转专业通知-枣庄学院-2024级.json     17 条 / 5 处缺口
 │   └── programs/            培养方案
-│       ├── 计算机科学与技术-云计算-2023级.json   ✅ 官方方案，81 门课
+│       ├── *-2023级.json                     ✅ 官方方案 54 份 / 4259 门课
 │       └── 样例-计算机科学与技术.json            ⚠️ 样例数据（41 门，演示用）
 ├── tools/
 │   ├── export_prompts.py          开发过程留痕导出工具
@@ -210,18 +210,26 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 `py -3.11 tools/validate_programs_json.py` 可以在不装 fastapi、不开 venv 的情况下跑通，
 形成一条独立的复现链。
 
-**唯一的例外是 `tools/build_program_from_pdf.py`**（培养方案 PDF → JSON）：
-表格的行列结构只能靠字符坐标还原，因此需要 `pdfplumber`。
-这只影响**重新生成**那一步；产出的 JSON 仍然由零依赖的校验脚本检查，
-所以评审"读产物、跑校验"不需要装任何东西。要重跑生成：
+**唯一的例外是两个培养方案转换脚本**：表格的行列结构只能靠字符坐标还原，
+因此需要 `pdfplumber`。这只影响**重新生成**那一步——产出的 JSON 仍由零依赖的
+校验脚本检查，所以评审"读产物、跑校验"不需要装任何东西。要重跑生成：
 
 ```bash
 pip install pdfplumber
+
+# 批量：整份学院 PDF → 自动分专业（54 份方案就是这么来的）
+py -3.11 tools/batch_build_programs.py \
+    --dir docs/调研原始材料/校方文件 --out-dir data/programs
+
+# 单个专业：手工指定教学计划表的页码范围（自动分不清时用这个）
 py -3.11 tools/build_program_from_pdf.py \
     --pdf "docs/调研原始材料/校方文件/培养方案-2023-信息科学与工程学院.pdf" \
     --major "计算机科学与技术（云计算）" --pages 92-98 \
-    --out "data/programs/计算机科学与技术-云计算-2023级.json"
+    --out "data/programs/计算机科学与技术（云计算）专业-2023级.json"
 ```
+
+> 批量脚本的 `--dry-run` 会打印「专业 → 页码范围 → 门数 → 毕业学分」，
+> 改规则后先看一眼这张表，比直接写文件安全。
 
 ---
 

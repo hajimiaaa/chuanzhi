@@ -1,0 +1,893 @@
+{
+  "id": "广播电视编导专业-2023",
+  "name": "广播电视编导专业",
+  "college": "传媒学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（传媒学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 133.0,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 41.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 59.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 6.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 27.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111014",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I111001-I111004",
+      "name": "大学体育1-4",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111001",
+      "name": "大学语文",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P122013",
+      "name": "美术素养",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P122003",
+      "name": "传播学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P122012",
+      "name": "文学作品选读（文学母题解读）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131004",
+      "name": "中国电影史",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121007",
+      "name": "世界电影史",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121001",
+      "name": "广播电视导论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121002",
+      "name": "艺术学概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121010",
+      "name": "音乐素养与鉴赏",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P122004",
+      "name": "新闻学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121005",
+      "name": "摄影技术与艺术",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121003",
+      "name": "影视视听语言",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121004",
+      "name": "电视发展史",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121006",
+      "name": "影视写作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P121008",
+      "name": "数字图像处理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131002",
+      "name": "影视色彩学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131001",
+      "name": "电视摄像",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131005",
+      "name": "非线性编辑",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131009",
+      "name": "影视精品解读",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131003",
+      "name": "影视照明",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131006",
+      "name": "影视特效合成",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131008",
+      "name": "影视导演基础",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132031",
+      "name": "联合创作（微电影剧本）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132032",
+      "name": "联合创作（微电影摄制）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132033",
+      "name": "联合创作（微电影后期）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132014",
+      "name": "影视艺术美学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131010",
+      "name": "学科前沿",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132018",
+      "name": "导演创作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132002",
+      "name": "电视采访",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131011",
+      "name": "专业英语",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132009",
+      "name": "影视音乐创作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132019",
+      "name": "影视配音艺术",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132027",
+      "name": "影视法律法规",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132028",
+      "name": "网剧创作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132034",
+      "name": "数字调色",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132035",
+      "name": "联合创作（纪录片脚本）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132036",
+      "name": "联合创作（纪录片摄制）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132037",
+      "name": "联合创作（纪录片后期）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132007",
+      "name": "电视节目编排与包装",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132005",
+      "name": "电视现场报道",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132006",
+      "name": "影视制片",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132016",
+      "name": "影视作品配乐",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132008",
+      "name": "电视栏目策划与制作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132029",
+      "name": "生活服务类节目制作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132030",
+      "name": "真人秀节目制作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131007",
+      "name": "主持语言艺术",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P136001",
+      "name": "全媒体运营",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P161001",
+      "name": "广播电视台实务",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P161002",
+      "name": "影视企业实务",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P131013",
+      "name": "短视频制作",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P141001",
+      "name": "商业宣传片拍摄",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P142004",
+      "name": "航拍创意与制作",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P142005",
+      "name": "媒介经营与管理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P142001",
+      "name": "影视广告创意与制作",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051001",
+      "name": "军事技能训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151003",
+      "name": "专业实习",
+      "credits": 15.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P152005",
+      "name": "专业拓展",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "P132001",
+      "name": "影视采风",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    }
+  ]
+}

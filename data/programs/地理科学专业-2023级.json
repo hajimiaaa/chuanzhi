@@ -1,0 +1,1017 @@
+{
+  "id": "地理科学专业-2023",
+  "name": "地理科学专业",
+  "college": "旅游与资源环境学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（旅游与资源环境学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 150.0,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 41.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 74.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 4.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 31.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111014",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I111001-I111004",
+      "name": "大学体育1-4",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111001",
+      "name": "大学语文",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121007",
+      "name": "高等数学D1",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121008",
+      "name": "高等数学D2",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121010",
+      "name": "线性代数B",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121011",
+      "name": "概率统计",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H121001",
+      "name": "地质学基础",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H121002",
+      "name": "气象学与气候学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H121005",
+      "name": "地貌学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H121006",
+      "name": "地图与测量学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131001",
+      "name": "地球概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131002",
+      "name": "地理学实验1",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131003",
+      "name": "水文学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131004",
+      "name": "土壤地理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131005",
+      "name": "生物地理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131006",
+      "name": "人文地理学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131007",
+      "name": "经济地理学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131008",
+      "name": "地理学实验2",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131009",
+      "name": "世界地理",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131010",
+      "name": "中国地理",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131011",
+      "name": "地理信息系统原理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131012",
+      "name": "地理信息系统原理实验",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131013",
+      "name": "遥感概论",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131014",
+      "name": "综合自然地理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131015",
+      "name": "计量地理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131016",
+      "name": "乡土地理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132001",
+      "name": "自然资源学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132002",
+      "name": "专业英语",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132003",
+      "name": "城市地理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132004",
+      "name": "第四纪研究进展",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132005",
+      "name": "旅游地理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132006",
+      "name": "环境科学概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132007",
+      "name": "灾害地理学",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132008",
+      "name": "基础生态学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132009",
+      "name": "资源生态学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132011",
+      "name": "自然保护与生态安全",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132012",
+      "name": "全球变化生态学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132013",
+      "name": "玉石学概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132014",
+      "name": "黄河流域生态系统概论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132015",
+      "name": "黄河流域生态学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K111001",
+      "name": "书法",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111004",
+      "name": "普通话与教师口语训练",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111005",
+      "name": "教育心理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111002",
+      "name": "教育学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111003",
+      "name": "现代教育技术",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161001",
+      "name": "地理教学论",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161002",
+      "name": "中学地理课程标准与教材研究",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161004",
+      "name": "班级管理",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162002",
+      "name": "教师职业道德",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162001",
+      "name": "地理课程资源开发与利用",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162003",
+      "name": "中学地理教学专题案例分析",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162004",
+      "name": "健康教育",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161003",
+      "name": "中学地理综合实践",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H141001",
+      "name": "研学旅行",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142003",
+      "name": "乡土地理-鲁菜文化",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142004",
+      "name": "乡土地理-齐鲁风貌",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142002",
+      "name": "论文写作",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142001",
+      "name": "社会调查与研究方法",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142008",
+      "name": "中学教学名师论坛",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142009",
+      "name": "地理科学前沿知识讲座",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051001",
+      "name": "军事技能训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H151001",
+      "name": "自然地理实习1",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H151002",
+      "name": "自然地理实习2",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H151003-H151005",
+      "name": "教育见习1-3",
+      "credits": 3.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151003",
+      "name": "教育实习",
+      "credits": 14.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H151006",
+      "name": "教育研习",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152001",
+      "name": "岩石矿物识别",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152002",
+      "name": "学年论文",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152003",
+      "name": "教师基本功综合训练",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152004",
+      "name": "社会调查实践",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    }
+  ]
+}

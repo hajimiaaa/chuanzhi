@@ -1,0 +1,976 @@
+{
+  "id": "食品质量与安全专业-2023",
+  "name": "食品质量与安全专业",
+  "college": "食品科学与制药工程学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（食品科学与制药工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 152.0,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 41.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 81.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 8.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 22.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111014",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I111001-I111004",
+      "name": "大学体育1-4",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111001",
+      "name": "大学语文",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121101",
+      "name": "无机及分析化学",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121102",
+      "name": "无机及分析化学实验",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121007-D121008",
+      "name": "高等数学D1-2",
+      "credits": 8.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "U121103",
+      "name": "有机化学",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121104",
+      "name": "大学物理",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121105",
+      "name": "食品生物化学",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121010",
+      "name": "线性代数B",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121106",
+      "name": "概率论与数理统计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121107",
+      "name": "物理化学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121108",
+      "name": "工程制图与CAD",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121109",
+      "name": "电工与电子技术",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121110",
+      "name": "化工原理（食品）",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U121111",
+      "name": "化工原理实验",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131101",
+      "name": "食品化学",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131102",
+      "name": "食品毒理学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131103",
+      "name": "食品微生物学",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131104",
+      "name": "食品营养学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131105",
+      "name": "食品工艺学",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131106",
+      "name": "仪器分析",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131107",
+      "name": "食品分析",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131108",
+      "name": "食品卫生学",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131109",
+      "name": "食品质量安全管理学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131110",
+      "name": "食品机械与设备",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131111",
+      "name": "食品微生物检验",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U131112",
+      "name": "食品添加剂",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132061",
+      "name": "文献检索与论文写作",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132062",
+      "name": "实验设计与数据处理",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132063",
+      "name": "食品工厂设计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132064",
+      "name": "技术经济学",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132065",
+      "name": "食品加工及质量控制技术",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132066",
+      "name": "食品感官评定",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132067",
+      "name": "食品专业英语",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132068",
+      "name": "肉制品加工及质量控制",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132069",
+      "name": "发酵食品加工及质量控制",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132070",
+      "name": "粮油制品加工及质量控制",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132071",
+      "name": "果蔬制品加工及质量控制",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132072",
+      "name": "食品包装学",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132073",
+      "name": "保健食品功效成分检测",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132074",
+      "name": "食品免疫学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132075",
+      "name": "食品安全风险评估",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132076",
+      "name": "食品掺伪检验",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132077",
+      "name": "食品营销学",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U132078",
+      "name": "健康管理学",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U161011",
+      "name": "食品标准与法规",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U161012",
+      "name": "食品安全监督管理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U162021",
+      "name": "食品质量与安全专业导论",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U162022",
+      "name": "食品加工与品质控制综合训练",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U162023",
+      "name": "食品营销技能训练",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U162024",
+      "name": "食品行业职业技能培训",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U162025",
+      "name": "企业管理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U141001",
+      "name": "暑期学术论文写作训练",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U141002",
+      "name": "计算机在食品科学中的应用",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U142001",
+      "name": "创新系列讲座",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U142002",
+      "name": "创业系列讲座",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U142003",
+      "name": "墨子创新科技活动",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U142004",
+      "name": "鲁班卓越工匠实践训练",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U142005",
+      "name": "创新实验",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051001",
+      "name": "军事技能训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U151021",
+      "name": "金工实习",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U151024",
+      "name": "化工原理课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U151022",
+      "name": "认识实习",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U151023",
+      "name": "生产实习",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U152011",
+      "name": "食品工厂与设备课程设计",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U152012",
+      "name": "食品分析与检测实训",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "U152013",
+      "name": "食品专业综合训练",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    }
+  ]
+}

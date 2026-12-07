@@ -1,0 +1,668 @@
+{
+  "id": "旅游管理专业-2023",
+  "name": "旅游管理专业",
+  "college": "旅游与资源环境学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（旅游与资源环境学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 71.0,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 8.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 33.0
+    },
+    {
+      "category": "专业选修",
+      "min_credits": 11.0
+    },
+    {
+      "category": "实践",
+      "min_credits": 19.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111009-S111012",
+      "name": "形势与政策5-8",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111020-R111021",
+      "name": "大学英语A-B",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121007",
+      "name": "高等数学D1",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121010",
+      "name": "线性代数B",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131302",
+      "name": "经济学原理（微观）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131309",
+      "name": "旅游目的地管理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131312",
+      "name": "旅游规划与开发",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121011",
+      "name": "概率统计理论与SPSS操作",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121008",
+      "name": "高等数学D2",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H131303",
+      "name": "经济学原理（宏观）",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132353",
+      "name": "休闲学概论",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132381",
+      "name": "专业英语",
+      "credits": 1.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132357",
+      "name": "枣庄文化旅游",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132328",
+      "name": "旅游文化概论",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132382",
+      "name": "文旅产业管理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132336",
+      "name": "旅游伦理学",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H132383",
+      "name": "旅游财务管理",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161381",
+      "name": "酒店运营管理",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161382",
+      "name": "研学旅行",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161383",
+      "name": "旅游新兴业态解读",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H161307",
+      "name": "景区运营与管理",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162307",
+      "name": "定制旅行管理",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162344",
+      "name": "饮食营养与安全",
+      "credits": 2.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162381",
+      "name": "酒水知识与服务",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162382",
+      "name": "茶文化与茶艺",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162383",
+      "name": "导游业务（英语）",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162384",
+      "name": "会展策划与管理",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162385",
+      "name": "旅游度假区管理",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162386",
+      "name": "精品民宿",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162387",
+      "name": "运河文化",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162388",
+      "name": "鲁菜文化",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H162389",
+      "name": "旅游新媒体运营",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H141307",
+      "name": "旅游大数据分析",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H141301",
+      "name": "文献检索与论文写作",
+      "credits": 0.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H141302",
+      "name": "旅游调查方法与实务",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142381",
+      "name": "旅游创意策划",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142303",
+      "name": "旅游项目策划",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142382",
+      "name": "黄河流域旅游资源概论",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142383",
+      "name": "国家公园管理",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142384",
+      "name": "旅游地理学",
+      "credits": 1.0,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H142304",
+      "name": "旅游形象推广",
+      "credits": 0.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H151303",
+      "name": "专业实习（酒店）",
+      "credits": 8.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152304",
+      "name": "酒水实务训练",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152303",
+      "name": "茶艺实务训练",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152302",
+      "name": "旅游品牌文化",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152381",
+      "name": "景观解说实训",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152382",
+      "name": "旅游创意策划实训",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152383",
+      "name": "旅游项目策划实训",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152309",
+      "name": "学年论文",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "H152384",
+      "name": "专业拓展竞赛",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "H152385",
+      "name": "专业资格认证考试",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "H152386",
+      "name": "学科前沿知识讲座",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "H152311",
+      "name": "毕业实习",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    }
+  ]
+}

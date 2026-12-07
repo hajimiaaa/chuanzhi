@@ -1,13 +1,13 @@
 {
-  "id": "cs-cloud-2023",
-  "name": "计算机科学与技术（云计算）",
-  "college": "信息科学与工程学院",
+  "id": "产品设计专业-2023",
+  "name": "产品设计专业",
+  "college": "美术与艺术设计学院",
   "campus": "市中校区",
   "data_status": "official",
-  "note": "数据来源：《计算机科学与技术（云计算）》2023 级本科人才培养方案教学计划表（枣庄学院教务处公示 PDF，逐表提取）。**本方案为 2023 级**，2024 级方案未公开，当前学期与课程请以教务系统为准。培养方案未列先修关系，因此本数据的 prerequisites 为空——先修链校验在此数据上不可用，不做推断。学分口径补充：通识官方要求比表内课程多 9.0 学分，该部分为全校通识选修课，不在本专业方案表内。本文件 min_credits 取表内可核算部分，差额不在课程列表中虚构。",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（美术与艺术设计学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 134.0,
+  "total_min_credits": 130.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "category": "必修",
-      "min_credits": 62.0
+      "min_credits": 48.0
     },
     {
       "category": "专业选修",
-      "min_credits": 9.0
+      "min_credits": 6.0
     },
     {
       "category": "实践",
-      "min_credits": 22.0
+      "min_credits": 35.0
     }
   ],
   "courses": [
@@ -62,7 +62,7 @@
       "prerequisites": []
     },
     {
-      "code": "S111014",
+      "code": "S111004",
       "name": "毛泽东思想和中国特色社会主义理论体系概论",
       "credits": 3.0,
       "category": "通识",
@@ -196,41 +196,8 @@
       "prerequisites": []
     },
     {
-      "code": "D121001",
-      "name": "高等数学A1",
-      "credits": 6.0,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        1
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "D121002",
-      "name": "高等数学A2",
-      "credits": 6.0,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        2
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L121553",
-      "name": "C语言程序设计",
-      "credits": 3.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        1
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L121502",
-      "name": "云计算导论",
+      "code": "K131501",
+      "name": "设计素描",
       "credits": 2.0,
       "category": "必修",
       "elective": false,
@@ -240,8 +207,30 @@
       "prerequisites": []
     },
     {
-      "code": "D121012",
-      "name": "离散数学",
+      "code": "K131502",
+      "name": "二维构成基础",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131503",
+      "name": "立体构成",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131504",
+      "name": "Photoshop",
       "credits": 3.0,
       "category": "必修",
       "elective": false,
@@ -251,19 +240,30 @@
       "prerequisites": []
     },
     {
-      "code": "L121554",
-      "name": "大学物理",
-      "credits": 3.5,
+      "code": "K131505",
+      "name": "设计学概论",
+      "credits": 2.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        2
+        1
       ],
       "prerequisites": []
     },
     {
-      "code": "D121010",
-      "name": "线性代数B",
+      "code": "K131506",
+      "name": "中国工艺美术史",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131507",
+      "name": "图形创意",
       "credits": 3.0,
       "category": "必修",
       "elective": false,
@@ -273,141 +273,163 @@
       "prerequisites": []
     },
     {
-      "code": "D121011",
-      "name": "概率统计",
+      "code": "K131508",
+      "name": "产品设计原理与方法",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131509",
+      "name": "产品手绘表现",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131510",
+      "name": "产品形态语义与结构",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131511",
+      "name": "世界现代设计史",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131512",
+      "name": "三维建模与渲染",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131513",
+      "name": "材料工艺与模型",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K131514",
+      "name": "服装结构与工艺",
+      "credits": 3.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132501",
+      "name": "产品界面设计",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132502",
+      "name": "首饰设计",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132503",
+      "name": "仿生设计",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132504",
+      "name": "系统创新设计",
       "credits": 4.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        3
+        5
       ],
       "prerequisites": []
     },
     {
-      "code": "L132001",
-      "name": "Java程序设计",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        2
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L131008",
-      "name": "数据结构☆",
-      "credits": 4.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L131002",
-      "name": "计算机组成☆原理",
-      "credits": 3.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L131408",
-      "name": "数据库系统☆原理与应用",
-      "credits": 3.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L131006",
-      "name": "计算机网络☆",
-      "credits": 3.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L131502",
-      "name": "操作系统☆",
-      "credits": 3.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L131601",
-      "name": "Linux操作系统",
-      "credits": 1.0,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132504",
-      "name": "JavaWeb程序设计",
+      "code": "K132505",
+      "name": "时尚饰品专题",
       "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        3
+        6
       ],
       "prerequisites": []
     },
     {
-      "code": "L132002",
-      "name": "云数据共享☆整合与应用",
-      "credits": 2.5,
+      "code": "K132506",
+      "name": "概念产品设计",
+      "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        3
+        6
       ],
       "prerequisites": []
     },
     {
-      "code": "L132006",
-      "name": "云网络组建☆与管理",
-      "credits": 2.5,
+      "code": "K132507",
+      "name": "陶瓷产品设计",
+      "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        5
+        6
       ],
       "prerequisites": []
     },
     {
-      "code": "L132007",
-      "name": "虚拟化技术☆应用",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132934",
-      "name": "云存储技术☆应用",
-      "credits": 1.5,
+      "code": "K132508",
+      "name": "视觉设计基础",
+      "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
@@ -416,119 +438,119 @@
       "prerequisites": []
     },
     {
-      "code": "L132509",
-      "name": "Python程序设计",
+      "code": "K132509",
+      "name": "厨卫产品设计",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132510",
+      "name": "专题产品设计",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132511",
+      "name": "专业速写",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132512",
+      "name": "中外服装史",
       "credits": 2.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        5
+        4
       ],
       "prerequisites": []
     },
     {
-      "code": "L132009",
-      "name": "云容器技术☆",
-      "credits": 2.0,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132008",
-      "name": "云计算与信息安全",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132003",
-      "name": "OpenStack开☆发与应用",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132004",
-      "name": "云应用开发☆技术",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132005",
-      "name": "大数据挖掘☆与分析",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132824",
-      "name": "软件工程",
-      "credits": 2.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132123",
-      "name": "J2EE轻量级解决方案",
-      "credits": 2.0,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L132825",
-      "name": "科学计算方法",
+      "code": "K132513",
+      "name": "服装画表现技法",
       "credits": 4.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        6
+        4
       ],
       "prerequisites": []
     },
     {
-      "code": "L132826",
-      "name": "数据算法分析",
+      "code": "K132514",
+      "name": "服装图案与色彩",
       "credits": 2.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        6
+        4
       ],
       "prerequisites": []
     },
     {
-      "code": "L132827",
-      "name": "操作系统应用实践",
-      "credits": 2.0,
+      "code": "K132515",
+      "name": "电脑服装画表现",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132516",
+      "name": "女装结构与工艺",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132517",
+      "name": "服装款式设计",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132518",
+      "name": "品牌与名师作品分析",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K132519",
+      "name": "包装设计",
+      "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
@@ -548,28 +570,6 @@
       "prerequisites": []
     },
     {
-      "code": "L161002",
-      "name": "准职业人导向训练一",
-      "credits": 0.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        2
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L161003",
-      "name": "准职业人导向训练二",
-      "credits": 0.5,
-      "category": "必修",
-      "elective": false,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
       "code": "Z041002",
       "name": "就业指导",
       "credits": 1.0,
@@ -581,42 +581,31 @@
       "prerequisites": []
     },
     {
-      "code": "L161004",
-      "name": "求职能力提升训练",
-      "credits": 1.0,
+      "code": "K161501",
+      "name": "产品摄影",
+      "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        6
+        3
       ],
       "prerequisites": []
     },
     {
-      "code": "L161001",
-      "name": "科技英语与写作",
-      "credits": 2.0,
+      "code": "K161502",
+      "name": "家电产品设计",
+      "credits": 3.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        6
+        3
       ],
       "prerequisites": []
     },
     {
-      "code": "L162015",
-      "name": "职业定位与发展一",
-      "credits": 1.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L162016",
-      "name": "职业定位与发展二",
-      "credits": 1.0,
+      "code": "K162501",
+      "name": "VI设计",
+      "credits": 3.0,
       "category": "专业选修",
       "elective": true,
       "terms": [
@@ -625,48 +614,36 @@
       "prerequisites": []
     },
     {
-      "code": "L162017",
-      "name": "全国计算机等级考试证书",
-      "credits": 2.0,
+      "code": "K162502",
+      "name": "装饰设计",
+      "credits": 3.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
+      "terms": [
+        5
+      ],
       "prerequisites": []
     },
     {
-      "code": "L162018",
-      "name": "百度云认证",
-      "credits": 2.0,
+      "code": "K162503",
+      "name": "服装CAD",
+      "credits": 3.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
+      "terms": [
+        6
+      ],
       "prerequisites": []
     },
     {
-      "code": "L162019",
-      "name": "阿里云ACP认证",
-      "credits": 2.0,
+      "code": "K162504",
+      "name": "服装展示陈列",
+      "credits": 3.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
-      "prerequisites": []
-    },
-    {
-      "code": "L162020",
-      "name": "“1+X”Web前端开发认证",
-      "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [],
-      "prerequisites": []
-    },
-    {
-      "code": "L162021",
-      "name": "“1+X”云计算平台运维与开发认证",
-      "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [],
+      "terms": [
+        6
+      ],
       "prerequisites": []
     },
     {
@@ -681,68 +658,80 @@
       "prerequisites": []
     },
     {
-      "code": "L141001",
-      "name": "企业进校园",
-      "credits": 1.0,
+      "code": "K141501",
+      "name": "文创产品设计",
+      "credits": 4.0,
       "category": "必修",
       "elective": false,
       "terms": [
-        1
+        6
       ],
       "prerequisites": []
     },
     {
-      "code": "L142048",
-      "name": "大学生创新创业训练项目",
-      "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [],
+      "code": "K141502",
+      "name": "男装结构与工艺",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
       "prerequisites": []
     },
     {
-      "code": "L142053",
-      "name": "软件设计实战",
+      "code": "K142501",
+      "name": "CAD制图",
+      "credits": 1.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K142502",
+      "name": "传统工艺传承与创新",
+      "credits": 1.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K142503",
+      "name": "产品包装设计",
+      "credits": 1.5,
+      "category": "专业选修",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K142504",
+      "name": "服装一体化课题设计",
       "credits": 3.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
+      "terms": [
+        6
+      ],
       "prerequisites": []
     },
     {
-      "code": "L142054",
-      "name": "全国高校云计算应用创新实战",
+      "code": "K142505",
+      "name": "标志设计",
       "credits": 3.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
-      "prerequisites": []
-    },
-    {
-      "code": "L142055",
-      "name": "中国高性能云计算创新大赛",
-      "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [],
-      "prerequisites": []
-    },
-    {
-      "code": "L142056",
-      "name": "华为开发者大赛（云计算赛道）",
-      "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [],
-      "prerequisites": []
-    },
-    {
-      "code": "L142058",
-      "name": "“中国软件杯”大学生软件设计大赛",
-      "credits": 3.0,
-      "category": "专业选修",
-      "elective": true,
-      "terms": [],
+      "terms": [
+        6
+      ],
       "prerequisites": []
     },
     {
@@ -757,24 +746,24 @@
       "prerequisites": []
     },
     {
-      "code": "L151402",
-      "name": "企业认知",
+      "code": "Z051003",
+      "name": "毕业教育",
       "credits": 1.0,
       "category": "实践",
       "elective": false,
       "terms": [
-        1
+        8
       ],
       "prerequisites": []
     },
     {
-      "code": "L151409",
-      "name": "专业见习",
-      "credits": 1.0,
+      "code": "Z151002",
+      "name": "毕业设计（论文）",
+      "credits": 6.0,
       "category": "实践",
       "elective": false,
       "terms": [
-        2
+        8
       ],
       "prerequisites": []
     },
@@ -790,84 +779,31 @@
       "prerequisites": []
     },
     {
-      "code": "Z051009",
-      "name": "毕业教育",
+      "code": "K151501",
+      "name": "产品调研与考察",
       "credits": 1.0,
       "category": "实践",
       "elective": false,
       "terms": [
-        8
+        6
       ],
       "prerequisites": []
     },
     {
-      "code": "Z151002",
-      "name": "毕业设计（论文）",
-      "credits": 7.0,
-      "category": "实践",
-      "elective": false,
-      "terms": [
-        8
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L151011",
+      "code": "K151502",
       "name": "专业实习",
-      "credits": 5.0,
+      "credits": 16.0,
       "category": "实践",
       "elective": false,
-      "terms": [],
-      "prerequisites": []
-    },
-    {
-      "code": "L152021",
-      "name": "响应式Web开发",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
       "terms": [
-        3
+        7
       ],
       "prerequisites": []
     },
     {
-      "code": "L152022",
-      "name": "React项目实战",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L152023",
-      "name": "Uniapp项目实战",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L152024",
-      "name": "Vue项目实战",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "L152025",
-      "name": "Python应用实战",
-      "credits": 1.0,
+      "code": "K152501",
+      "name": "生活陶艺",
+      "credits": 4.0,
       "category": "实践",
       "elective": true,
       "terms": [
@@ -876,9 +812,9 @@
       "prerequisites": []
     },
     {
-      "code": "L152026",
-      "name": "Python深度学习实战",
-      "credits": 1.0,
+      "code": "K152502",
+      "name": "非遗设计专题",
+      "credits": 4.0,
       "category": "实践",
       "elective": true,
       "terms": [
@@ -887,9 +823,20 @@
       "prerequisites": []
     },
     {
-      "code": "L152027",
-      "name": "SSM项目实战",
-      "credits": 1.0,
+      "code": "K152503",
+      "name": "家具设计与制作",
+      "credits": 4.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K152504",
+      "name": "服装立体裁剪",
+      "credits": 5.0,
       "category": "实践",
       "elective": true,
       "terms": [
@@ -898,9 +845,20 @@
       "prerequisites": []
     },
     {
-      "code": "L152028",
-      "name": "Linux项目实战",
-      "credits": 1.0,
+      "code": "K152505",
+      "name": "服装搭配品设计",
+      "credits": 3.0,
+      "category": "实践",
+      "elective": true,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "K152506",
+      "name": "服装表演策划与编导",
+      "credits": 3.0,
       "category": "实践",
       "elective": true,
       "terms": [

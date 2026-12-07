@@ -1,0 +1,732 @@
+{
+  "id": "化学工程与工艺专业-2023",
+  "name": "化学工程与工艺专业",
+  "college": "化学化工与材料科学学院",
+  "campus": "市中校区",
+  "data_status": "official",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（化学化工与材料科学学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
+  "total_terms": 8,
+  "total_min_credits": 125.5,
+  "max_credits_per_term": 30,
+  "credit_rules": [
+    {
+      "category": "通识",
+      "min_credits": 46.0
+    },
+    {
+      "category": "必修",
+      "min_credits": 44.5
+    },
+    {
+      "category": "实践",
+      "min_credits": 35.0
+    }
+  ],
+  "courses": [
+    {
+      "code": "S111001",
+      "name": "思想道德修养与法律基础IdeologicalandMoralCultivationandFundamentalsofLaw",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111015",
+      "name": "中国近现代史纲要TheOutlineofModernChineseHistory",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111003",
+      "name": "马克思主义基本原理概论TheFundamentalPrinciplesofMarxism",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111004",
+      "name": "毛泽东思想和中国特色社会主义理论体系概论TheOutlineofMaoZedongThoughtandtheTheoreticalSystemofSocialismwithChineseCharacteristics",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111013",
+      "name": "习近平新时代中国特色社会主义思想概论IntroductiontoXiJinpingThoughtonSocialismwithChineseCharacteristicsforaNewEra",
+      "credits": 3.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "S111005-S111012",
+      "name": "形势与政策1-8SituationandPolicies1-8",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "R111016-R111019",
+      "name": "大学英语1-4CollegeEnglish1-4",
+      "credits": 12.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "I111001-I111004",
+      "name": "大学体育1-4PhysicalEducation1-4",
+      "credits": 4.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "A111003",
+      "name": "应用写作AppliedWriting",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "N111004",
+      "name": "心理健康教育MentalHealthEducation",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z011002",
+      "name": "军事理论与安全教育MilitaryTheory&SafetyEducation",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "E011001",
+      "name": "大数据与人工智能BigData&ArtificialIntelligence",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051010",
+      "name": "劳动教育LaborEducation",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042048",
+      "name": "★工程评价与项目管理EngineeringAssessmentandProjectManagement",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151031",
+      "name": "★化工前沿讲座ChemicalIndustryFrontierLecture",
+      "credits": 0.5,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162001",
+      "name": "★化工安全与环保ChemicalSafetyandEnvironmentalProtection",
+      "credits": 2.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F042050",
+      "name": "★计算机在化工中的应用ApplicationofComputerinChemicalEngineering",
+      "credits": 1.5,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132151",
+      "name": "★专业英语SpecialityEnglish",
+      "credits": 1.0,
+      "category": "通识",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121003-D121004",
+      "name": "高等数学B1/B2AdvancedMathematicsB1/B2",
+      "credits": 10.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1,
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "D121010",
+      "name": "线性代数BLinearAlgebraB",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121039",
+      "name": "概率论与数理统计ProbabilityTheoryandMathematicalStatistics",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121016",
+      "name": "大学物理CollegePhysics",
+      "credits": 4.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121040",
+      "name": "*无机及分析化学InorganicandAnalyticalChemistry",
+      "credits": 5.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121022",
+      "name": "无机及分析化学实验InorganicandAnalyticalChemistryExperiment",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F121041",
+      "name": "*化学工程概论与伦理ChemicalEngineeringIntroduction&Ethics",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162017",
+      "name": "*AutoCAD与化工制图AutoCADandChemicalEngineeringDrawing",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F122009",
+      "name": "*电子电工技术ElectronicandElectricalTechnology",
+      "credits": 2.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132044",
+      "name": "*化工设备机械基础BaseofChemicalMechanicalEquipment",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131038",
+      "name": "*有机化学COrganicChemistryC",
+      "credits": 4.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131039",
+      "name": "有机化学实验COrganicChemistryExperimentC",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131047",
+      "name": "*物理化学BPhysicalChemistryB",
+      "credits": 5.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131016",
+      "name": "物理化学实验BPhysicalChemistryExperimentB",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131005/F131010",
+      "name": "*化工原理A1/A2PrincipleofChemicalEngineeringA1/A2",
+      "credits": 7.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        3,
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F162002",
+      "name": "仪器分析及实验InstrumentalAnalysis&Experiment",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132070",
+      "name": "*化工热力学ChemicalEngineeringThermodynamics",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131012",
+      "name": "*化学反应工程ChemicalReactionEngineering",
+      "credits": 3.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132119",
+      "name": "化工传递过程ChemicalEngineeringTransportProcess",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151019",
+      "name": "文献检索与科技论文写作ComputerFoundationandLiteratureRetrievalTraining",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151020",
+      "name": "计算思维与程序设计ComputationalThinkingandProgramming",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        1
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132001",
+      "name": "煤化学CoalChemistry",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132051",
+      "name": "*化工工艺学ChemicalTechnology",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132121",
+      "name": "化工仪表及自动化ChemicalInstrumentandAutomation",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132056",
+      "name": "分离工程SeparationEngineering",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132208",
+      "name": "*化工技术经济TechnicalEconomyofChemicalIndustry",
+      "credits": 1.5,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F132112",
+      "name": "*化工过程分析与合成AnalysisandSynthesisforChemicalEngineeringProcess",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041001",
+      "name": "职业生涯与发展规划CareerDevelopmentandPlanning",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041002",
+      "name": "就业指导CareersGuidance",
+      "credits": 1.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z041003",
+      "name": "创业基础EntrepreneurshipFoundation",
+      "credits": 2.0,
+      "category": "必修",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F131011/F131008",
+      "name": "化工原理实验A1/A2ExperimentsofChemicalEngineeringPrinciplesA1/A2",
+      "credits": 1.5,
+      "category": "实践",
+      "elective": false,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "F151001",
+      "name": "认识实习CongitionPractice",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151002",
+      "name": "金工实习MetalworkingPractice",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152008",
+      "name": "AutoCAD与化工制图课程设计CourseDesignforAutoCADandEngineeringDrawingA",
+      "credits": 2.5,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151004",
+      "name": "化工原理课程设计CourseDesignforChemicalEngineeringPrinciples",
+      "credits": 2.5,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        4
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151008",
+      "name": "化工设备机械设计CourseDesignforChemicalMachineryandEquipment",
+      "credits": 2.5,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152002",
+      "name": "化工设计课程设计CourseDesignofChemicalDesign",
+      "credits": 3.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151022/F151023",
+      "name": "化工专业实验Ⅰ/Ⅱ/Ⅲ/ⅣChemicalEngineeringExperimentⅠ/Ⅱ/Ⅲ/Ⅳ",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [],
+      "prerequisites": []
+    },
+    {
+      "code": "F151026",
+      "name": "Aspen模拟与工艺设计AspenSimulationandProcessDesign",
+      "credits": 2.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        5
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151027",
+      "name": "科研创新训练ScientificResearch&InnovationTraining",
+      "credits": 4.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F152019",
+      "name": "化工仿真实训ChemicalEngineeringSimulationandTraining",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        7
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "F151003",
+      "name": "生产实习Internship",
+      "credits": 4.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z051009",
+      "name": "毕业教育GraduationEducation",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151002",
+      "name": "毕业设计GraduationDesign",
+      "credits": 6.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "code": "Z151013",
+      "name": "第二课堂SecondClass",
+      "credits": 1.0,
+      "category": "实践",
+      "elective": false,
+      "terms": [
+        6
+      ],
+      "prerequisites": []
+    }
+  ]
+}
