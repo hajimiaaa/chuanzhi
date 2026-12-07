@@ -4,10 +4,10 @@
   "college": "光电工程学院",
   "campus": "市中校区",
   "data_status": "official",
-  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（光电工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（光电工程学院）教学计划表，逐表提取。学制：四年制本科（8 个学期）。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 150.0,
+  "total_min_credits": 143.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "category": "实践",
-      "min_credits": 24.0
+      "min_credits": 17.0
     }
   ],
   "courses": [
@@ -720,116 +720,6 @@
       "elective": false,
       "terms": [
         7
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152200",
-      "name": "C语言课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        2
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152205",
-      "name": "Python语言课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152201",
-      "name": "Java语言课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152206",
-      "name": "EDA课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152212",
-      "name": "单片机课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152207",
-      "name": "语音信号处理课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152208",
-      "name": "数字图像处理课程设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152209",
-      "name": "通信系统建模实践",
-      "credits": 2.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        5
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152210",
-      "name": "智能信息处理应用实践",
-      "credits": 2.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "E152211",
-      "name": "嵌入式系统应用实践",
-      "credits": 2.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
       ],
       "prerequisites": []
     }

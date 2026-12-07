@@ -53,11 +53,19 @@ def clean_name(raw: str) -> str:
 
 
 def has_course_table(page) -> bool:
-    """这一页真的有课程表吗（12 列普通课 / 8 列集中实践）。"""
+    """这一页真的有**课程表**吗。
+
+    只看列数不够：「各学期时间分配表」恰好也是 12 列，会被当成课程表，
+    于是一个没被读到的专业（智慧农业，14 门 / 40 学分）整份数据都是错的。
+    所以还要求表头里出现「课程编号」或「课程名称」。
+    """
     try:
         for t in page.find_tables():
             rows = t.extract()
-            if rows and len(rows[0]) in (12, 8):
+            if not rows or len(rows[0]) not in (12, 8):
+                continue
+            header = "".join(str(c or "") for c in rows[0])
+            if "课程" in header and ("编号" in header or "名称" in header):
                 return True
     except Exception:
         return False
@@ -86,17 +94,30 @@ def find_anchors(pdf) -> list[tuple[int, str]]:
         # 名字太短/明显不是专业名时丢弃，宁可漏一个专业也不错配课程
         if len(name) < 3 or not name.endswith("专业"):
             continue
-        anchors.append((i, name, m_strict is not None))
+        # 学制写在标题里（「…专业二年制本科（3+2）教学计划表」），不抓会默认成 4 年，
+        # 于是 3+2 和专科班会在界面上冒充四年制——目录里它们是同名但学制不同的招生口径。
+        head = text[max(0, m.start() - 4):m.end() + 4]
+        if "三年制" in head or "专科" in text[:200]:
+            terms = 6
+            kind = "三年制专科"
+        elif "二年制" in head or "3+2" in head or "3＋2" in head:
+            terms = 4
+            kind = "二年制（3+2）"
+        else:
+            terms = 8
+            kind = "四年制本科"
+        anchors.append((i, name, m_strict is not None, terms, kind))
 
     # 「教学计划表」页优先于「附表 N」页：后者可能出现在专业简介里，
     # 抢先占位会让真正的课程区被跳过（实测物联网工程被截到 1 页 / 1 门课）。
-    best: dict[str, tuple[int, bool]] = {}
-    for i, name, strict in anchors:
+    best: dict[str, tuple[int, bool, int, str]] = {}
+    for i, name, strict, terms, kind in anchors:
         prev = best.get(name)
         if prev is None or (strict and not prev[1]):
-            best[name] = (i, strict)
-    ordered = sorted((i, n) for n, (i, _) in best.items())
-    return ordered
+            best[name] = (i, strict, terms, kind)
+    return sorted(
+        (i, name, terms, kind) for name, (i, _s, terms, kind) in best.items()
+    )
 
 
 def main() -> int:
@@ -133,7 +154,7 @@ def main() -> int:
         # 去重：同一专业名只保留第一次出现
         seen = set()
         majors = []
-        for idx, (page, name) in enumerate(anchors):
+        for idx, (page, name, terms, kind) in enumerate(anchors):
             if name in seen:
                 continue
             seen.add(name)
@@ -155,9 +176,9 @@ def main() -> int:
                 else:
                     gap += 1
                 probe += 1
-            majors.append((name, page, end))
+            majors.append((name, page, end, terms, kind))
 
-        for name, start, end in majors:
+        for name, start, end, terms, kind in majors:
             courses, notes, required = extract_courses(pdf_path, range(start, end + 1))
             total_courses += len(courses)
             total_majors += 1
@@ -186,12 +207,13 @@ def main() -> int:
                 "note": (
                     f"数据来源：枣庄学院教务处公示的 {args.year} 级本科专业人才培养方案"
                     f"（{college}）教学计划表，逐表提取。"
+                    f"学制：{kind}（{terms} 个学期）。"
                     f"**本方案为 {args.year} 级**，后续年级方案以教务系统为准。"
                     "培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。"
                     "选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。"
                 ),
                 "catalog_ref": f"枣庄学院 {args.year} 级本科专业人才培养方案（教务处公示）",
-                "total_terms": 8,
+                "total_terms": terms,
                 "total_min_credits": total_min,
                 "max_credits_per_term": 30,
                 "credit_rules": rules,

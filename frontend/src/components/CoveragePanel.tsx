@@ -21,6 +21,10 @@ interface Props {
 }
 
 export function CoveragePanel({ majors, programs }: Props) {
+  // 只数官方方案。把演示用的样例算进去，会得出「55 / 108」这种
+  // 比真实覆盖多一份的数字——一个专门用来标榜诚实的面板，不能自己注水。
+  const official = programs.filter((p) => p.data_status === 'official')
+
   const rows: Array<{ label: string; value: string; status: Status }> = [
     {
       label: '专业目录',
@@ -29,8 +33,8 @@ export function CoveragePanel({ majors, programs }: Props) {
     },
     {
       label: '培养方案',
-      value: `${programs.length} / ${majors.stats.majors} 个专业`,
-      status: programs.length >= majors.stats.majors ? 'ok' : 'partial',
+      value: `${official.length} / ${majors.stats.majors} 个专业`,
+      status: official.length >= majors.stats.majors ? 'ok' : 'partial',
     },
     { label: '学院转专业方案', value: '0 / 21 份', status: 'missing' },
     { label: '排课时段', value: '未接入', status: 'missing' },

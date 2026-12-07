@@ -105,8 +105,14 @@ def test_credit_cap_is_respected():
     assert len(per_term) == 2
 
 
-def test_cap_with_single_offered_term_leaves_overflow_unscheduled():
-    """三门课都只在第 1 学期开、上限 8 学分 —— 必然排不下第三门，必须显式暴露。"""
+def test_cap_overflow_still_places_course_and_warns():
+    """三门课都只在第 1 学期开、上限 8 学分：仍然全部排入，但显式提示超限。
+
+    早先的版本会把第三门标成「无法排课」——那是错的。培养方案本身在某一学期
+    安排的课量就常常超过校级上限（实测有专业第 6 学期排了 54 学分），
+    真实语义是「学生选课时自己取舍」，不是「这门课不存在」。
+    把存在的课说成排不下，比超限本身更容易误导。
+    """
     p = make_program(
         [
             course("A", credits=4, terms=[1]),
@@ -118,9 +124,9 @@ def test_cap_with_single_offered_term_leaves_overflow_unscheduled():
         max_per_term=8.0,
     )
     suggestion = plan_completion_order(p)
-    assert len(suggestion.items) == 2
-    assert suggestion.unscheduled == ("C",)
-    assert any("上限" in n for n in suggestion.notes)
+    assert len(suggestion.items) == 3
+    assert suggestion.unscheduled == ()
+    assert any("超过每学期" in n for n in suggestion.notes)
 
 
 def test_course_beyond_study_length_is_unscheduled():

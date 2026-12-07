@@ -4,10 +4,10 @@
   "college": "旅游与资源环境学院",
   "campus": "市中校区",
   "data_status": "official",
-  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（旅游与资源环境学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（旅游与资源环境学院）教学计划表，逐表提取。学制：四年制本科（8 个学期）。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 151.0,
+  "total_min_credits": 147.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "category": "实践",
-      "min_credits": 29.0
+      "min_credits": 25.0
     }
   ],
   "courses": [
@@ -1296,127 +1296,6 @@
       "credits": 6.0,
       "category": "实践",
       "elective": false,
-      "terms": [
-        8
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152301",
-      "name": "职业认识实习",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        1
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152302",
-      "name": "旅游品牌文化",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        2
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152303",
-      "name": "茶艺实务训练",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152304",
-      "name": "酒水实务训练",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152305",
-      "name": "课程拓展实践",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        3
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152306",
-      "name": "酒店实务训练",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        4
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152307",
-      "name": "旅游产品策划实训",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152308",
-      "name": "旅游文创实训",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152309",
-      "name": "学年论文",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152310",
-      "name": "烹饪实务训练",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        7
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "H152311",
-      "name": "毕业实习",
-      "credits": 2.0,
-      "category": "实践",
-      "elective": true,
       "terms": [
         8
       ],

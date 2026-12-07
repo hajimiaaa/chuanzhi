@@ -21,7 +21,13 @@ export function MajorPicker({ doc, programs, currentId, onPick }: Props) {
 
   const byMajorName = useMemo(() => {
     const map = new Map<string, ProgramSummary>()
-    for (const summary of programs) map.set(`${summary.college}|${summary.name}`, summary)
+    for (const summary of programs) {
+      // 培养方案名带「专业」后缀（「产品设计专业」），专业目录里是「产品设计」。
+      // 不去掉后缀，54 份真实方案一个都匹配不上——数据接进来了，用户却选不到，
+      // 列表里只剩那份名字恰好没有后缀的样例。
+      const key = `${summary.college}|${summary.name.replace(/专业$/, '')}`
+      map.set(key, summary)
+    }
     return map
   }, [programs])
 

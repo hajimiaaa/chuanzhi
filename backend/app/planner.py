@@ -368,6 +368,7 @@ def plan_completion_order(program: Program, completed=(), max_credits_per_term=N
 
     assigned = {}
     term_credits = {}
+    over_cap_noted: set[int] = set()
 
     for code in order:
         course = by_code[code]
@@ -399,6 +400,21 @@ def plan_completion_order(program: Program, completed=(), max_credits_per_term=N
                 continue
             placed = term
             break
+
+        # 培养方案本身在某个学期安排的课量就可能超过校级上限（实测有专业第 6 学期
+        # 排了 54 学分）。那不是"这门课不存在"——是学生选课时要自己取舍。
+        # 所以撞上限时仍然排进去，只如实提示；把课标成"排不进"才是真的误导。
+        if placed is None and blocked_by_cap and cap > 0:
+            candidates = [t for t in allowed if earliest <= t <= program.total_terms]
+            if candidates:
+                placed = min(candidates, key=lambda t: term_credits.get(t, 0.0))
+                if placed not in over_cap_noted:
+                    over_cap_noted.add(placed)
+                    notes.append(
+                        f"第 {placed} 学期按培养方案排入 "
+                        f"{round(term_credits.get(placed, 0.0) + course.credits, 1)} 学分，"
+                        f"超过每学期 {cap} 学分上限——选课时需自行取舍，课程本身有效"
+                    )
 
         if placed is None:
             unscheduled.append(code)

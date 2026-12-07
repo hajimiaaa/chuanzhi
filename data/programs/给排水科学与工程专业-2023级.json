@@ -4,10 +4,10 @@
   "college": "城市与建筑工程学院",
   "campus": "市中校区",
   "data_status": "official",
-  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（城市与建筑工程学院）教学计划表，逐表提取。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
+  "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（城市与建筑工程学院）教学计划表，逐表提取。学制：四年制本科（8 个学期）。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 150.0,
+  "total_min_credits": 149.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "category": "实践",
-      "min_credits": 27.0
+      "min_credits": 26.0
     }
   ],
   "courses": [
@@ -1176,83 +1176,6 @@
       "elective": true,
       "terms": [
         6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152104",
-      "name": "工业水处理设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152105",
-      "name": "给排水工程概预算设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152106",
-      "name": "BIM水厂设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152108",
-      "name": "BIM管网设计",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        6
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152109",
-      "name": "BIM工程造价（市政）",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        7
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152110",
-      "name": "智慧水务实训",
-      "credits": 1.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        7
-      ],
-      "prerequisites": []
-    },
-    {
-      "code": "T152111",
-      "name": "毕业实习Ⅱ",
-      "credits": 2.0,
-      "category": "实践",
-      "elective": true,
-      "terms": [
-        8
       ],
       "prerequisites": []
     }

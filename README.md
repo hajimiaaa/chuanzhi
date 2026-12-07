@@ -173,7 +173,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   │   ├── 转专业管理办法-枣庄学院-2025.json   21 条 / 2 处缺口
 │   │   └── 转专业通知-枣庄学院-2024级.json     17 条 / 5 处缺口
 │   └── programs/            培养方案
-│       ├── *-2023级.json                     ✅ 官方方案 54 份 / 4259 门课
+│       ├── *-2023级.json                     ✅ 官方方案 53 份 / 4195 门课
 │       └── 样例-计算机科学与技术.json            ⚠️ 样例数据（41 门，演示用）
 ├── tools/
 │   ├── export_prompts.py          开发过程留痕导出工具
@@ -219,7 +219,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 ```bash
 pip install pdfplumber
 
-# 批量：整份学院 PDF → 自动分专业（54 份方案就是这么来的）
+# 批量：整份学院 PDF → 自动分专业（53 份方案就是这么来的）
 py -3.11 tools/batch_build_programs.py \
     --dir docs/调研原始材料/校方文件 --out-dir data/programs
 
