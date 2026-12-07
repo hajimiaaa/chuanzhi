@@ -42,20 +42,26 @@ PATTERNS = {
 # 前端单测数是另一个量，不能和后端混着比（「…（82 项单测）」曾被误判成后端不一致）
 NOT_BACKEND = ("前端", "frontend", "vitest", "npm test")
 
+# 描述历史数字的行要跳过：本项目会在文档里写「曾写 67 passed」「遗留的 9 个接口」，
+# 那是在记录修复过程，不是声称当前状态。不跳过就会自指——
+# 检查脚本抓到的是"关于它自己抓到了什么"的说明文字。
+HISTORY_MARKERS = ("曾", "遗留", "修正前", "修复前", "之前", "历史", "旧值", "当时")
+
 
 def collect(text: str) -> dict[str, list[int]]:
     found: dict[str, list[int]] = {}
     for label, pattern in PATTERNS.items():
         values = []
         for m in pattern.finditer(text):
-            if label == "单测数":
-                # 看整行而不是前几个字符：「frontend/src/ … （82 项单测）」
-                # 中间隔着一长串目录名，「前端」两个字根本不在附近
-                start = text.rfind("\n", 0, m.start()) + 1
-                end = text.find("\n", m.end())
-                line = text[start:end if end != -1 else len(text)].lower()
-                if any(k in line for k in NOT_BACKEND):
-                    continue
+            # 数字前后要看**整行**：既可能是「frontend/src/ …（82 项单测）」，
+            # 也可能是「曾写 67 passed」这类历史叙述。
+            start = text.rfind("\n", 0, m.start()) + 1
+            end = text.find("\n", m.end())
+            line = text[start:end if end != -1 else len(text)].lower()
+            if label == "单测数" and any(k in line for k in NOT_BACKEND):
+                continue
+            if any(k in line for k in HISTORY_MARKERS):
+                continue
             values.extend(int(g) for g in m.groups() if g)
         if values:
             found[label] = values
