@@ -672,6 +672,15 @@
   color: var(--ink-muted);
 }
 
+/* 「已排 53 / 75」下面那行解释：差的那些是选修池，不是漏了 */
+.tile__hint {
+  margin-top: 3px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
 /* ---------- 类别学分 meter ---------- */
 
 .meters {

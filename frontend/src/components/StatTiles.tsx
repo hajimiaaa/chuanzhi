@@ -15,6 +15,8 @@ interface Props {
   warningCount: number
   placedCourses: number
   totalCourses: number
+  /** 未排入的选修课数量：它们是**可选池**，不必全修，界面上要说清楚 */
+  unplacedElective?: number
 }
 
 export function StatTiles({
@@ -24,6 +26,7 @@ export function StatTiles({
   warningCount,
   placedCourses,
   totalCourses,
+  unplacedElective = 0,
 }: Props) {
   const earned = round1(totalEarned)
   const gap = round1(Math.max(totalMin - earned, 0))
@@ -57,6 +60,11 @@ export function StatTiles({
             <span className="muted"> / {totalCourses}</span>
           </div>
           <div className="tile__label">已排课程</div>
+          {unplacedElective > 0 && (
+            <div className="tile__hint">
+              其余 {unplacedElective} 门属选修池，不必全修
+            </div>
+          )}
         </div>
         <div className="tile">
           <div className={`tile__value tabular ${errorCount > 0 ? 'tile__value--bad' : ''}`}>

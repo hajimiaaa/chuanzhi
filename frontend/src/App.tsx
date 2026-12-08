@@ -342,6 +342,11 @@ function Workbench({ currentId, programs, majors, onPick, health }: WorkbenchPro
             warningCount={visibleSummary?.warning ?? 0}
             placedCourses={history.current.items.length}
             totalCourses={program.courses.length}
+            unplacedElective={
+              program.courses.filter(
+                (c) => c.elective && !history.current.items.some((i) => i.course_code === c.code),
+              ).length
+            }
           />
 
           <div className="panel">
