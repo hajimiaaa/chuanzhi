@@ -22,6 +22,7 @@ import { MajorPicker } from '@/components/MajorPicker'
 import { RulesView } from '@/components/RulesView'
 import { StatTiles } from '@/components/StatTiles'
 import { TermBoard } from '@/components/TermBoard'
+import { UnplacedPanel } from '@/components/UnplacedPanel'
 import { useHealth } from '@/hooks/useHealth'
 import { useProgram } from '@/hooks/useProgram'
 import { useValidation } from '@/hooks/useValidation'
@@ -359,6 +360,12 @@ function Workbench({ currentId, programs, majors, onPick, health }: WorkbenchPro
                 have: credits.byCategory[r.category] ?? 0,
               }))
               .filter((x) => x.have < x.need)}
+          />
+
+          <UnplacedPanel
+            program={program}
+            items={history.current.items}
+            onAdd={(courseCode, term) => dispatch({ type: 'ADD_COURSE', courseCode, term })}
           />
 
           <div className="panel">

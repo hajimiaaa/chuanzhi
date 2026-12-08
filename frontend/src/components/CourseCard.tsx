@@ -45,6 +45,14 @@ export function CourseCardBody({
       <span className="course__name" title={course.name}>
         {course.name}
       </span>
+      {/* 选修课打一个「选」角标：同类别里它和必修课颜色一样，
+          但两者的约束完全不同——必修少一门就是没修完，选修只要够学分。
+          用文字而不是只靠颜色区分，色觉障碍也能看清。 */}
+      {course.elective && (
+        <span className="course__elective" title="选修课：不必全修，修够学分要求即可">
+          选
+        </span>
+      )}
       <span className="course__credits tabular">{formatCredits(course.credits)}</span>
       {conflictCount > 0 && (
         <span className="course__flag" title={`${conflictCount} 条冲突`} aria-label={`${conflictCount} 条冲突`}>

@@ -1824,3 +1824,102 @@
     background: #2a1717;
   }
 }
+
+/* ---------- 未排入课程 ---------- */
+.unplaced {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* 有必修课没排时整条变红：这比"总学分还差一点"严重得多 */
+.unplaced--alert {
+  border-color: #e8b4b0;
+  background: #fdf4f3;
+}
+
+@media (prefers-color-scheme: dark) {
+  .unplaced--alert {
+    border-color: #7a3a36;
+    background: #2a1a19;
+  }
+}
+
+.unplaced__summary {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  cursor: pointer;
+  list-style: none;
+}
+
+.unplaced__summary::-webkit-details-marker {
+  display: none;
+}
+
+.unplaced__title {
+  font-weight: 600;
+}
+
+.unplaced__alert {
+  color: #b3261e;
+}
+
+.unplaced__group {
+  margin: 10px 0 4px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.unplaced__group--alert {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.unplaced__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.unplaced__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.unplaced__list li:last-child {
+  border-bottom: 0;
+}
+
+.unplaced__code {
+  min-width: 96px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.unplaced__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 「选」角标：选修课与必修课在同类里同色，靠这个字区分 */
+.course__elective {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
