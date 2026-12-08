@@ -619,6 +619,21 @@
   font-weight: 650;
 }
 
+/* 「超出 9.5」用中性色：这不是警告，只是两个口径不同 */
+.stats__over {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats__hint {
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  opacity: 0.85;
+  max-width: 46ch;
+}
+
 @media (prefers-color-scheme: dark) {
   .stats__ok {
     color: var(--status-good);

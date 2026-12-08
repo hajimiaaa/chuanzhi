@@ -41,13 +41,28 @@ export function StatTiles({
           <span className="stats__figure-den muted"> / {formatCredits(totalMin)}</span>
         </div>
         <div className="stats__figure-label">
-          总学分
+          已修学分 / 最低要求
           {met ? (
-            <span className="stats__ok"> 已达毕业要求</span>
+            <>
+              <span className="stats__ok"> 已达毕业要求</span>
+              {earned > totalMin && (
+                <span className="stats__over">
+                  {' '}
+                  · 超出 {formatCredits(round1(earned - totalMin))}
+                </span>
+              )}
+            </>
           ) : (
             <span className="muted"> · 还差 {formatCredits(gap)} 学分</span>
           )}
         </div>
+        {/* 超出不是错误：培养方案本身安排的必修课就比最低要求多，
+            选修又按整门挑。这两个数字口径不同，不解释就会被当成 bug。 */}
+        {met && earned > totalMin && (
+          <div className="stats__hint">
+            超出部分来自培养方案本身：必修课安排的总学分就高于毕业最低要求，选修按整门计也会有零头
+          </div>
+        )}
         <div className="stats__rail" aria-hidden="true">
           <div className="stats__fill" style={{ width: `${ratio * 100}%` }} />
         </div>
