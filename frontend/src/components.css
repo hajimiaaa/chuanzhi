@@ -440,6 +440,51 @@
   gap: 4px;
 }
 
+/* 数值类冲突（学期超载）下的课程清单：默认收起，展开后逐行列出 */
+.conflict__courses {
+  margin-top: 6px;
+}
+
+.conflict__courses > summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--ink-muted);
+  user-select: none;
+}
+
+.conflict__courses > summary:hover {
+  color: var(--ink);
+}
+
+.conflict__course-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.conflict__course-list li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 0;
+  font-size: 11.5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.conflict__course-list li:last-child {
+  border-bottom: 0;
+}
+
+.conflict__course-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .chain__item {
   display: inline-flex;
   align-items: center;

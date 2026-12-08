@@ -63,6 +63,31 @@ export function ConflictCard({ conflict, program, isFocused, onFocus }: Props) {
       {!hasRatio(conflict) && conflict.course_codes.length > 0 && (
         <CourseChain codes={conflict.course_codes} courses={courses} />
       )}
+
+      {/* 数值类冲突（学期超载 / 学分缺口）过去只给一条对比条，
+          用户看得到"35 / 30"，却看不到"到底是哪几门课堆上去的"。
+          这里补一个可展开的清单——默认收起，因为超载往往涉及十几门。 */}
+      {hasRatio(conflict) && conflict.course_codes.length > 0 && (
+        <details className="conflict__courses">
+          <summary>
+            涉及 {conflict.course_codes.length} 门课<span className="muted tiny">（展开查看）</span>
+          </summary>
+          <ul className="conflict__course-list">
+            {conflict.course_codes.map((code) => {
+              const course = courses.get(code)
+              return (
+                <li key={code}>
+                  <span className="tabular">{code}</span>
+                  {course && <span className="conflict__course-name">{course.name}</span>}
+                  {course && (
+                    <span className="muted tabular tiny">{formatCredits(course.credits)} 学分</span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </details>
+      )}
     </article>
   )
 }
