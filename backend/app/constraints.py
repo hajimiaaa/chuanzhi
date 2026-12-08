@@ -432,8 +432,14 @@ def check_term_load(plan: Plan, program: Program) -> list:
             out.append(
                 Conflict(
                     kind="term_overload",
-                    severity=SEVERITY_ERROR,
-                    message=f"第 {term} 学期安排了 {load} 学分，超过每学期上限 {cap} 学分",
+                    # 警告而非错误：培养方案本身常在某学期安排超出校级上限的课量
+                    # （实测有专业第 6 学期排了 54 学分），那是学生选课时自己取舍的事。
+                    # 标成红色「错误」会让用户一打开就以为规划坏了——而他什么都没做。
+                    severity=SEVERITY_WARNING,
+                    message=(
+                        f"第 {term} 学期安排了 {load} 学分，超过每学期上限 {cap} 学分。"
+                        f"培养方案本身可能就这么排，选课时需要取舍；若是你手动拖入的，请调整"
+                    ),
                     course_codes=tuple(sorted(per_term[term])),
                     term=term,
                     expected=cap,

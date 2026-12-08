@@ -6,6 +6,7 @@ import random
 
 from app.constraints import (
     KIND_ORDER,
+    SEVERITY_WARNING,
     check_all,
     check_credit_rules,
     check_plan_integrity,
@@ -267,6 +268,18 @@ def test_term_overload(program):
     hits = find(check_term_load(plan, program), "term_overload")
     assert len(hits) == 1
     assert (hits[0].expected, hits[0].actual) == (10.0, 11.0)
+
+
+def test_term_overload_is_warning_not_error(program):
+    """学期超载是**警告**，不是错误。
+
+    培养方案本身常在某一学期安排超出校级上限的课量（实测有专业第 6 学期排 54 学分），
+    那是学生选课时自己取舍的事。标成红色「错误」，用户一打开就以为规划坏了——
+    而他什么都没做。这条测试锁住这个产品判断，防止以后被"顺手改回 error"。
+    """
+    plan = make_plan([("CS101", 1), ("CS102", 1), ("GE101", 1)])
+    hits = find(check_term_load(plan, program), "term_overload")
+    assert hits[0].severity == SEVERITY_WARNING
 
 
 def test_zero_cap_means_no_limit(program):
