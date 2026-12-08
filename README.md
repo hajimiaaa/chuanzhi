@@ -177,6 +177,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │       └── 样例-计算机科学与技术.json            ⚠️ 样例数据（41 门，演示用）
 ├── tools/
 │   ├── export_prompts.py          开发过程留痕导出工具
+│   ├── build_prompt_index.py      为留痕导出生成索引（去重 + 只留真需求）
 │   ├── build_majors_json.py       官方专业目录 xlsx → JSON（可复现的数据管道）
 │   ├── build_rules_json.py        转专业通知 txt → JSON（引用逐字回溯）
 │   ├── build_transfer_rules_json.py  转专业管理办法 txt → JSON（同上，另一条独立管道）
@@ -273,6 +274,15 @@ py -3.11 tools/build_program_from_pdf.py \
 本作品的完整 AI 协作开发过程记录在 `docs/prompts/` 目录下，由 `tools/export_prompts.py` 从开发会话中自动导出，包含每次迭代的完整 Prompt 链。
 
 每条 Git 提交对应一次与 AI 的核心对话或一个功能模块的落地。
+
+**先看 [`docs/prompts/索引.md`](docs/prompts/索引.md)。** 那里回答两个问题：
+
+- 26 份导出不是 26 次独立对话——**每次导出都是累积快照**，后一份完整包含前一份。
+  索引会告诉你每份**新增**了多少轮（已扣除重复），所以你不必翻 20 万行。
+- 每份文件里哪些发言**是真正的需求**。索引只列 ≥15 字的，"改一下把"这类操作指令不占位置。
+
+索引由 `tools/build_prompt_index.py` 生成，CI 会检查它是否过期——
+**过期的索引比没有索引更糟**，它会把「去哪找什么」指向错的地方。
 
 ---
 

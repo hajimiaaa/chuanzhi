@@ -34,6 +34,12 @@ jobs:
           python tools/validate_rules_json.py
           python tools/check_doc_consistency.py
 
+      # 索引是自动生成的，过期的索引比没有更糟——它会把「去哪找什么」指向错的地方
+      - name: Prompt 索引是否最新
+        run: |
+          python tools/build_prompt_index.py
+          git diff --exit-code docs/prompts/索引.md
+
       - name: 安装后端依赖
         run: pip install -r backend/requirements.txt
 
