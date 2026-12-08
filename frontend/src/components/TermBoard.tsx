@@ -82,6 +82,11 @@ export function TermBoard({
     const severity = new Map<string, string | null>()
     const rank: Record<string, number> = { error: 0, warning: 1, info: 2 }
     for (const conflict of conflicts) {
+      // 学期级问题（某学期学分超上限）不属于任何一门课：它的 course_codes
+      // 是**整个学期**的课程列表。若照常累加，拖一门课进来就会让该学期
+      // 每张卡片都亮红标——用户没法从中认出到底是哪一步出了问题。
+      // 这类冲突留给右侧面板展示，不落到单张卡上。
+      if (conflict.kind === 'term_overload') continue
       for (const code of conflict.course_codes) {
         counts.set(code, (counts.get(code) ?? 0) + 1)
         const current = severity.get(code) ?? null
