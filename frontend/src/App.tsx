@@ -347,6 +347,18 @@ function Workbench({ currentId, programs, majors, onPick, health }: WorkbenchPro
                 (c) => c.elective && !history.current.items.some((i) => i.course_code === c.code),
               ).length
             }
+            unplacedCompulsory={
+              program.courses.filter(
+                (c) => !c.elective && !history.current.items.some((i) => i.course_code === c.code),
+              ).length
+            }
+            unmetCategories={program.credit_rules
+              .map((r) => ({
+                category: r.category,
+                need: r.min_credits,
+                have: credits.byCategory[r.category] ?? 0,
+              }))
+              .filter((x) => x.have < x.need)}
           />
 
           <div className="panel">

@@ -670,6 +670,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 未达毕业要求：总学分够但类别/必修课有缺口——这个必须比"还差 N 学分"更醒目，
+   因为它比单纯差学分更容易被忽略（数字看着是够的） */
+.stats__bad {
+  color: #b3261e;
+  font-weight: 650;
+}
+
+.stats__hint--bad {
+  color: #b3261e;
+  opacity: 0.95;
+}
+
 .stats__hint {
   margin-top: 2px;
   font-size: 10.5px;

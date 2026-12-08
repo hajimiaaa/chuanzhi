@@ -17,6 +17,10 @@ interface Props {
   totalCourses: number
   /** 未排入的选修课数量：它们是**可选池**，不必全修，界面上要说清楚 */
   unplacedElective?: number
+  /** 未排入的**必修**课数量：必修少一门就是真缺，必须显眼 */
+  unplacedCompulsory?: number
+  /** 未达标的学分类别（总学分够了也可能有类别不够） */
+  unmetCategories?: Array<{ category: string; need: number; have: number }>
 }
 
 export function StatTiles({
@@ -27,10 +31,19 @@ export function StatTiles({
   placedCourses,
   totalCourses,
   unplacedElective = 0,
+  unplacedCompulsory = 0,
+  unmetCategories = [],
 }: Props) {
   const earned = round1(totalEarned)
   const gap = round1(Math.max(totalMin - earned, 0))
-  const met = earned >= totalMin
+  const creditsMet = earned >= totalMin
+  // 毕业要求不是"总学分够了"，要同时满足三件事：
+  //   ① 总学分够；② 每一类都够；③ 必修课**一门不少**。
+  //
+  // 第 ③ 条必须单独判：培养方案里必修课的学分总和（55.5）本来就高于最低要求（48），
+  // 所以拿掉一门必修后"必修"类仍然显示达标——但必修课是不能互相顶替的，
+  // 少一门就是没修完。只看类别会得出"已达毕业要求"这种危险结论。
+  const met = creditsMet && unmetCategories.length === 0 && unplacedCompulsory === 0
   const ratio = totalMin > 0 ? Math.min(earned / totalMin, 1) : 1
 
   return (
@@ -52,12 +65,28 @@ export function StatTiles({
                 </span>
               )}
             </>
-          ) : (
+          ) : !creditsMet ? (
             <span className="muted"> · 还差 {formatCredits(gap)} 学分</span>
+          ) : unplacedCompulsory > 0 ? (
+            <span className="stats__bad"> · 有 {unplacedCompulsory} 门必修课未排入</span>
+          ) : (
+            <span className="stats__bad"> · 总学分够，但有类别未达标</span>
           )}
         </div>
-        {/* 超出不是错误：培养方案本身安排的必修课就比最低要求多，
-            选修又按整门挑。这两个数字口径不同，不解释就会被当成 bug。 */}
+
+        {/* 缺口优先于"超出"提示：少了必修课还说"超出 9.5"是误导 */}
+        {!met && (unmetCategories.length > 0 || unplacedCompulsory > 0) && (
+          <div className="stats__hint stats__hint--bad">
+            {unplacedCompulsory > 0 &&
+              `${unplacedCompulsory} 门必修课未排入——必修课不能互相顶替，需全部修完`}
+            {unplacedCompulsory > 0 && unmetCategories.length > 0 && '　·　'}
+            {unmetCategories.length > 0 &&
+              `未达标：${unmetCategories
+                .map((u) => `${u.category} 还差 ${formatCredits(round1(u.need - u.have))}`)
+                .join('、')}`}
+          </div>
+        )}
+
         {met && earned > totalMin && (
           <div className="stats__hint">
             超出部分来自培养方案本身：必修课安排的总学分就高于毕业最低要求，选修按整门计也会有零头
