@@ -12,6 +12,12 @@ interface Props {
   courses: Course[]
   credits: number
   limit: number
+  /**
+   * 是否把"超过上限"标红。
+   * 不由 `credits > limit` 自行判断，而由上层决定——系统生成的默认规划里
+   * 培养方案本身就超量，那不是用户的错，不该一打开就满屏红字。
+   */
+  overLimitActive: boolean
   conflictCountByCode: Map<string, number>
   worstSeverityByCode: Map<string, string | null>
   focusCodes: Set<string>
@@ -28,6 +34,7 @@ export function TermLane({
   courses,
   credits,
   limit,
+  overLimitActive,
   conflictCountByCode,
   worstSeverityByCode,
   focusCodes,
@@ -38,7 +45,7 @@ export function TermLane({
 }: Props) {
   const { setNodeRef, isOver } = useDroppable({ id: `term-${term}`, data: { term } })
 
-  const overLimit = limit > 0 && credits > limit
+  const overLimit = overLimitActive && limit > 0 && credits > limit
   const ratio = limit > 0 ? Math.min(credits / limit, 1) : 0
 
   return (

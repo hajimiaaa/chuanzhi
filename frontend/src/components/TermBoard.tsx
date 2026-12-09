@@ -70,7 +70,7 @@ export function TermBoard({
 
   const index = useMemo(() => courseIndex(program), [program])
 
-  const { byTerm, conflictCountByCode, worstSeverityByCode } = useMemo(() => {
+  const { byTerm, conflictCountByCode, worstSeverityByCode, overloadTerms } = useMemo(() => {
     const terms = new Map<number, Course[]>()
     for (let t = 1; t <= program.total_terms; t += 1) terms.set(t, [])
     for (const item of items) {
@@ -81,12 +81,19 @@ export function TermBoard({
     const counts = new Map<string, number>()
     const severity = new Map<string, string | null>()
     const rank: Record<string, number> = { error: 0, warning: 1, info: 2 }
+    // 哪些学期真的"需要提示超载"。注意 conflicts 是**上层过滤过的**：
+    // 系统生成的默认规划里超载已被滤掉（方案自己就这么排，不是用户的错），
+    // 所以这里不能自己判断 credits > limit，要看有没有对应的冲突。
+    const overload = new Set<number>()
     for (const conflict of conflicts) {
       // 学期级问题（某学期学分超上限）不属于任何一门课：它的 course_codes
       // 是**整个学期**的课程列表。若照常累加，拖一门课进来就会让该学期
       // 每张卡片都亮红标——用户没法从中认出到底是哪一步出了问题。
       // 这类冲突留给右侧面板展示，不落到单张卡上。
-      if (conflict.kind === 'term_overload') continue
+      if (conflict.kind === 'term_overload') {
+        if (conflict.term > 0) overload.add(conflict.term)
+        continue
+      }
       for (const code of conflict.course_codes) {
         counts.set(code, (counts.get(code) ?? 0) + 1)
         const current = severity.get(code) ?? null
@@ -95,7 +102,12 @@ export function TermBoard({
         }
       }
     }
-    return { byTerm: terms, conflictCountByCode: counts, worstSeverityByCode: severity }
+    return {
+      byTerm: terms,
+      conflictCountByCode: counts,
+      worstSeverityByCode: severity,
+      overloadTerms: overload,
+    }
   }, [program.total_terms, items, index, conflicts])
 
   const creditsByTerm = useMemo(() => {
@@ -159,6 +171,7 @@ export function TermBoard({
             courses={byTerm.get(term) ?? []}
             credits={creditsByTerm.get(term) ?? 0}
             limit={program.max_credits_per_term}
+            overLimitActive={overloadTerms.has(term)}
             conflictCountByCode={conflictCountByCode}
             worstSeverityByCode={worstSeverityByCode}
             focusCodes={focusCodes}
