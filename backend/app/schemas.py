@@ -56,7 +56,10 @@ class PlanIn(BaseModel):
 
 
 class ExplainIn(PlanIn):
-    pass
+    # 系统生成的默认规划里，"学期超载"是培养方案本身的安排，不是用户的问题。
+    # 前端在用户还没改动过时会传 true，让解释和冲突面板的结论保持一致——
+    # 否则会出现"面板说未发现问题、AI 解读说警告 2"这种自相矛盾。
+    suppress_overload: bool = False
 
 
 class CreditGapIn(BaseModel):

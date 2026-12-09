@@ -32,6 +32,9 @@ SEVERITY_INFO = "info"
 
 DATA_STATUS_SAMPLE = "sample"
 DATA_STATUS_OFFICIAL = "official"
+# 用户上传解析出来的方案：数据是真的，但**没有经过我们的人工核对**。
+# 和 official 分开，界面上才能如实说明可信度不同。
+DATA_STATUS_IMPORTED = "imported"
 
 SCHEDULE_AVAILABLE = "available"
 SCHEDULE_NOT_AVAILABLE = "not_available"
@@ -637,7 +640,7 @@ class RuleDoc:
             raise ModelError(f"{where} 的 doc_type {doc_type!r} 不在 {RULE_DOC_TYPES} 中")
 
         data_status = str(d.get("data_status") or DATA_STATUS_SAMPLE).strip()
-        if data_status not in (DATA_STATUS_SAMPLE, DATA_STATUS_OFFICIAL):
+        if data_status not in (DATA_STATUS_SAMPLE, DATA_STATUS_OFFICIAL, DATA_STATUS_IMPORTED):
             raise ModelError(f"{where} 的 data_status 非法: {data_status!r}")
 
         provisions = tuple(

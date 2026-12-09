@@ -224,8 +224,10 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
       program_id: currentId,
       items: sortItems(history.current.items),
       completed: history.current.completed,
+      // 与冲突面板保持同一口径：用户没改动过时，学期超载不算问题
+      suppress_overload: !isDirty,
     }),
-    [currentId, history.current.items, history.current.completed],
+    [currentId, history.current.items, history.current.completed, isDirty],
   )
 
   const handleMove = useCallback(

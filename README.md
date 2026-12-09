@@ -166,7 +166,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   │   ├── sse.py           SSE 帧格式与响应头（纯标准库）
 │   │   ├── schemas.py       API 请求模型（Pydantic 只出现在这一层与 main.py）
 │   │   └── main.py          FastAPI 入口
-│   ├── tests/               约束引擎、接口、流式、规则与补修单测（165 项）
+│   ├── tests/               约束引擎、接口、流式、规则与补修单测（172 项）
 │   ├── pytest.ini
 │   └── requirements.txt
 ├── frontend/                React 前端
@@ -269,7 +269,7 @@ py -3.11 tools/build_program_from_pdf.py \
 | 步骤 | 内容 |
 |---|---|
 | 零依赖数据校验 | 三个脚本：培养方案、转专业规则、文档数字一致性 |
-| 后端 | 165 项单测 |
+| 后端 | 172 项单测 |
 | 前端 | typecheck + 82 项单测 |
 
 **零依赖那一步刻意排在 `pip install` 之前**——它同时证明了

@@ -111,20 +111,32 @@ async def import_program(request: Request):
     """
     import tempfile
 
+    from starlette.concurrency import run_in_threadpool
+
     from app.pdf_import import ImportError_, parse_pdf, save_imported
 
+    MAX_BYTES = 30 * 1024 * 1024
+
+    # 先看请求声明的长度：大文件在读完之前就拒掉，不把它整个读进内存。
+    # 只看 Content-Length 不够可靠（客户端可以不填），所以读完后还要再判一次。
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_BYTES:
+        raise HTTPException(status_code=413, detail="文件超过 30MB 上限")
+
     body = await request.body()
+    if len(body) > MAX_BYTES:
+        raise HTTPException(status_code=413, detail="文件超过 30MB 上限")
     if len(body) < 1024:
         raise HTTPException(status_code=400, detail="文件太小，不像是培养方案 PDF")
     if not body[:4] == b"%PDF":
         raise HTTPException(status_code=400, detail="不是 PDF 文件（缺少 %PDF 文件头）")
-    if len(body) > 30 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="文件超过 30MB 上限")
 
     tmp = Path(tempfile.mktemp(suffix=".pdf"))
     try:
         tmp.write_bytes(body)
-        parsed = parse_pdf(tmp, "用户上传.pdf")
+        # pdfplumber 是同步阻塞的，一份几百页的 PDF 要几秒。
+        # 直接 await 会卡住整个事件循环——期间所有其他请求都没响应。
+        parsed = await run_in_threadpool(parse_pdf, tmp, "用户上传.pdf")
         saved = [save_imported(item, "用户上传.pdf") for item in parsed]
     except ImportError_ as exc:
         raise HTTPException(status_code=422, detail=str(exc))
@@ -335,6 +347,9 @@ def explain(body: ExplainIn):
     """mock 模式下的可验证入口 —— 否则适配层就是一段无人调用的死代码。"""
     program = _get_program(body.program_id)
     conflicts = check_all(_to_plan(body), program)
+    if body.suppress_overload:
+        # 与前端冲突面板同一口径：默认规划不把"学期超载"当问题
+        conflicts = [c for c in conflicts if c.kind != "term_overload"]
     return {
         "program_id": program.id,
         "summary": summarize(conflicts),

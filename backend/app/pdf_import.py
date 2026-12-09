@@ -134,14 +134,16 @@ def save_imported(parsed: dict, source_name: str) -> dict:
     suffix = "" if parsed["terms"] == 8 else ("（3+2）" if parsed["terms"] == 4 else "（专科）")
     display = parsed["name"] + suffix
 
-    slug = re.sub(r"[（）()+\s]", "", display)
+    # 文件名来自 PDF 里的文本，必须彻底清洗：斜杠会把文件写到别的目录，
+    # ".." 更是直接的路径穿越。只保留字母数字与汉字。
+    slug = re.sub(r"[^\w一-龥]", "", display)
     pid = f"{slug}-导入{stamp}"
     payload = {
         "id": pid,
         "name": display,
         "college": "用户上传",
         "campus": "—",
-        "data_status": "official",
+        "data_status": "imported",
         "note": (
             f"由用户上传的《{source_name}》解析生成。"
             f"学制：{parsed['kind']}（{parsed['terms']} 个学期）。"
@@ -173,7 +175,7 @@ def save_imported(parsed: dict, source_name: str) -> dict:
         "name": display,
         "college": "用户上传",
         "campus": "—",
-        "data_status": "official",
+        "data_status": "imported",
         "schedule_status": "not_available",
         "total_terms": parsed["terms"],
         "total_min_credits": parsed["total_min"],

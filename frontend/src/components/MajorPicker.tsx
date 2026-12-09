@@ -50,20 +50,30 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
     }
   }
 
-  const byMajorName = useMemo(() => {
-    const map = new Map<string, ProgramSummary>()
+  // 两级索引：
+  //   exact —— 「学院|专业名」，最可靠
+  //   base  —— 只按专业名，跨学院兜底
+  //
+  // 为什么需要兜底：培养方案是 2023 级、专业目录是 2024 级，
+  // 两年之间院系调整过——「人工智能 / 物联网工程 / 数据科学与大数据技术」
+  // 在方案里挂在信息科学与工程学院，在目录里已经划到人工智能学院。
+  // 只按「学院|专业」精确匹配，这些专业永远显示「未接入」。
+  const index = useMemo(() => {
+    const exact = new Map<string, ProgramSummary>()
+    const base = new Map<string, ProgramSummary[]>()
     for (const summary of programs) {
-      // 3+2 与专科不是四年制本科，**不能**挂到专业目录里的同名专业上。
-      // 目录里「计算机科学与技术」招的是四年制；如果拿 3+2 的方案去匹配，
-      // 用户点进去会看到"4 个学期、71 学分"，只会以为数据错了。
-      // 宁可显示「未接入」，也不给一份学制对不上的方案。
+      // 3+2 与专科不是四年制本科，不能挂到目录里的同名专业上
       if (summary.total_terms !== 8) continue
-      // 培养方案名带「专业」后缀（「产品设计专业」），专业目录里是「产品设计」。
-      // 不去掉后缀，真实方案一个都匹配不上——数据接进来了，用户却选不到。
-      const key = `${summary.college}|${summary.name.replace(/专业$/, '')}`
-      map.set(key, summary)
+      // 去掉「专业」后缀与方向括号：
+      // 「计算机科学与技术（云计算）专业」→「计算机科学与技术」
+      const bare = summary.name.replace(/专业$/, '').replace(/[（(].*?[)）]/g, '')
+      const key = `${summary.college}|${bare}`
+      if (!exact.has(key)) exact.set(key, summary)
+      const list = base.get(bare) ?? []
+      list.push(summary)
+      base.set(bare, list)
     }
-    return map
+    return { exact, base }
   }, [programs])
 
   /**
@@ -74,12 +84,18 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
    * 不在"可转专业"的范围内，见《通知》的不得转专业条款）。
    */
   const matchProgram = (college: string, majorName: string, tags?: string[]) => {
-    const exact = byMajorName.get(`${college}|${majorName}`)
-    if (exact) return exact
-    if (tags && tags.length > 0) return undefined
+    if (tags && tags.length > 0) return undefined   // （春季）/（专升本）等特殊招生口径不匹配
     const bare = majorName.replace(/[（(].*?[)）]/g, '')
-    if (bare === majorName) return undefined
-    return byMajorName.get(`${college}|${bare}`)
+
+    // ① 同学院 + 同名
+    const hit = index.exact.get(`${college}|${majorName}`) ?? index.exact.get(`${college}|${bare}`)
+    if (hit) return hit
+
+    // ② 跨学院按专业名兜底（应对 2023→2024 的院系调整）。
+    //    同一个专业名可能有多个方案（如「计算机科学与技术」的三个方向），
+    //    取第一个——名字里带着方向，用户点进去能看到是哪个。
+    const same = index.base.get(majorName) ?? index.base.get(bare)
+    return same?.[0]
   }
 
   const rows = useMemo(() => {
@@ -104,7 +120,7 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
     return out
     // matchProgram 依赖 programs，后者已进依赖数组
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc, query, byMajorName])
+  }, [doc, query, index])
 
   const ready = rows.filter((r) => r.program)
   // 用户上传的方案：college 是「用户上传」，与专业目录不对应，单独成段

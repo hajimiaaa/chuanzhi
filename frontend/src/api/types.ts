@@ -49,7 +49,8 @@ export interface CreditRule {
   min_credits: number
 }
 
-export type DataStatus = 'sample' | 'official'
+// imported = 用户上传解析出来的，没经过人工核对
+export type DataStatus = 'sample' | 'official' | 'imported'
 export type ScheduleStatus = 'available' | 'not_available'
 
 export interface Program {
