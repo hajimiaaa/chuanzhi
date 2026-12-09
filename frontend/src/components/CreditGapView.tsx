@@ -23,7 +23,7 @@ import type {
 } from '@/api/types'
 import { CreditAuditSheet } from '@/components/CreditAuditSheet'
 import { useCreditGap } from '@/hooks/useCreditGap'
-import { SAMPLE_TRANSCRIPT, makeCompleted } from '@/lib/transcript'
+import { makeCompleted, makeSampleTranscript } from '@/lib/transcript'
 import { usePlan } from '@/state/PlanContext'
 
 interface Props {
@@ -117,7 +117,14 @@ export function CreditGapView({ program }: Props) {
           completed={completed}
           onAdd={(item) => dispatch({ type: 'UPSERT_COMPLETED', completed: item })}
           onRemove={(courseCode) => dispatch({ type: 'REMOVE_COMPLETED', courseCode })}
-          onSample={() => dispatch({ type: 'REPLACE_COMPLETED', completed: SAMPLE_TRANSCRIPT })}
+          // 按当前方案生成：写死的课号只对样例方案有效，
+          // 换到真实专业（课号是 S111001 这种）会 33 门全部对不上
+          onSample={() =>
+            dispatch({
+              type: 'REPLACE_COMPLETED',
+              completed: program ? makeSampleTranscript(program) : [],
+            })
+          }
           onClear={() => dispatch({ type: 'REPLACE_COMPLETED', completed: [] })}
         />
         <PolicyNote />

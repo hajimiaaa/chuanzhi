@@ -92,3 +92,38 @@ export const SAMPLE_TRANSCRIPT: CompletedCourse[] = [
   t('SE004', '软件项目管理', 2, 91),
   t('SE005', '人机交互', 2, 84),
 ]
+
+/**
+ * 按**当前方案**生成一份示例成绩单。
+ *
+ * 原先那份写死的 33 门用的是样例方案的课号（CS101…）。一旦切到真实专业
+ * （课号是 S111001 / K131501 这种），33 门会全部对不上，五类清单里只剩
+ * 「待认定」和「需补修」——演示直接失效。
+ *
+ * 所以改成从当前方案里取课，并刻意造出五种结果，让任何专业都能演示：
+ *   大多数课号对得上且通过 → 已认定
+ *   留一门改成分数不及格   → 需重修
+ *   几门「同名同学分、课号不同」→ 可能可折抵（需教务处确认）
+ *   几门原专业独有课程     → 待认定
+ *   方案里没修的           → 需补修（由后端反推）
+ */
+export function makeSampleTranscript(program: { courses: Array<{ code: string; name: string; credits: number; elective?: boolean }> }): CompletedCourse[] {
+  const required = program.courses.filter((c) => !c.elective)
+
+  const passed = required.slice(0, 18).map((c, i) => t(c.code, c.name, c.credits, 88 - (i % 20)))
+  const failed = required.slice(18, 19).map((c) => t(c.code, c.name, c.credits, 52))
+
+  // 同名同学分、课号不同：模拟"原专业也开过这门课，但编号体系不一样"
+  const overlap = required.slice(19, 25).map((c) =>
+    t(`OLD-${c.code}`, c.name, c.credits, 85),
+  )
+
+  // 原专业独有课程：课号和课名都不在目标方案里
+  const pending = [
+    t('SW201', '软件项目管理', 2, 88),
+    t('SW202', '软件测试技术', 3, 81),
+    t('SW203', '人机交互设计', 2, 90),
+  ]
+
+  return [...passed, ...failed, ...overlap, ...pending]
+}
