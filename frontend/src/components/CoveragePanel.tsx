@@ -23,7 +23,12 @@ interface Props {
 export function CoveragePanel({ majors, programs }: Props) {
   // 只数官方方案。把演示用的样例算进去，会得出「55 / 108」这种
   // 比真实覆盖多一份的数字——一个专门用来标榜诚实的面板，不能自己注水。
-  const official = programs.filter((p) => p.data_status === 'official')
+  //
+  // 也不数 3+2 与专科：专业目录里的 108 个是四年制招生口径，
+  // 拿 3+2 的方案去凑这个分母，等于把"学制对不上的数据"算成覆盖。
+  const official = programs.filter(
+    (p) => p.data_status === 'official' && p.total_terms === 8,
+  )
 
   const rows: Array<{ label: string; value: string; status: Status }> = [
     {

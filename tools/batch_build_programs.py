@@ -197,10 +197,27 @@ def main() -> int:
                 rules.append({"category": cat, "min_credits": round(need if need is not None else have, 1)})
             total_min = round(sum(r["min_credits"] for r in rules), 1)
 
-            slug = re.sub(r"[（）()\s]", "", name)
+            # 解析结果明显不合理时**不写文件**，而不是把错数据入库。
+            # 判据：毕业学分不足 60（任何正规专业都不会这么低）。
+            # 目前触发的是"智慧农业"——它的「各学期时间分配表」抢了锚点，
+            # 真正的教学计划表没被读到，只解析出 14 门 / 40 学分。
+            # 宁可少一个专业，也不留一份错数据：错数据比空缺更容易误导人。
+            if total_min < 60:
+                report.append((pdf_path.name, college,
+                               [(name, start + 1, end + 1, len(courses), total_min)],
+                               f"毕业学分仅 {total_min}，疑似解析不全，已跳过"))
+                continue
+
+            # 非四年制的专业名必须带学制后缀。否则「计算机科学与技术专业」
+            # 会和专业目录里的四年制同名，用户点进去才发现只有 4 个学期、
+            # 71 学分——他没法从名字判断这是 3+2，只会以为数据错了。
+            suffix = "" if terms == 8 else ("（3+2）" if terms == 4 else "（专科）")
+            display = name + suffix
+
+            slug = re.sub(r"[（）()+\s]", "", display)
             payload = {
                 "id": f"{slug}-{args.year}",
-                "name": name,
+                "name": display,
                 "college": college,
                 "campus": "市中校区",
                 "data_status": "official",
@@ -228,7 +245,7 @@ def main() -> int:
             }
 
             if not args.dry_run and courses:
-                dst = out_dir / f"{name}-{args.year}级.json"
+                dst = out_dir / f"{display}-{args.year}级.json"
                 dst.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
             report.append((pdf_path.name, college, [(name, start + 1, end + 1, len(courses), total_min)], ""))
