@@ -62,3 +62,19 @@ def load_env() -> None:
 def env_str(name: str, default: str = "") -> str:
     load_env()
     return os.environ.get(name, "").strip() or default
+
+
+# 部署时需要允许哪些来源访问 API。本地开发保持原有的两个地址；
+# 上线后由环境变量追加真实域名，**不必改代码**。
+_DEFAULT_CORS = "http://localhost:5173,http://127.0.0.1:5173"
+
+
+def cors_origins() -> list[str]:
+    """允许跨域的前端来源。
+
+    本地默认只认 5173（见 CLAUDE.md 的说明：静默换端口会变成难查的跨域失败）。
+    部署时用 CORS_ORIGINS 环境变量覆盖，逗号分隔，例如：
+        CORS_ORIGINS=https://kepath.vercel.app
+    """
+    raw = env_str("CORS_ORIGINS", _DEFAULT_CORS)
+    return [item.strip() for item in raw.split(",") if item.strip()]

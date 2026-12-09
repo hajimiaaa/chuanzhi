@@ -1,0 +1,33 @@
+# 课径 CoursePath 后端服务（systemd）
+#
+# 为什么不用 `nohup uvicorn &`：那种启动方式在
+#   · 服务器重启后不会自动起来
+#   · 进程崩了没人管
+#   · 日志散落，出问题找不到
+# systemd 这三件都替你做了：开机自启、崩溃 3 秒后重启、日志进 journalctl。
+
+[Unit]
+Description=Kepath CoursePath API (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/chuanzhi/backend
+Environment="PATH=/home/admin/chuanzhi/backend/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+
+# 只监听 127.0.0.1：外网访问一律走 nginx，8000 不对公网暴露
+ExecStart=/home/admin/chuanzhi/backend/.venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 1
+
+Restart=always
+RestartSec=3
+
+# 日志进 journald，用 `journalctl -u kepath -f` 看
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

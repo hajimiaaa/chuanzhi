@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/hajimiaaa/chuanzhi/actions/workflows/ci.yml/badge.svg)](https://github.com/hajimiaaa/chuanzhi/actions/workflows/ci.yml)
 
+> 🌐 **在线演示：<http://47.104.191.147/>** —— 打开即用，无需克隆、无需安装。
+> 部署方式与更新流程见 [`docs/部署.md`](docs/部署.md)。
+
 > 把大学四年的培养方案，从一张看不懂的 PDF，变成一张能拖拽调整、实时算学分、自动查冲突的交互式路径图。
 
 **参赛作品** — 第九届传智杯 · 全国高校 Vibe Coding 开发挑战赛 · B 组（个人赛）

@@ -127,6 +127,11 @@ docs/调研原始材料/  调研的原始证据（访谈记录、二手资料、
 - [x] **`docs/技术文档.md`** —— 已定稿，PDF 18 页（上限 30）；含意图控制 / 架构设计 /
       可复现性论证三处必答内容，并主动划出边界。**提交前建议人眼终校一遍 PDF**
 - 后端现状：**165 项单测全绿**，**13 个接口**（`/api/plan/credit-gap` 为最近新增）；前端 82 项单测
+- [x] **已部署上线** —— <http://47.104.191.147/>（阿里云轻量 2核2G / Ubuntu 22.04 / 青岛）。
+      架构：nginx :80 服务前端静态 + 反代 `/api/` 到 uvicorn :8000，systemd 托管（服务名 `kepath`）。
+      两个关键点：① 前端构建时 `VITE_API_BASE=` 留空 → 走相对路径 → **同源，不需要 CORS**；
+      ② nginx 必须 `proxy_buffering off`，否则 SSE 逐字输出会退化成整段弹出。
+      配置文件在 `服务器/`，完整说明见 `docs/部署.md`。**没有域名**（备案要 20 天，赶不上提交），用 IP 访问、无 HTTPS
 - [x] **CI（GitHub Actions）** —— `.github/workflows/ci.yml`：零依赖校验（刻意排在
       `pip install` 之前，顺带证明独立复现链）+ 后端 165 项 + 前端 typecheck/82 项。
       另加 `tools/check_doc_consistency.py`：文档间数字必须一致、接口数须等于 main.py 路由数、

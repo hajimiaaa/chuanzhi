@@ -21,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from app import __version__
+from app.config import cors_origins
 from app.constraints import check_all, summarize
 from app.llm import explain_conflicts, get_provider, stream_conflicts
 from app.models import CompletedCourse, Plan
@@ -49,7 +50,9 @@ app = FastAPI(
 # 不设 allow_credentials：本项目不需要 cookie，设了反而不能用通配的 header。
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    # 来源从环境变量读：部署后前端域名变了，不该为了换一个域名去改代码。
+    # 默认值仍是本地 5173（见 CLAUDE.md：静默换端口会变成难查的跨域失败）。
+    allow_origins=cors_origins(),
     allow_methods=["*"],
     allow_headers=["*"],
 )
