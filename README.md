@@ -3,6 +3,13 @@
 [![CI](https://github.com/hajimiaaa/chuanzhi/actions/workflows/ci.yml/badge.svg)](https://github.com/hajimiaaa/chuanzhi/actions/workflows/ci.yml)
 
 > 🌐 **在线演示：<http://47.104.191.147/>** —— 打开即用，无需克隆、无需安装。
+>
+> 如无法访问（服务器到期 / 网络受限），请按下方[「10 分钟极速复现指南」](#10-分钟极速复现指南)在本地运行，
+> **同样不需要任何 API Key**。
+>
+> ⚠️ 未备案，暂用 IP 访问，浏览器会提示"不安全"——这是 HTTP 而非 HTTPS，不影响功能。
+> 在线演示只解决"看效果"；要验证代码与测试，请走本地复现路径。
+>
 > 部署方式与更新流程见 [`docs/部署.md`](docs/部署.md)。
 
 > 把大学四年的培养方案，从一张看不懂的 PDF，变成一张能拖拽调整、实时算学分、自动查冲突的交互式路径图。
