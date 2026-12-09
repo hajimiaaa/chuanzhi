@@ -420,3 +420,9 @@ export interface AuditSheetResponse {
   /** 样例数据下为 false：不生成一张"看起来能签字"的单子 */
   printable: boolean
 }
+
+/** 上传培养方案 PDF 的解析结果 */
+export interface ImportResult {
+  imported: ProgramSummary[]
+  count: number
+}

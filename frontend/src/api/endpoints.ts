@@ -4,9 +4,10 @@
  * 流式接口（/api/llm/explain/stream）在 api/stream.ts 里单独处理，不走这里。
  */
 
-import { getJson, postJson, type RequestOptions } from './client'
+import { getJson, postJson, request, type RequestOptions } from './client'
 import type {
   AuditSheetResponse,
+  ImportResult,
   CreditGapIn,
   CreditGapResponse,
   ExplainResponse,
@@ -74,3 +75,21 @@ export const getRule = (
   const query = category ? `?category=${encodeURIComponent(category)}` : ''
   return getJson<RuleDoc>(`/api/rules/${encodeURIComponent(ruleId)}${query}`, options)
 }
+
+/**
+ * 上传培养方案 PDF。用 raw body（application/pdf）而不是 multipart，
+ * 后端少一个 python-multipart 依赖。
+ *
+ * 解析可能耗时（一份学院 PDF 有几 MB、上百页），所以超时放到 60 秒——
+ * 默认的 8 秒会在一半就断掉，还会被误报成"连不上后端"。
+ */
+export const importProgram = async (file: File, options?: RequestOptions): Promise<ImportResult> =>
+  request<ImportResult>(
+    '/api/programs/import',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/pdf' },
+      body: await file.arrayBuffer(),
+    },
+    { timeoutMs: 60_000, ...options },
+  )

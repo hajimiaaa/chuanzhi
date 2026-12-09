@@ -16,6 +16,11 @@ pydantic>=2.7,<3.0          # FastAPI 已间接依赖，此处显式固定大版
 pytest>=8.0
 httpx>=0.27                 # fastapi.testclient.TestClient 的传输层
 
+# 仅「上传培养方案 PDF」这一功能需要（app/pdf_import.py）。
+# 不装也不影响其他功能：导入接口会返回 422 并说明原因。
+# 核心引擎层（models/constraints/planner 等）仍然只用标准库。
+pdfplumber>=0.11            # PDF 表格按字符坐标还原，pdftotext 的列位置会漂移
+
 # 不引入的依赖及理由：
 #   SQLAlchemy      —— 本轮数据即文件（JSON），持久化顺延至需要保存用户规划时
 #   python-dotenv   —— app/config.py 里 20 行标准库实现，且行为更可控

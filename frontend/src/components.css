@@ -1923,3 +1923,30 @@
   border: 1px solid var(--line);
   background: var(--surface);
 }
+
+/* 专业选择器里的「上传我的培养方案」入口 */
+.picker__import {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 4px;
+  border-top: 1px dashed var(--line);
+  margin-top: 6px;
+}
+
+.picker__import-error {
+  padding: 4px;
+  color: #b3261e;
+  line-height: 1.4;
+}
+
+.picker__imported {
+  border-top: 1px dashed var(--line);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.picker__section {
+  padding: 2px 4px 4px;
+  font-weight: 600;
+}

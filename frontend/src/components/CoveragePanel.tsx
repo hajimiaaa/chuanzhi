@@ -26,8 +26,10 @@ export function CoveragePanel({ majors, programs }: Props) {
   //
   // 也不数 3+2 与专科：专业目录里的 108 个是四年制招生口径，
   // 拿 3+2 的方案去凑这个分母，等于把"学制对不上的数据"算成覆盖。
+  // 用户自己上传的方案也不算覆盖：这份数据是我们采集的才叫覆盖，
+  // 用户传上来的只是他自己的东西（而且未经人工核对）。
   const official = programs.filter(
-    (p) => p.data_status === 'official' && p.total_terms === 8,
+    (p) => p.data_status === 'official' && p.total_terms === 8 && p.college !== '用户上传',
   )
 
   const rows: Array<{ label: string; value: string; status: Status }> = [

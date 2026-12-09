@@ -5,8 +5,10 @@
  * 而不是隐藏。让"我们覆盖了什么、没覆盖什么"一眼可见。
  */
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
+import { describeError } from '@/api/client'
+import { importProgram } from '@/api/endpoints'
 import type { MajorsDoc, ProgramSummary } from '@/api/types'
 
 interface Props {
@@ -14,10 +16,39 @@ interface Props {
   programs: ProgramSummary[]
   currentId: string | null
   onPick: (programId: string) => void
+  /** 上传解析成功后回调：App 需要刷新方案列表并切到新方案 */
+  onImported: (summary: ProgramSummary) => void
 }
 
-export function MajorPicker({ doc, programs, currentId, onPick }: Props) {
+export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Props) {
   const [query, setQuery] = useState('')
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState('')
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const handleFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setUploading(true)
+    setUploadError('')
+    try {
+      const result = await importProgram(file)
+      if (result.imported.length > 0) {
+        onImported(result.imported[0])
+        if (result.count > 1) {
+          setUploadError(
+            `这份 PDF 里有 ${result.count} 个专业，已切换到「${result.imported[0].name}」，` +
+              `其余 ${result.count - 1} 个也已加入列表`,
+          )
+        }
+      }
+    } catch (cause) {
+      setUploadError(describeError(cause))
+    } finally {
+      setUploading(false)
+      if (fileRef.current) fileRef.current.value = ''
+    }
+  }
 
   const byMajorName = useMemo(() => {
     const map = new Map<string, ProgramSummary>()
@@ -76,6 +107,8 @@ export function MajorPicker({ doc, programs, currentId, onPick }: Props) {
   }, [doc, query, byMajorName])
 
   const ready = rows.filter((r) => r.program)
+  // 用户上传的方案：college 是「用户上传」，与专业目录不对应，单独成段
+  const imported = programs.filter((p) => p.college === '用户上传')
 
   return (
     <div className="picker">
@@ -92,6 +125,50 @@ export function MajorPicker({ doc, programs, currentId, onPick }: Props) {
         onChange={(event) => setQuery(event.target.value)}
         aria-label="搜索专业"
       />
+
+      {/* 找不到自己的专业时，这里是唯一出路：把手里那份 PDF 传上来。
+          内置只覆盖 108 个专业里的 51 个，剩下的学生只能靠这个口子。 */}
+      <div className="picker__import">
+        <button
+          className="btn tiny"
+          disabled={uploading}
+          onClick={() => fileRef.current?.click()}
+        >
+          {uploading ? '正在解析…' : '上传我的培养方案 PDF'}
+        </button>
+        <span className="muted tiny">找不到自己的专业？把学校的培养方案传上来</span>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/pdf,.pdf"
+          hidden
+          onChange={handleFile}
+        />
+      </div>
+      {uploadError && <div className="picker__import-error tiny">{uploadError}</div>}
+
+      {/* 上传的方案 college 是「用户上传」，匹配不上专业目录，
+          必须单独列出来——否则用户传完就再也找不到它了 */}
+      {imported.length > 0 && (
+        <div className="picker__imported">
+          <div className="picker__section muted tiny">我上传的方案</div>
+          {imported.map((summary) => (
+            <button
+              key={summary.id}
+              className={`picker__item ${summary.id === currentId ? 'picker__item--active' : ''}`}
+              onClick={() => onPick(summary.id)}
+            >
+              <span className="picker__item-name">{summary.name}</span>
+              <span className="picker__item-meta muted tiny">
+                {summary.total_terms} 个学期 · 未人工核对
+              </span>
+              <span className="picker__item-tail">
+                <span className="tabular tiny muted">{summary.course_count} 门</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="picker__list" role="listbox" aria-label="专业列表">
         {ready.length === 0 && rows.length > 0 && (

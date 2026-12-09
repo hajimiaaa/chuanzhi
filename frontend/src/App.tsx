@@ -70,6 +70,15 @@ export default function App() {
     return () => controller.abort()
   }, [health.status])
 
+  /** 上传解析成功后重新拉一次方案列表 —— 新方案已经落盘，重取即可看到 */
+  const refreshPrograms = useCallback(() => {
+    getPrograms()
+      .then((list) => setPrograms(list.items))
+      .catch(() => {
+        /* 刷新失败不打断用户：他手上的方案还能用 */
+      })
+  }, [])
+
   return (
     <div className="shell">
       <ErrorBoundary>
@@ -100,6 +109,7 @@ export default function App() {
               programs={programs}
               majors={majors}
               onPick={setCurrentId}
+              onRefreshPrograms={refreshPrograms}
               health={health.data}
             />
           </PlanProvider>
@@ -114,10 +124,11 @@ interface WorkbenchProps {
   programs: ProgramSummary[]
   majors: MajorsDoc
   onPick: (programId: string) => void
+  onRefreshPrograms: () => void
   health: ReturnType<typeof useHealth>['data']
 }
 
-function Workbench({ currentId, programs, majors, onPick, health }: WorkbenchProps) {
+function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, health }: WorkbenchProps) {
   const { history, dispatch, canUndo, canRedo, isDirty } = usePlan()
   const { program, samplePlan, status, error } = useProgram(currentId)
   const validation = useValidation(program, history.current)
@@ -449,6 +460,10 @@ function Workbench({ currentId, programs, majors, onPick, health }: WorkbenchPro
             programs={programs}
             currentId={currentId}
             onPick={onPick}
+            onImported={(summary) => {
+              onRefreshPrograms()
+              onPick(summary.id)
+            }}
           />
 
           <details className="panel">

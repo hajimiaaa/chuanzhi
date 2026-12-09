@@ -15,8 +15,9 @@
 """
 
 from datetime import datetime
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
@@ -97,6 +98,40 @@ def get_majors():
         return load_majors()
     except DataError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
+
+
+@app.post("/api/programs/import", summary="上传培养方案 PDF 并解析", tags=["数据"])
+async def import_program(request: Request):
+    """接收用户上传的培养方案 PDF，解析成可用方案并入库。
+
+    为什么要有这个口子：内置只覆盖 108 个专业里的 51 个，剩下的学生打开产品
+    看到「未接入」就只能关掉。让用户把自己手里的文件传上来，适用面才真正打开。
+
+    解析失败时**明确拒绝**而不是入库一份半成品——错数据比空缺危害大。
+    """
+    import tempfile
+
+    from app.pdf_import import ImportError_, parse_pdf, save_imported
+
+    body = await request.body()
+    if len(body) < 1024:
+        raise HTTPException(status_code=400, detail="文件太小，不像是培养方案 PDF")
+    if not body[:4] == b"%PDF":
+        raise HTTPException(status_code=400, detail="不是 PDF 文件（缺少 %PDF 文件头）")
+    if len(body) > 30 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="文件超过 30MB 上限")
+
+    tmp = Path(tempfile.mktemp(suffix=".pdf"))
+    try:
+        tmp.write_bytes(body)
+        parsed = parse_pdf(tmp, "用户上传.pdf")
+        saved = [save_imported(item, "用户上传.pdf") for item in parsed]
+    except ImportError_ as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    finally:
+        tmp.unlink(missing_ok=True)
+
+    return {"imported": saved, "count": len(saved)}
 
 
 @app.get("/api/programs", summary="培养方案列表", tags=["数据"])
