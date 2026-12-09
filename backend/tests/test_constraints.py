@@ -368,3 +368,34 @@ def test_no_overlap_when_different_terms():
         total_min=2.0,
     )
     assert check_time_conflicts(make_plan([("A", 1), ("B", 2)]), p) == []
+
+
+def test_last_term_is_exempt_from_credit_cap():
+    """最后一学期不受每学期学分上限约束。
+
+    《学分制管理办法》第九条：「每学期学生选课学分最高不超过 30 学分
+    （在校期间最后一学期除外）」。最后一学期是毕业设计/论文，学分集中是常态。
+    不加这个豁免，等于把规定执行得比规定本身更严——会报出并不违规的超载。
+    """
+    p = make_program(
+        [course("A", credits=20, terms=[1]), course("B", credits=40, terms=[4])],
+        [CreditRule("必修", 60)],
+        total_min=60.0,
+        total_terms=4,
+        max_per_term=30.0,
+    )
+    hits = find(check_term_load(make_plan([("A", 1), ("B", 4)]), p), "term_overload")
+    assert hits == []          # 第 4 学期是最后一学期，40 学分也不该报
+
+
+def test_non_final_term_still_checked():
+    """倒数第二个学期仍然受约束——豁免只给最后一学期。"""
+    p = make_program(
+        [course("A", credits=40, terms=[3])],
+        [CreditRule("必修", 40)],
+        total_min=40.0,
+        total_terms=4,
+        max_per_term=30.0,
+    )
+    hits = find(check_term_load(make_plan([("A", 3)]), p), "term_overload")
+    assert len(hits) == 1

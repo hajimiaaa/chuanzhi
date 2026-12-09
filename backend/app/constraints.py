@@ -427,6 +427,13 @@ def check_term_load(plan: Plan, program: Program) -> list:
         per_term.setdefault(item.term, {})[course.code] = course.credits
 
     for term in sorted(per_term):
+        # 《枣庄学院学分制管理办法》（2024）第九条原文：
+        #   「每学期学生选课学分最高不超过 30 学分（在校期间最后一学期除外），
+        #     最低不低于 15 学分」
+        # 最后一学期要写毕业论文、做毕业设计，学分本来就集中，官方明确豁免。
+        # 不加这一条就属于"把规定执行得比规定本身更严"——会报出并不违规的超载。
+        if term == program.total_terms:
+            continue
         load = _credits(per_term[term].values())
         if load > cap:
             out.append(
