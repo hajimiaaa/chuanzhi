@@ -446,6 +446,13 @@ function TranscriptEditor({ completed, onAdd, onRemove, onSample, onClear }: Edi
           还没有录入。先添加一门课，或点「加载示例成绩单」看效果。
         </p>
       ) : (
+        // 用 details 而不是裸列表：加载示例成绩单后这里是 33 行，
+        // 会把右侧栏撑得比整页还长，而且没法收起来。
+        // 默认展开（刚录入时最想看到它），点标题即可收起。
+        <details className="transcript__details" open>
+          <summary className="transcript__summary">
+            已修课程（{completed.length} 门）<span className="muted tiny"> · 点标题收起</span>
+          </summary>
         <ul className="transcript__list">
           {completed.map((item) => (
             <li key={item.course_code} className="transcript__item">
@@ -468,6 +475,7 @@ function TranscriptEditor({ completed, onAdd, onRemove, onSample, onClear }: Edi
             </li>
           ))}
         </ul>
+        </details>
       )}
     </section>
   )

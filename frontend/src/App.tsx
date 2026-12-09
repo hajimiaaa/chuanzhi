@@ -36,6 +36,9 @@ import { sortItems } from '@/state/planReducer'
  * 没必要让它阻塞首屏。它本来就被 manualChunks 切成了独立 chunk，
  * 这里只是让它从"首屏就下载"变成"进入视口附近才下载"。
  */
+/** 记住上次选的专业：否则每次打开都回到按 id 排第一的那个，用户会以为自己的选择丢了 */
+const PROGRAM_KEY = 'kepath.programId'
+
 const TermChart = lazy(() =>
   import('@/components/TermChart').then((module) => ({ default: module.TermChart })),
 )
@@ -60,7 +63,10 @@ export default function App() {
         setPrograms(list.items)
         setMajors(doc)
         setLoadError('')
-        setCurrentId((current) => current ?? list.items[0]?.id ?? null)
+        // 优先用上次选的专业；它已不存在（被删/改名）时退回第一个
+        const saved = localStorage.getItem(PROGRAM_KEY)
+        const restored = saved && list.items.some((item) => item.id === saved) ? saved : null
+        setCurrentId((current) => current ?? restored ?? list.items[0]?.id ?? null)
       })
       .catch((cause: unknown) => {
         if (controller.signal.aborted) return
@@ -69,6 +75,10 @@ export default function App() {
 
     return () => controller.abort()
   }, [health.status])
+
+  useEffect(() => {
+    if (currentId) localStorage.setItem(PROGRAM_KEY, currentId)
+  }, [currentId])
 
   /** 上传解析成功后重新拉一次方案列表 —— 新方案已经落盘，重取即可看到 */
   const refreshPrograms = useCallback(() => {
