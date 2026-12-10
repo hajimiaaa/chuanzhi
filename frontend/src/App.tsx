@@ -143,6 +143,14 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
   const { program, samplePlan, status, error } = useProgram(currentId)
   const validation = useValidation(program, history.current)
 
+  // 「用户是否在本会话里动过板子」——和 isDirty 不是一回事。
+  //
+  // isDirty 比的是「当前规划 vs 基线」，两种情况都会为真：
+  //   ① 用户确实拖了课；
+  //   ② 本地存档来自旧版本（规划器改过、基线变了），内容天然对不上。
+  // ② 会让用户什么都没做就看到超载警告——正是要避免的。
+  // 所以单独记一个"本会话动过"，只由真实操作置位。
+  const [touched, setTouched] = useState(false)
   const [focus, setFocus] = useState<FocusState | null>(null)
   const [courseFilter, setCourseFilter] = useState<string | null>(null)
   const [explainOpen, setExplainOpen] = useState(false)
@@ -206,8 +214,8 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
     // （实测有专业第 1 学期排 35 学分）。用户什么都没做，却看到「警告」，
     // 只会怀疑自己哪里搞错了。只有他**改动过**之后，超载才可能是自己拖出来的，
     // 那时才值得提醒。这一条把"默认不打扰、改动才提醒"落到了代码上。
-    return isDirty ? list : list.filter((item) => item.kind !== 'term_overload')
-  }, [conflicts, passedCodes, isDirty])
+    return touched ? list : list.filter((item) => item.kind !== 'term_overload')
+  }, [conflicts, passedCodes, touched])
 
   const visibleSummary = useMemo(() => {
     if (!summary) return null
@@ -231,11 +239,17 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
   )
 
   const handleMove = useCallback(
-    (courseCode: string, toTerm: number) => dispatch({ type: 'MOVE_COURSE', courseCode, toTerm }),
+    (courseCode: string, toTerm: number) => {
+      setTouched(true)
+      dispatch({ type: 'MOVE_COURSE', courseCode, toTerm })
+    },
     [dispatch],
   )
   const handleRemove = useCallback(
-    (courseCode: string) => dispatch({ type: 'REMOVE_COURSE', courseCode }),
+    (courseCode: string) => {
+      setTouched(true)
+      dispatch({ type: 'REMOVE_COURSE', courseCode })
+    },
     [dispatch],
   )
   const scrollToTerm = useCallback((term: number) => {
@@ -391,7 +405,10 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
           <UnplacedPanel
             program={program}
             items={history.current.items}
-            onAdd={(courseCode, term) => dispatch({ type: 'ADD_COURSE', courseCode, term })}
+            onAdd={(courseCode, term) => {
+              setTouched(true)
+              dispatch({ type: 'ADD_COURSE', courseCode, term })
+            }}
           />
 
           <div className="panel">
