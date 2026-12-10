@@ -39,6 +39,8 @@ const SHEET: AuditSheetResponse = {
     pending_credits: 3,
     program_credits: 123,
     total_min_credits: 119,
+    elective_remaining_credits: 0,
+    required_credits: 123,
   },
   sections: [
     {

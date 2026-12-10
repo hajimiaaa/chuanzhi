@@ -341,6 +341,8 @@ export interface CreditCase {
   grade: number | string | null
   terms: number[]
   prerequisites: string[]
+  /** 是否属于选修池 */
+  elective?: boolean
 }
 
 export interface CreditGapSummary {
@@ -356,6 +358,10 @@ export interface CreditGapSummary {
   pending_credits: number
   program_credits: number
   total_min_credits: number
+  /** 选修是可选池，不必全修——这里只给"还差多少学分"，不给"多少门" */
+  elective_remaining_credits: number
+  /** 守恒的基数：只含必修部分 */
+  required_credits: number
 }
 
 export interface CreditGapIn {

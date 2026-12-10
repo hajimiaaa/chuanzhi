@@ -10,7 +10,7 @@
 import random
 
 import pytest
-from conftest import completed
+from conftest import completed, course, make_program
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -309,6 +309,8 @@ def test_endpoint_shape_is_stable(client):
         "pending_credits",
         "program_credits",
         "total_min_credits",
+        "elective_remaining_credits",   # 选修是可选池，单独给一个"还差多少学分"
+        "required_credits",             # 守恒的基数：只含必修部分
     }
     assert "CS105" in [c["course_code"] for c in body["recognized"]]
     for case in body["recognized"]:
@@ -320,6 +322,7 @@ def test_endpoint_shape_is_stable(client):
             "grade",
             "terms",
             "prerequisites",
+            "elective",       # 区分必修/选修：选修不必全修
         }
 
 
@@ -405,3 +408,68 @@ def test_audit_sheet_rejects_unknown_program(client):
         "/api/plan/audit-sheet", json={"program_id": "nope", "completed": []}
     )
     assert response.status_code == 404
+
+
+# ---------- 选修池不是"要补的课" ----------
+
+def test_elective_pool_is_not_dumped_into_remedial():
+    """选修课不能整体进「需补修」。
+
+    真实方案里「专业选修」要求 27 学分、池子里列了 79 学分。
+    如果把没选的都算成"需要补修"，会得出「需补修 157 学分」这种
+    既吓人又错误的数字——学生只需要从池子里挑够 27 学分。
+
+    这一条锁住：必修课进 remedial，选修课折算成「还差多少学分」。
+    """
+    from app.models import CreditRule
+
+    p = make_program(
+        [
+            course("R1", credits=10, category="必修"),
+            course("E1", credits=3, category="专业选修", elective=True),
+            course("E2", credits=3, category="专业选修", elective=True),
+            course("E3", credits=3, category="专业选修", elective=True),
+            course("E4", credits=3, category="专业选修", elective=True),
+        ],
+        [CreditRule("必修", 10), CreditRule("专业选修", 6)],
+        total_min=16.0,
+    )
+
+    # 只修了必修 R1，一门选修都没修
+    a = analyze_credits(p, completed=[completed("R1", credits=10, grade=85)])
+
+    remedial_codes = {c.course_code for c in a.remedial}
+    assert "R1" not in remedial_codes           # 已修，不需要补
+    assert not (remedial_codes & {"E1", "E2", "E3", "E4"}), \
+        "选修池里的课不该出现在「需补修」里"
+
+    # 要求 6 学分、一门没修 → 还差 6
+    assert a.elective_remaining == 6.0
+
+    # 修够之后就不再提示
+    b = analyze_credits(p, completed=[
+        completed("R1", credits=10, grade=85),
+        completed("E1", credits=3, grade=80),
+        completed("E2", credits=3, grade=80),
+    ])
+    assert b.elective_remaining == 0.0
+
+
+def test_elective_remaining_counts_overlap_toward_the_requirement():
+    """「可能可折抵」的选修课也要算进已修学分——否则会重复提示要补。"""
+    from app.models import CreditRule
+
+    p = make_program(
+        [
+            course("E1", credits=3, category="专业选修", elective=True),
+            course("E2", credits=3, category="专业选修", elective=True),
+        ],
+        [CreditRule("专业选修", 6)],
+        total_min=6.0,
+    )
+    # 课号不同、同名同学分 → 归入 possible_overlap
+    a = analyze_credits(p, completed=[
+        completed("OLD1", credits=3, grade=85, name="E1"),
+        completed("OLD2", credits=3, grade=85, name="E2"),
+    ])
+    assert a.elective_remaining == 0.0

@@ -64,6 +64,9 @@ class CreditCase:
     grade: Any = None
     terms: tuple[int, ...] = ()
     prerequisites: tuple[str, ...] = ()
+    # 是否是选修池里的课。选修不必全修，只修够学分即可——
+    # 不区分的话，「需补修」会把整个选修池都列进去。
+    elective: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -74,6 +77,7 @@ class CreditCase:
             "grade": self.grade,
             "terms": list(self.terms),
             "prerequisites": list(self.prerequisites),
+            "elective": self.elective,
         }
 
 
@@ -99,6 +103,12 @@ class CreditAnalysis:
     notes: tuple[str, ...] = ()
     program_credits: float = 0.0
     total_min_credits: float = 0.0
+    # 选修课还差多少学分。选修是可选池，不必全修，
+    # 所以它不进 remedial，单独给一个数字。
+    elective_remaining: float = 0.0
+    # 必修部分的学分合计。守恒关系建立在它上面：
+    # 前三类 + remedial == required_credits（含选修池就不成立了）。
+    required_credits: float = 0.0
 
     def summary(self) -> dict:
         return {
@@ -114,6 +124,8 @@ class CreditAnalysis:
             "pending_credits": round(sum(c.credits for c in self.pending), 1),
             "program_credits": round(self.program_credits, 1),
             "total_min_credits": round(self.total_min_credits, 1),
+            "elective_remaining_credits": round(self.elective_remaining, 1),
+            "required_credits": round(self.required_credits, 1),
         }
 
     def to_dict(self) -> dict:
@@ -148,6 +160,7 @@ def _case_from_course(course, grade=None) -> CreditCase:
         grade=grade,
         terms=course.terms,
         prerequisites=course.prerequisites,
+        elective=getattr(course, "elective", False),
     )
 
 
@@ -220,13 +233,40 @@ def analyze_credits(program: Program, completed=()) -> CreditAnalysis:
             )
         )
 
+    # 「需补修」只列**必修**课。选修课是可选池：方案里列 79 学分、
+    # 要求只有 27 学分，把它们全算进"要补的课"会得出「需补修 157 学分」
+    # 这种吓人且错误的数字——学生根本不需要修完池子里每一门。
+    missed = [c for code, c in by_code.items() if code not in matched_codes]
     remedial = [
         _case_from_course(course)
         for course in sorted(
-            (c for code, c in by_code.items() if code not in matched_codes),
+            (c for c in missed if not getattr(c, "elective", False)),
             key=lambda c: (c.terms[0] if c.terms else 99, c.code),
         )
     ]
+
+    # 选修还差多少学分：按类别算「要求 - 已认定/可折抵/重修覆盖到的」
+    matched_all = recognized + retake + possible_overlap
+    elective_remaining = 0.0
+    for rule in program.credit_rules:
+        has_elective = any(
+            getattr(c, "elective", False) and c.category == rule.category
+            for c in program.courses
+        )
+        if not has_elective:
+            continue
+        # 三类贡献都要减掉，否则会重复计算：
+        #   ① 已认定/可折抵/重修覆盖到的（按整个类别算，不只算选修）
+        #   ② 已列进「需补修」的必修课——那些已经在另一个清单里告诉用户了
+        # 剩下的才是"还需要从选修池里挑多少学分"。
+        covered = sum(
+            c.credits for c in matched_all if c.category == rule.category
+        )
+        in_remedial = sum(
+            c.credits for c in remedial if c.category == rule.category
+        )
+        elective_remaining += max(0.0, rule.min_credits - covered - in_remedial)
+    elective_remaining = round(elective_remaining, 1)
 
     notes = []
     if duplicates:
@@ -234,7 +274,12 @@ def analyze_credits(program: Program, completed=()) -> CreditAnalysis:
             f"成绩单里有 {len(duplicates)} 门课程重复出现，已按「任一条通过即视为通过」合并"
         )
     if remedial:
-        notes.append(f"{len(remedial)} 门课程在成绩单里对不上，需要补修")
+        notes.append(f"{len(remedial)} 门必修课在成绩单里对不上，需要补修")
+    if elective_remaining > 0:
+        notes.append(
+            f"选修课还需自选约 {elective_remaining} 学分——"
+            "培养方案里的选修是可选池，从中挑够即可，不必全修"
+        )
     if possible_overlap:
         notes.append(
             f"{len(possible_overlap)} 门课程与原专业同名同学分、但课号不同，"
@@ -258,6 +303,9 @@ def analyze_credits(program: Program, completed=()) -> CreditAnalysis:
         notes=tuple(notes),
         program_credits=sum(c.credits for c in program.courses),
         total_min_credits=program.total_min_credits,
+        elective_remaining=elective_remaining,
+        required_credits=round(sum(c.credits for c in program.courses
+                                   if not getattr(c, "elective", False)), 1),
     )
 
 

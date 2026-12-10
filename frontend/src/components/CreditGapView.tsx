@@ -191,15 +191,24 @@ function Results({ data, stale, error }: ResultsProps) {
             tone="ok"
           />
         </div>
+
+        {/* 选修是可选池：不能列成"要补的门数"，只能告诉用户还差多少学分 */}
+        {summary.elective_remaining_credits > 0 && (
+          <p className="gapview__elective tiny">
+            还需自选约 <strong>{summary.elective_remaining_credits} 学分</strong>选修课——
+            培养方案里的选修是可选池，从中挑够即可，不必全修
+          </p>
+        )}
+
         <p className="muted tiny gapview__note">
-          培养方案共 {summary.program_credits} 学分。前四类（不含「待认定」）合计严格等于培养方案总学分，
-          不存在重复计算。
+          必修部分共 {summary.required_credits} 学分，前四类（不含「待认定」）合计严格等于它，
+          不存在重复计算。课程池另有 {summary.program_credits - summary.required_credits} 学分选修课可供挑选。
         </p>
       </section>
 
       <CaseSection
         title="需补修"
-        hint="培养方案要求，成绩单里没有"
+        hint="培养方案要求的必修课，成绩单里没有"
         cases={data.remedial}
         empty="没有需要补修的课程。"
       />

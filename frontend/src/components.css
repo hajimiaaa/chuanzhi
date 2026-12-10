@@ -1976,3 +1976,12 @@
   max-height: 280px;
   overflow-y: auto;
 }
+
+/* 选修还差多少学分：单独一行，不与"要补的课"混排 */
+.gapview__elective {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  border-left: 3px solid var(--line);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
