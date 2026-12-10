@@ -23,7 +23,7 @@ import type {
 } from '@/api/types'
 import { CreditAuditSheet } from '@/components/CreditAuditSheet'
 import { useCreditGap } from '@/hooks/useCreditGap'
-import { makeCompleted, makeSampleTranscript } from '@/lib/transcript'
+import { makeCompleted, makeSampleTranscript, parseTranscript, type RejectedLine } from '@/lib/transcript'
 import { usePlan } from '@/state/PlanContext'
 
 interface Props {
@@ -376,6 +376,9 @@ function TranscriptEditor({ completed, onAdd, onRemove, onSample, onClear }: Edi
   const [credits, setCredits] = useState('3')
   const [grade, setGrade] = useState('')
   const [formError, setFormError] = useState('')
+  const [pasteOpen, setPasteOpen] = useState(false)
+  const [pasteText, setPasteText] = useState('')
+  const [pasteResult, setPasteResult] = useState<{ ok: number; rejected: RejectedLine[] } | null>(null)
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -401,6 +404,13 @@ function TranscriptEditor({ completed, onAdd, onRemove, onSample, onClear }: Edi
     setCourseName('')
     setGrade('')
     setFormError('')
+  }
+
+  function importPasted() {
+    const { accepted, rejected } = parseTranscript(pasteText)
+    accepted.forEach(onAdd)
+    setPasteResult({ ok: accepted.length, rejected })
+    if (accepted.length > 0) setPasteText('')
   }
 
   return (
@@ -455,7 +465,54 @@ function TranscriptEditor({ completed, onAdd, onRemove, onSample, onClear }: Edi
         <button className="btn btn--quiet tiny" onClick={onClear} disabled={completed.length === 0}>
           清空成绩单
         </button>
+        <button
+          className="btn btn--quiet tiny"
+          onClick={() => setPasteOpen((v) => !v)}
+          aria-expanded={pasteOpen}
+        >
+          {pasteOpen ? '收起批量粘贴' : '批量粘贴成绩单'}
+        </button>
       </div>
+
+      {/* 逐门手录对 30 多门课来说太慢，而且学生手上往往没有课程代码——
+          从教务系统复制粘贴是最接近真实用法的入口 */}
+      {pasteOpen && (
+        <div className="transcript__paste">
+          <textarea
+            className="transcript__textarea"
+            placeholder={`从教务系统复制成绩单粘贴到这里，每行一门课：
+高等数学A(一)	5	92
+或者：程序设计基础,4,85
+（列顺序随意，认得的会告诉你认出了几门）`}
+            value={pasteText}
+            onChange={(e) => setPasteText(e.target.value)}
+            rows={6}
+            aria-label="粘贴成绩单文本"
+          />
+          <div className="transcript__paste-actions">
+            <button className="btn tiny" onClick={importPasted} disabled={!pasteText.trim()}>
+              解析并导入
+            </button>
+            {pasteResult && (
+              <span className="tiny muted">
+                识别 {pasteResult.ok} 门
+                {pasteResult.rejected.length > 0 && `，跳过 ${pasteResult.rejected.length} 行`}
+              </span>
+            )}
+          </div>
+
+          {/* 认不出来的行必须列出来：静默丢弃会让人以为全都进去了 */}
+          {pasteResult && pasteResult.rejected.length > 0 && (
+            <ul className="transcript__rejected">
+              {pasteResult.rejected.map((r) => (
+                <li key={r.line}>
+                  第 {r.line} 行「{r.text.slice(0, 24)}」：{r.reason}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {completed.length === 0 ? (
         <p className="muted small" style={{ margin: 0 }}>

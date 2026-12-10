@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { PASS_MARK, SAMPLE_TRANSCRIPT, isPassingGrade, makeCompleted } from './transcript'
+import { PASS_MARK, SAMPLE_TRANSCRIPT, isPassingGrade, makeCompleted, parseTranscript } from './transcript'
 
 describe('isPassingGrade', () => {
   it('以 60 为界，且包含边界值', () => {
@@ -69,5 +69,90 @@ describe('SAMPLE_TRANSCRIPT', () => {
   it('没有重复课号', () => {
     const codes = SAMPLE_TRANSCRIPT.map((c) => c.course_code)
     expect(new Set(codes).size).toBe(codes.length)
+  })
+})
+
+// ---------- 批量粘贴解析 ----------
+
+describe('parseTranscript', () => {
+  it('按空格分隔解析「课名 学分 成绩」', () => {
+    const r = parseTranscript('高等数学A(一)   5   92')
+    expect(r.accepted).toHaveLength(1)
+    expect(r.accepted[0]).toMatchObject({ credits: 5, grade: 92, passed: true })
+    expect(r.accepted[0].name).toBe('高等数学A(一)')
+  })
+
+  it('支持逗号、制表符分隔', () => {
+    const r = parseTranscript('大学英语,4,88\n线性代数\t3\t75')
+    expect(r.accepted).toHaveLength(2)
+    expect(r.accepted.map((c) => c.credits)).toEqual([4, 3])
+  })
+
+  it('识别课号前缀', () => {
+    const r = parseTranscript('CS101  程序设计基础  4  85')
+    expect(r.accepted[0].course_code).toBe('CS101')
+    expect(r.accepted[0].name).toBe('程序设计基础')
+  })
+
+  it('没有课号时用占位号并保留课程名', () => {
+    const r = parseTranscript('软件项目管理 2 88')
+    expect(r.accepted[0].course_code).toBe('原始-1')
+    expect(r.accepted[0].name).toBe('软件项目管理')
+  })
+
+  it('自动跳过表头', () => {
+    const r = parseTranscript('课程名称 学分 成绩\n高等数学 5 92')
+    expect(r.accepted).toHaveLength(1)
+    expect(r.rejected).toHaveLength(0)
+  })
+
+  it('不及格的课标为未通过', () => {
+    const r = parseTranscript('数据结构 4 52')
+    expect(r.accepted[0].passed).toBe(false)
+  })
+
+  it('解析不了的行带行号返回，不静默丢弃', () => {
+    const r = parseTranscript('高等数学 5 92\n这一行没有数字\n英语 4 88')
+    expect(r.accepted).toHaveLength(2)
+    expect(r.rejected).toHaveLength(1)
+    expect(r.rejected[0]).toMatchObject({ line: 2, reason: expect.stringContaining('没找到') })
+  })
+
+  it('拒绝等级成绩并说明原因', () => {
+    // 「优」不是数字，这一行只有「4」一个数字
+    const r = parseTranscript('体育 4 优')
+    expect(r.accepted).toHaveLength(0)
+    expect(r.rejected).toHaveLength(1)
+  })
+
+  it('学分超出合理范围时拒绝', () => {
+    const r = parseTranscript('某课 99 88')
+    expect(r.accepted).toHaveLength(0)
+    expect(r.rejected[0].reason).toContain('学分')
+  })
+
+  it('同一课号重复出现只收第一条', () => {
+    const r = parseTranscript('CS101 程序设计 4 85\nCS101 程序设计 4 90')
+    expect(r.accepted).toHaveLength(1)
+    expect(r.rejected[0].reason).toContain('重复')
+  })
+
+  it('空行忽略，不计入错误', () => {
+    const r = parseTranscript('\n\n高等数学 5 92\n\n')
+    expect(r.accepted).toHaveLength(1)
+    expect(r.rejected).toHaveLength(0)
+  })
+})
+
+describe('parseTranscript 的错误提示', () => {
+  it('等级成绩要说清是等级制的问题，不能只说"没找到数字"', () => {
+    const r = parseTranscript('体育 3 优')
+    expect(r.rejected[0].reason).toContain('等级制')
+    expect(r.rejected[0].reason).toContain('百分制')
+  })
+
+  it('真正缺数字的行仍然提示缺数字', () => {
+    const r = parseTranscript('这一行什么都没有')
+    expect(r.rejected[0].reason).toContain('没找到')
   })
 })

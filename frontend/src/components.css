@@ -1985,3 +1985,43 @@
   color: var(--ink-muted);
   line-height: 1.5;
 }
+
+/* 批量粘贴成绩单 */
+.transcript__paste {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.transcript__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.transcript__paste-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* 跳过的行必须露出来：静默丢弃会让人以为全都导进去了 */
+.transcript__rejected {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: #b3261e;
+  line-height: 1.5;
+}

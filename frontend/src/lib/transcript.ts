@@ -127,3 +127,123 @@ export function makeSampleTranscript(program: { courses: Array<{ code: string; n
 
   return [...passed, ...failed, ...overlap, ...pending]
 }
+
+/** 一行粘贴内容解析失败的原因（带行号，方便用户对照原文改） */
+export interface RejectedLine {
+  line: number
+  text: string
+  reason: string
+}
+
+export interface ParsedTranscript {
+  accepted: CompletedCourse[]
+  rejected: RejectedLine[]
+}
+
+/** 纯数字（整数或一位小数），用来识别「学分」「成绩」两列 */
+const PURE_NUMBER = /^\d+(\.\d+)?$/
+/** 课号：字母开头、至少 3 位数字，如 CS101 / S111001 / K131501 */
+const LOOKS_LIKE_CODE = /^[A-Za-z]{1,4}\d{3,}[A-Za-z0-9-]*$/
+const SEPARATOR = /[\t,，;；|]+|\s{2,}/
+const HEADER_WORDS = ['课程', '学分', '成绩', '课号', '编号', '名称', '绩点', '性质']
+
+/**
+ * 解析从教务系统复制出来的成绩单文本。
+ *
+ * 设计原则：**宁可少收，不可猜错**。
+ * 认不出来的行不静默丢弃，而是带行号和原因返回给用户看——
+ * 静默丢弃会让人以为"我粘了 40 门"，实际只进来 25 门。
+ *
+ * 支持的写法（列顺序可乱，靠"最后两个纯数字是学分和成绩"识别）：
+ *     高等数学A(一)   5   92
+ *     大学英语1-4,4,88
+ *     CS101  程序设计基础  4  85
+ *
+ * 明确不支持：五级制成绩（优/良/合格）。各校换算规则不同，
+ * 我们没有换算表，猜一个数字比拒绝更糟。
+ */
+export function parseTranscript(text: string): ParsedTranscript {
+  const accepted: CompletedCourse[] = []
+  const rejected: RejectedLine[] = []
+  const seen = new Set<string>()
+
+  const lines = text.split(/\r?\n/)
+
+  lines.forEach((raw, index) => {
+    const lineNo = index + 1
+    const line = raw.trim()
+    if (!line) return
+
+    // 先按「制表符 / 逗号 / 连续两个以上空格」切；
+    // 切不出来（整行只有一列）就退回按单个空格切——
+    // 「软件项目管理 2 88」这种单空格写法很常见，不退化处理会整行认不出。
+    // 课程名里的「大学英语 1-4」不会被误切，因为 "1-4" 不是纯数字，
+    // 仍会留在名字那一部分。
+    let fields = line.split(SEPARATOR).map((s) => s.trim()).filter(Boolean)
+    if (fields.length < 2) {
+      fields = line.split(/\s+/).map((s) => s.trim()).filter(Boolean)
+    }
+
+    const tokens = fields
+    const numbers = tokens.filter((t) => PURE_NUMBER.test(t))
+    const hasHeaderWord = HEADER_WORDS.some((w) => line.includes(w))
+    if (hasHeaderWord && numbers.length < 2) return
+
+    if (numbers.length < 2) {
+      // 说清"为什么不行"，而不是一律"没找到数字"——
+      // 「体育 3 优」的真相是等级成绩不支持，用户按这句去改是改不出来的
+      const LEVEL_GRADE = /优秀|良好|中等|及格|不及格|优|良|中|合格|不合格/
+      const reason = LEVEL_GRADE.test(line)
+        ? '成绩是等级制（优/良/及格）。本工具只支持百分制——各校换算规则不同，我们不猜'
+        : '没找到「学分 + 成绩」两个数字'
+      rejected.push({ line: lineNo, text: line, reason })
+      return
+    }
+
+    // 最后两个纯数字 = 学分、成绩
+    const grade = Number(numbers[numbers.length - 1])
+    const credits = Number(numbers[numbers.length - 2])
+
+    if (!(credits > 0 && credits <= 30)) {
+      rejected.push({ line: lineNo, text: line, reason: `学分 ${credits} 不像正常值（应在 1–30）` })
+      return
+    }
+    if (!(grade >= 0 && grade <= 100)) {
+      rejected.push({
+        line: lineNo,
+        text: line,
+        reason: `成绩 ${grade} 不是百分制（本工具暂不支持等级成绩）`,
+      })
+      return
+    }
+
+    // 剩下的非数字词：第一个可能是课号，其余拼成课程名
+    const words = tokens.filter((t) => !PURE_NUMBER.test(t))
+    let code = ''
+    let name = ''
+    if (words.length > 0 && LOOKS_LIKE_CODE.test(words[0])) {
+      code = words[0].toUpperCase()
+      name = words.slice(1).join(' ')
+    } else {
+      name = words.join(' ')
+    }
+
+    if (!name && !code) {
+      rejected.push({ line: lineNo, text: line, reason: '没有课程名称或课程号' })
+      return
+    }
+
+    // 没有课号时用一个占位号，但保留课程名——
+    // 后端会按「同名 + 同学分」把它归入「可能可折抵」，这正是实际含义
+    const courseCode = code || `原始-${lineNo}`
+    if (seen.has(courseCode)) {
+      rejected.push({ line: lineNo, text: line, reason: `课程号 ${courseCode} 重复` })
+      return
+    }
+    seen.add(courseCode)
+
+    accepted.push(makeCompleted({ course_code: courseCode, name, credits, grade }))
+  })
+
+  return { accepted, rejected }
+}
