@@ -292,14 +292,19 @@ def audit_sheet(body: CreditGapIn):
         + analysis.remedial
     )
     landed = [case.course_code for case in counted]
-    total = round(sum(c.credits for c in program.courses), 1)
+
+    # 自检的基数只算**必修**部分——`remedial` 只收必修课（选修是可选池，
+    # 不必全修）。拿 program.courses（含选修池）当基数会永远判 False：
+    # 「41/75 门已归类」「226.0 ≠ 123.5」——看起来像校验坏了，其实是口径没跟上。
+    required_courses = [c for c in program.courses if not getattr(c, "elective", False)]
+    total = round(analysis.required_credits, 1)
     got = round(sum(c.credits for c in counted), 1)
 
     self_check = [
         {
             "name": "课程无遗漏",
-            "passed": len(landed) == len(set(landed)) == len(program.courses),
-            "detail": f"{len(set(landed))}/{len(program.courses)} 门培养方案课程已归类，无重复",
+            "passed": len(landed) == len(set(landed)) == len(required_courses),
+            "detail": f"{len(set(landed))}/{len(required_courses)} 门必修课已归类，无重复",
         },
         {
             "name": "学分守恒",
@@ -310,6 +315,13 @@ def audit_sheet(body: CreditGapIn):
             ),
         },
     ]
+
+    if analysis.elective_remaining > 0:
+        self_check.append({
+            "name": "选修另计",
+            "passed": True,
+            "detail": f"选修是可选池，还需自选约 {analysis.elective_remaining} 学分，不计入上面的守恒",
+        })
 
     sample = program.data_status != "official"
     return {
