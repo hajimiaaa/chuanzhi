@@ -201,6 +201,19 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
     [history.current.completed],
   )
 
+  // 基线（后端算出的样例规划）里每学期的学分量。
+  // 用来判断某一条「学期超载」是不是本来就超——培养方案自己就会在某学期排 35 学分，
+  // 用户拖动一门课之后不该把那两条旧警告一并弹出来。
+  const baselineTermLoad = useMemo(() => {
+    const map = new Map<number, number>()
+    if (!program) return map
+    const creditsByCode = new Map(program.courses.map((c) => [c.code, c.credits]))
+    for (const item of history.baseline.items) {
+      map.set(item.term, (map.get(item.term) ?? 0) + (creditsByCode.get(item.course_code) ?? 0))
+    }
+    return map
+  }, [program, history.baseline.items])
+
   // 成绩单已通过的课仍在培养方案的全量布局里，后端会为它们报
   // 「已修读通过，无需再排入规划」。这不是用户的操作错误，而是两套数据叠加的
   // 正常结果——界面上过滤掉这层噪声（否则载入成绩单后会一次冒出 17 条警告）。
@@ -211,10 +224,18 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
     )
     // 系统生成的默认规划里，培养方案本身在某一学期安排的课量就可能超过校级上限
     // （实测有专业第 1 学期排 35 学分）。用户什么都没做，却看到「警告」，
-    // 只会怀疑自己哪里搞错了。只有他**改动过**之后，超载才可能是自己拖出来的，
-    // 那时才值得提醒。这一条把"默认不打扰、改动才提醒"落到了代码上。
-    return touched ? list : list.filter((item) => item.kind !== 'term_overload')
-  }, [conflicts, passedCodes, touched])
+    // 只会怀疑自己哪里搞错了。
+    if (!touched) return list.filter((item) => item.kind !== 'term_overload')
+
+    // 用户动过之后，也不是所有超载都要提示：
+    // 只有**比基线更满**的学期才算他造成的——拖走一门课不该让
+    // 原本就超的两个学期重新亮起警告。
+    return list.filter((item) => {
+      if (item.kind !== 'term_overload') return true
+      const base = baselineTermLoad.get(item.term) ?? 0
+      return (item.actual ?? 0) > base + 1e-9
+    })
+  }, [conflicts, passedCodes, touched, baselineTermLoad])
 
   const visibleSummary = useMemo(() => {
     if (!summary) return null
