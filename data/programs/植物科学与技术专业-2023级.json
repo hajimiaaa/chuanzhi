@@ -783,7 +783,10 @@
       "credits": 9.0,
       "category": "实践",
       "elective": true,
-      "terms": [],
+      "terms": [
+        6,
+        8
+      ],
       "prerequisites": []
     },
     {

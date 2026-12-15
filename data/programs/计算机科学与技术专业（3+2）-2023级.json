@@ -482,7 +482,10 @@
       "credits": 14.0,
       "category": "实践",
       "elective": false,
-      "terms": [],
+      "terms": [
+        3,
+        4
+      ],
       "prerequisites": []
     },
     {

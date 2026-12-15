@@ -727,7 +727,9 @@
       "credits": 2.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
+      "terms": [
+        3
+      ],
       "prerequisites": []
     },
     {
@@ -772,7 +774,9 @@
       "credits": 1.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
+      "terms": [
+        3
+      ],
       "prerequisites": []
     },
     {
@@ -836,7 +840,10 @@
       "credits": 10.0,
       "category": "实践",
       "elective": false,
-      "terms": [],
+      "terms": [
+        7,
+        8
+      ],
       "prerequisites": []
     },
     {

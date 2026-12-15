@@ -751,7 +751,10 @@
       "credits": 2.0,
       "category": "专业选修",
       "elective": true,
-      "terms": [],
+      "terms": [
+        5,
+        6
+      ],
       "prerequisites": []
     },
     {

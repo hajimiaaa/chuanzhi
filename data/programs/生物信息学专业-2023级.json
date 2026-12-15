@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（生命科学学院）教学计划表，逐表提取。学制：四年制本科（8 个学期）。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 160.5,
+  "total_min_credits": 162.5,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "category": "必修",
-      "min_credits": 60.5
+      "min_credits": 62.5
     },
     {
       "category": "专业选修",
@@ -969,8 +969,8 @@
       "code": "Z041003",
       "name": "创业基础",
       "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         6
       ],
@@ -1120,7 +1120,10 @@
       "credits": 2.0,
       "category": "实践",
       "elective": true,
-      "terms": [],
+      "terms": [
+        3,
+        5
+      ],
       "prerequisites": []
     },
     {
@@ -1173,7 +1176,10 @@
       "credits": 9.0,
       "category": "实践",
       "elective": true,
-      "terms": [],
+      "terms": [
+        7,
+        8
+      ],
       "prerequisites": []
     }
   ]

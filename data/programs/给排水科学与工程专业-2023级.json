@@ -7,7 +7,7 @@
   "note": "数据来源：枣庄学院教务处公示的 2023 级本科专业人才培养方案（城市与建筑工程学院）教学计划表，逐表提取。学制：四年制本科（8 个学期）。**本方案为 2023 级**，后续年级方案以教务系统为准。培养方案未列先修关系，prerequisites 为空——先修链校验在此数据上不可用，不做推断。选修课按 credit_rules 的最低要求计，池内未选的课程仍保留在 courses 中。",
   "catalog_ref": "枣庄学院 2023 级本科专业人才培养方案（教务处公示）",
   "total_terms": 8,
-  "total_min_credits": 149.0,
+  "total_min_credits": 157.0,
   "max_credits_per_term": 30,
   "credit_rules": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "category": "必修",
-      "min_credits": 69.0
+      "min_credits": 77.0
     },
     {
       "category": "专业选修",
@@ -826,8 +826,8 @@
       "code": "Z041003",
       "name": "创业基础",
       "credits": 2.0,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [],
       "prerequisites": []
     },
@@ -835,8 +835,8 @@
       "code": "T141001",
       "name": "python语言程序设计",
       "credits": 1.0,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         2
       ],
@@ -846,8 +846,8 @@
       "code": "T141021",
       "name": "BIM概论与建模",
       "credits": 1.0,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         4
       ],
@@ -857,8 +857,8 @@
       "code": "T141017",
       "name": "水工程经济",
       "credits": 1.5,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         6
       ],
@@ -868,8 +868,8 @@
       "code": "T141018",
       "name": "水工程法规",
       "credits": 1.0,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         5
       ],
@@ -879,8 +879,8 @@
       "code": "T141019",
       "name": "给排水工程专业英语",
       "credits": 1.0,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         6
       ],
@@ -890,8 +890,8 @@
       "code": "T141023",
       "name": "城市水系统智能化应用",
       "credits": 0.5,
-      "category": "专业选修",
-      "elective": true,
+      "category": "必修",
+      "elective": false,
       "terms": [
         7
       ],

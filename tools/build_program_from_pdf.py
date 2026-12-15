@@ -69,15 +69,41 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", "", (text or "").replace("\n", ""))
 
 
+CN_TERM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8}
+
+
 def parse_terms(raw: str) -> list[int]:
-    """"1" → [1]；"1-4" → [1,2,3,4]；"1-8" → [1..8]。"""
+    """把「开课学期」单元格解析成学期列表。
+
+    官方文件里的写法比想象的多：
+        "1"、"1-4"、"1-8"            单学期 / 区间
+        "7/8"、"7、8"、"7,8"         多个学期（」或「）
+        "三"                         中文数字
+        "第1-5学期机动开设"           带修饰语
+    只认「1」这一种会漏掉 45 门必修课的开课学期（专业实习是 "7/8"）。
+    """
     raw = clean(raw)
-    m = re.fullmatch(r"(\d)\s*-\s*(\d)", raw)
+    if not raw:
+        return []
+    if raw in CN_TERM:
+        return [CN_TERM[raw]]
+
+    # 区间：1-4 / 1—4 / 1~4 / 1至4。上界须 ≤ 8，否则不是学期
+    # （「1-24」出现在学期列里，但它表示周次，不能当学期）。
+    m = re.search(r"(\d+)\s*[-—~至]\s*(\d+)", raw)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
-        return list(range(a, b + 1)) if a <= b else [a]
-    m = re.fullmatch(r"\d", raw)
-    return [int(raw)] if m else []
+        if a <= b <= 8:
+            return list(range(a, b + 1))
+        return []
+
+    # 分隔符分隔的多个学期
+    out = []
+    for part in re.split(r"[/、,，]+", raw):
+        part = part.strip()
+        if re.fullmatch(r"\d", part):
+            out.append(int(part))
+    return sorted(set(out))
 
 
 def split_pages(spec: str) -> range:
@@ -117,10 +143,15 @@ def extract_courses(pdf_path: Path, pages: range) -> tuple[list[dict], list[str]
     required: dict[str, float] = {}
 
     with pdfplumber.open(str(pdf_path)) as pdf:
+        # 先把**所有页**的类别标题收集成一个带页码的有序列表。
+        #
+        # 为什么不能按页收集：有的小标题印在页末，它对应的表格却从下一页开始
+        # （金融数学的「专业核心课 22.5 学分」就是这样）。按页收集时，
+        # 下一页的表格找不到"位于其上方的标题"，那条要求就漏记了——
+        # 表现为「必修池 56 > 要求 33.5」这种假异常。
+        all_heads: list[tuple[int, float, str, float | None]] = []
         for idx in pages:
             page = pdf.pages[idx]
-            # 本页所有类别标题及其 y 坐标
-            heads = []
             for y, text in page_lines(page):
                 s = text.strip()
                 m = CAT_HEAD.match(s)
@@ -131,15 +162,22 @@ def extract_courses(pdf_path: Path, pages: range) -> tuple[list[dict], list[str]
                 label = re.sub(r"\s*\d+(?:\.\d+)?\s*学分.*$", "", m.group(2)).strip()
                 label = re.sub(r"^(至少选|至少|不少于)", "", label).strip()
                 req = REQ_CREDITS.search(s)
-                heads.append((y, label, float(req.group(1)) if req else None))
+                all_heads.append((idx, y, label, float(req.group(1)) if req else None))
 
+        # 同一个标题可能对应跨页的多张表，但它的学分要求只该记一次
+        counted_heads: set[tuple[int, float]] = set()
+
+        for idx in pages:
+            page = pdf.pages[idx]
             for table in page.find_tables():
                 top = table.bbox[1]
-                above = [h for h in heads if h[0] <= top]
+                above = [h for h in all_heads if (h[0], h[1]) <= (idx, top)]
                 if above:
-                    _, label, req = above[-1]
+                    hidx, hy, label, req = above[-1]
                     category = label
-                    if req is not None:
+                    key = (hidx, hy)
+                    if req is not None and key not in counted_heads:
+                        counted_heads.add(key)
                         required[to_category(label)] = round(
                             required.get(to_category(label), 0) + req, 1)
 

@@ -911,7 +911,11 @@
       "credits": 3.0,
       "category": "实践",
       "elective": false,
-      "terms": [],
+      "terms": [
+        3,
+        4,
+        5
+      ],
       "prerequisites": []
     },
     {
