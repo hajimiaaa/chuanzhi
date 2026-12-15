@@ -22,7 +22,6 @@ import { MajorPicker } from '@/components/MajorPicker'
 import { RulesView } from '@/components/RulesView'
 import { StatTiles } from '@/components/StatTiles'
 import { TermBoard } from '@/components/TermBoard'
-import { UnplacedPanel } from '@/components/UnplacedPanel'
 import { useHealth } from '@/hooks/useHealth'
 import { useProgram } from '@/hooks/useProgram'
 import { useValidation } from '@/hooks/useValidation'
@@ -252,6 +251,14 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
     },
     [dispatch],
   )
+  /** 顶栏的专业名可点：滚到页面底部的专业选择器并聚焦搜索框 */
+  const goToPicker = useCallback(() => {
+    document.getElementById('major-picker')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    window.setTimeout(() => {
+      document.getElementById('major-picker-search')?.focus()
+    }, 350)
+  }, [])
+
   const scrollToTerm = useCallback((term: number) => {
     document
       .querySelector(`[data-term="${term}"]`)
@@ -372,6 +379,7 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
         onReset={() => dispatch({ type: 'RESET_TO_SAMPLE' })}
         onClear={() => dispatch({ type: 'CLEAR' })}
         onExplain={() => setExplainOpen(true)}
+        onSwitchProgram={goToPicker}
       />
 
       <div className="shell__body">
@@ -402,14 +410,6 @@ function Workbench({ currentId, programs, majors, onPick, onRefreshPrograms, hea
               .filter((x) => x.have < x.need)}
           />
 
-          <UnplacedPanel
-            program={program}
-            items={history.current.items}
-            onAdd={(courseCode, term) => {
-              setTouched(true)
-              dispatch({ type: 'ADD_COURSE', courseCode, term })
-            }}
-          />
 
           <div className="panel">
             <div className="panel__head">

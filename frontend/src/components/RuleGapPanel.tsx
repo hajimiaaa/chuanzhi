@@ -28,7 +28,7 @@ export function RuleGapPanel({ gaps, activeCategory }: Props) {
       </header>
 
       <p className="muted tiny gap__intro">
-        这些问题校级通知回答不了。标出来，比编一个数字有用。
+        这份文件回答不了这些问题。标出来，比编一个数字有用。
       </p>
 
       {gaps.map((gap) => (

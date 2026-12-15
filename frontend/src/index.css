@@ -136,6 +136,35 @@ button {
   flex: 1;
 }
 
+/* 顶栏的专业名可点：点了会滚到页面底部的专业选择器 */
+.shell__program {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.shell__program:hover {
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.shell__program-switch {
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
 .shell__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;

@@ -6,7 +6,7 @@
  *     一旦视觉上压过原文，产品就变成了"我们替你解读" —— 那是这个项目明确不做的。
  *  2. **缺口不混进条款列表**：右侧独立成块，位置与语义对应 ConflictPanel 的 BoundaryNotes。
  *     它不随筛选隐藏 —— 那正是认知入口最该被看见的东西。
- *  3. **过滤后的 0 是合法结果，不是错误**：显示「这一类通知里没有条款」并指向缺口，
+ *  3. **过滤后的 0 是合法结果，不是错误**：显示「这份文件里这一类没有条款」并指向缺口，
  *     而不是空列表或 404。`stats` 始终描述整份文件，所以要把「3 条 / 全文 17 条」写清楚，
  *     否则看起来像 bug。
  */
@@ -159,13 +159,13 @@ export function RulesView() {
         {groups.length === 0 ? (
           <div className="panel">
             <div className="rules__empty">
-              <div className="rules__empty-title">这一类通知里没有条款</div>
+              <div className="rules__empty-title">这份文件里这一类没有条款</div>
               {category && (
                 <p className="muted small">{CATEGORY_QUESTION[category]}</p>
               )}
               {category && gaps.has(category) ? (
                 <p className="muted tiny">
-                  不是我们漏了，是校级通知本身没规定。原因与去处见右侧「查不到的类别」。
+                  不是我们漏了，是这份文件本身没规定。原因与去处见右侧「查不到的类别」。
                 </p>
               ) : (
                 <p className="muted tiny">换一个类别，或点「全部」看完整条款。</p>

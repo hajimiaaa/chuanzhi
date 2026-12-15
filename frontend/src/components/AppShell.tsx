@@ -31,6 +31,8 @@ interface Props {
   onReset: () => void
   onClear: () => void
   onExplain: () => void
+  /** 跳到页面底部的专业选择器（顶栏的专业名可点） */
+  onSwitchProgram?: () => void
 }
 
 export function AppShell({
@@ -46,6 +48,7 @@ export function AppShell({
   onReset,
   onClear,
   onExplain,
+  onSwitchProgram,
 }: Props) {
   const mock = health?.llm.mode === 'mock'
   const onPlan = view === 'plan'
@@ -69,9 +72,20 @@ export function AppShell({
 
       {onPlan && program && (
         <>
-          <span className="secondary small">
-            {program.name} · {program.college}
-          </span>
+          {onSwitchProgram ? (
+            <button
+              className="shell__program"
+              onClick={onSwitchProgram}
+              title="点击切换专业"
+            >
+              {program.name} · {program.college}
+              <span className="shell__program-switch">切换</span>
+            </button>
+          ) : (
+            <span className="secondary small">
+              {program.name} · {program.college}
+            </span>
+          )}
           {program.data_status === 'sample' && (
             <span className="badge badge--sample" title={program.note}>
               样例数据

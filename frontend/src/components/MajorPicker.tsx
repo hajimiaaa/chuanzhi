@@ -127,13 +127,14 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
   const imported = programs.filter((p) => p.college === '用户上传')
 
   return (
-    <div className="picker">
+    <div className="picker" id="major-picker">
       <div className="picker__head">
         <span className="panel__title">专业（{doc.stats.majors}）</span>
         <span className="badge badge--mono">{doc.source.school}</span>
       </div>
 
       <input
+        id="major-picker-search"
         className="picker__search"
         type="search"
         placeholder="搜索专业或学院…"

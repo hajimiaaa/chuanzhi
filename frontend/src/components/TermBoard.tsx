@@ -163,6 +163,9 @@ export function TermBoard({
         setOverTerm(null)
       }}
     >
+      {/* 托盘在板子之前：移除的课要能立刻看见，不用滚过 8 个学期去找 */}
+      <LunchTray unplaced={unplaced} unscheduled={unscheduled} />
+
       <div className="board">
         {Array.from({ length: program.total_terms }, (_, i) => i + 1).map((term) => (
           <TermLane
@@ -182,8 +185,6 @@ export function TermBoard({
           />
         ))}
       </div>
-
-      <LunchTray unplaced={unplaced} unscheduled={unscheduled} />
 
       <DragOverlay dropAnimation={null}>
         {activeCourse ? (
