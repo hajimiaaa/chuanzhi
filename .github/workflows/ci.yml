@@ -1,12 +1,12 @@
 # 课径 CoursePath —— 持续集成
 #
-# 这台机器只做三件事，但三件都是"人不一定记得跑"的：
+# 这台机器做四件事，都是"人不一定记得跑"的：
 #   1. 零依赖校验（故意放在装依赖**之前**，顺带证明那条独立复现链是真的）
 #   2. 文档数字一致性（本项目两次留过过期数字：67 passed、遗留的 9 个接口）
 #   3. 后端单测 + 前端 typecheck/单测
+#   4. 端到端冒烟（Playwright）：真实起前后端，走一遍选专业 → 拖课 → 补修 → 规则问答
 #
-# 不做的：端到端 UI 测试、部署。前者没有稳定的无头浏览器方案，
-# 后者需要账号与域名，不适合放在公开仓库的 CI 里。
+# 不做的：部署（需要账号与域名，不适合放在公开仓库的 CI 里）。
 
 name: CI
 
@@ -70,3 +70,54 @@ jobs:
       - name: 单测
         working-directory: frontend
         run: npm test
+
+  e2e:
+    name: 端到端冒烟（Playwright）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 安装后端依赖
+        run: pip install -r backend/requirements.txt
+
+      - name: 安装前端依赖
+        working-directory: frontend
+        run: npm ci
+
+      - name: 安装 Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      # 用 preview 而不是 dev：preview 不弹浏览器，且产物与部署一致
+      - name: 构建前端
+        working-directory: frontend
+        env:
+          VITE_API_BASE: "http://127.0.0.1:8000"
+        run: npm run build
+
+      - name: 启动后端与前端
+        run: |
+          (cd backend && nohup python -m uvicorn app.main:app --port 8000 > /tmp/kepath-backend.log 2>&1 &)
+          (cd frontend && nohup npx vite preview --port 5173 --strictPort > /tmp/kepath-frontend.log 2>&1 &)
+
+      - name: 端到端冒烟
+        working-directory: frontend
+        run: npm run e2e
+
+      - name: 失败时上传截图
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-failure
+          path: frontend/e2e-failure.png
+          if-no-files-found: ignore

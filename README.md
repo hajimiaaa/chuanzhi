@@ -114,6 +114,8 @@ npm run dev          # → http://localhost:5173
 ```bash
 npm run typecheck    # 类型检查
 npm test             # 前端单测（reducer / SSE 解帧 / 本地预判 / 规则登记表 / 成绩单 / 专业匹配）
+npm run e2e          # 端到端冒烟（先起后端 :8000 与前端 :5173；首次需 npx playwright install chromium，
+                     # Windows 上没装 Chromium 时会自动回退到系统 Edge）
 npm run build        # 生产构建，可核实产物体积
 ```
 
@@ -170,6 +172,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   ├── pytest.ini
 │   └── requirements.txt
 ├── frontend/                React 前端
+│   ├── e2e/smoke.mjs        Playwright 端到端冒烟（CI 里真实起前后端跑一遍）
 │   ├── src/
 │   │   ├── api/             类型契约 · HTTP 客户端 · SSE 读取（stream.ts 最易出错）
 │   │   ├── state/           规划状态的纯 reducer + Context（可单测）
@@ -205,7 +208,7 @@ curl -N -X POST http://127.0.0.1:8000/api/llm/explain/stream \
 │   ├── 备赛手册.md           赛事规则、评分表、关键日期、留痕流程
 │   ├── 开发日志.md           每轮迭代的人工复盘
 │   ├── 技术文档.md           意图控制策略、架构决策、可复现性论证
-│   ├── 技术文档.pdf          提交用 PDF（20 页，由 tools/build_tech_pdf.py 生成）
+│   ├── 技术文档.pdf          提交用 PDF（21 页，由 tools/build_tech_pdf.py 生成）
 │   └── 作品介绍.pdf          提交用 PDF（11 页，含作品图片）
 ├── .env.example
 └── .gitignore
@@ -271,6 +274,7 @@ py -3.11 tools/build_program_from_pdf.py \
 | 零依赖数据校验 | 三个脚本：培养方案、转专业规则、文档数字一致性 |
 | 后端 | 201 项单测 |
 | 前端 | typecheck + 107 项单测（含"51 份官方方案都能被点到"的真实数据防回归） |
+| 端到端冒烟 | Playwright：真实起前后端，走一遍首次选专业 → 计算机（云计算）→ 拖错课 → 补修粘贴 → 规则切换与带引用问答 |
 
 **零依赖那一步刻意排在 `pip install` 之前**——它同时证明了
 「评委不装 fastapi、不开 venv 也能跑通这条复现链」这句话不是修辞。

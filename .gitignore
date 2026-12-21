@@ -63,3 +63,6 @@ ai打分/
 
 # pytest 临时目录（上传接口测试会在 backend/ 下建临时目录）
 pytest-of-*/
+
+# Playwright 端到端失败截图
+frontend/e2e-failure.png
