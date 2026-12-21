@@ -76,3 +76,11 @@ class SuggestIn(BaseModel):
 
     program_id: str
     max_credits_per_term: float | None = None
+
+
+class RuleAskIn(BaseModel):
+    """规则问答：只要一句自然语言问题，检索范围是 data/rules/ 全部文件。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    question: str

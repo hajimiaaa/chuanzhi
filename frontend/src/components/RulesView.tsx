@@ -14,6 +14,7 @@
 import { useState } from 'react'
 
 import type { RuleCategory } from '@/api/types'
+import { RuleAskPanel } from '@/components/RuleAskPanel'
 import { RuleGapPanel } from '@/components/RuleGapPanel'
 import { RuleProvisionCard } from '@/components/RuleProvisionCard'
 import { useRuleDoc, useRuleList } from '@/hooks/useRules'
@@ -78,6 +79,8 @@ export function RulesView() {
   return (
     <div className={`shell__body ${rule.loading ? 'rules--loading' : ''}`}>
       <main className="shell__main">
+        <RuleAskPanel docCount={list.items.length} />
+
         {list.items.length > 1 && (
           <div className="rules__docs" role="group" aria-label="切换规则文件">
             {list.items.map((item) => (

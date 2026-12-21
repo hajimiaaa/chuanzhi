@@ -327,6 +327,51 @@ export interface RuleListResponse {
   items: RuleSummary[]
 }
 
+// ---------- 规则问答（POST /api/rules/ask）----------
+
+export interface RuleAskCitation {
+  doc_id: string
+  doc_title: string
+  doc_type: RuleDocType
+  provision_id: string
+  category: RuleCategory
+  category_label: string
+  clause: string
+  quote: string
+  verdict: RuleVerdict
+  verdict_label: string
+  defers_to: string
+}
+
+export interface RuleAskGap {
+  doc_id: string
+  doc_title: string
+  category: RuleCategory
+  category_label: string
+  status: RuleGapStatus
+  detail: string
+  evidence_clause: string
+  where_to_find: string
+  absent_keywords: string[]
+}
+
+export interface RuleAskResponse {
+  question: string
+  matched: boolean
+  category: RuleCategory | null
+  categories: RuleCategory[]
+  category_label: string
+  /** 确定性模板生成的完整回答（无 Key 时直接展示它） */
+  answer: string
+  citations: RuleAskCitation[]
+  gaps: RuleAskGap[]
+  confirmation: string[]
+  provider: string
+  /** 有真实 Key 时模型整理的文本；mock 模式为空串 */
+  llm_text: string
+  llm_error: string
+}
+
 // ---------- 补修/重修清单（POST /api/plan/credit-gap）----------
 //
 // 这是「学分折抵」里**不需要认定办法**的那一半：课号对得上的算得出来，

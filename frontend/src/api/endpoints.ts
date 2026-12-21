@@ -16,6 +16,7 @@ import type {
   PlanIn,
   Program,
   ProgramListResponse,
+  RuleAskResponse,
   RuleCategory,
   RuleDoc,
   RuleListResponse,
@@ -75,6 +76,13 @@ export const getRule = (
   const query = category ? `?category=${encodeURIComponent(category)}` : ''
   return getJson<RuleDoc>(`/api/rules/${encodeURIComponent(ruleId)}${query}`, options)
 }
+
+/**
+ * 规则问答：后端检索全部规则文件并返回「条号 + 逐字引用」或缺口。
+ * 无 Key 时是确定性模板；有 Key 时 `llm_text` 是基于命中材料的整理，引文仍以 citations 为准。
+ */
+export const askRules = (question: string, options?: RequestOptions) =>
+  postJson<RuleAskResponse>('/api/rules/ask', { question }, options)
 
 /**
  * 上传培养方案 PDF。用 raw body（application/pdf）而不是 multipart，

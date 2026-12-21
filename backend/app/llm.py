@@ -205,6 +205,60 @@ def explain_conflicts(program, conflicts, provider: Provider | None = None) -> d
     return {"provider": provider.name, "text": text, "error": error}
 
 
+RULE_QA_SYSTEM_PROMPT = (
+    "你是转专业规则查询助手。只能使用用户消息里提供的条款与缺口作答，"
+    "不得使用任何未提供的信息、常识或推测。严格输出四行，每行以标签开头：\n"
+    "结论：……\n"
+    "依据：……（写明条号并逐字引用原文）\n"
+    "还需要确认：……\n"
+    "未覆盖：……\n"
+    "如果提供的材料不足以回答，结论写「校级文件没写」，"
+    "未覆盖写出去哪里查。不要输出 Markdown 标题或额外说明。"
+)
+
+
+def build_rule_qa_prompt(result: dict) -> str:
+    """把检索结果拼成 prompt。**citations + gaps 是唯一上下文**，没有别的。"""
+    lines = [f"学生问题：{result['question']}", "", "检索命中的条款（唯一可用上下文）："]
+    citations = result.get("citations") or []
+    if citations:
+        for citation in citations:
+            extra = f"（指向：{citation['defers_to']}）" if citation.get("defers_to") else ""
+            lines.append(
+                f"- 《{citation['doc_title']}》{citation['clause']}"
+                f"（{citation['verdict_label']}）：{citation['quote']}{extra}"
+            )
+    else:
+        lines.append("（没有命中任何条款）")
+    gaps = result.get("gaps") or []
+    if gaps:
+        lines.append("")
+        lines.append("校级文件未规定的部分：")
+        for gap in gaps:
+            lines.append(
+                f"- {gap['category_label']}（《{gap['doc_title']}》）：{gap['detail']} "
+                f"去向：{gap['where_to_find']}"
+            )
+    lines.append("")
+    lines.append("只能根据以上材料回答；材料不足就明确说校级文件没写。")
+    return "\n".join(lines)
+
+
+def compose_rule_answer(result: dict, provider: Provider | None = None) -> dict:
+    """有真实 Key 时，把命中的条款/缺口交给模型写成通顺的话。失败则回退确定性模板。"""
+    provider = provider or get_provider()
+    prompt = build_rule_qa_prompt(result)
+    try:
+        text = provider.complete(prompt, system=RULE_QA_SYSTEM_PROMPT)
+        return {"provider": provider.name, "llm_text": text, "llm_error": ""}
+    except (urllib.error.URLError, OSError, KeyError, ValueError, TimeoutError) as exc:
+        return {
+            "provider": provider.name,
+            "llm_text": "",
+            "llm_error": f"大模型调用失败，已使用确定性检索模板：{exc}",
+        }
+
+
 def severity_counts(conflicts) -> dict:
     counts = {SEVERITY_ERROR: 0, SEVERITY_WARNING: 0, SEVERITY_INFO: 0}
     for conflict in conflicts:

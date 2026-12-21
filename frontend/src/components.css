@@ -2044,3 +2044,93 @@
   color: #b3261e;
   line-height: 1.5;
 }
+
+/* ---------- 规则问答（认知入口） ---------- */
+
+.rule-ask__form {
+  display: flex;
+  gap: var(--gap-sm);
+  align-items: center;
+}
+
+.rule-ask__input {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--page-plane);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 13px;
+}
+
+.rule-ask__examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.rule-ask__error {
+  margin-top: 8px;
+  color: #b3261e;
+}
+
+.rule-ask__result {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-ask__answer {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.rule-ask__block-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.rule-ask__block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-ask__cite {
+  border-left: 3px solid var(--cat-required);
+  padding: 4px 10px;
+  background: var(--page-plane);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.rule-ask__cite-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.rule-ask__quote {
+  margin: 0 0 2px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rule-ask__gap {
+  border-left: 3px solid var(--status-warning);
+  padding: 4px 10px;
+  background: var(--page-plane);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.rule-ask__confirm {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+}

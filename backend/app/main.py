@@ -24,10 +24,11 @@ from fastapi.responses import StreamingResponse
 from app import __version__
 from app.config import cors_origins
 from app.constraints import check_all, summarize
-from app.llm import explain_conflicts, get_provider, stream_conflicts
+from app.llm import compose_rule_answer, explain_conflicts, get_provider, stream_conflicts
 from app.models import CompletedCourse, Plan
 from app.planner import analyze_credits, plan_completion_order
-from app.schemas import CreditGapIn, ExplainIn, PlanIn, RuleCategory, SuggestIn
+from app.rule_qa import answer_rule_question
+from app.schemas import CreditGapIn, ExplainIn, PlanIn, RuleAskIn, RuleCategory, SuggestIn
 from app.sse import SSE_HEADERS, STREAM_MEDIA_TYPE, sse_event
 from app.store import (
     DataError,
@@ -36,6 +37,7 @@ from app.store import (
     load_majors,
     load_program,
     load_rule,
+    load_rules,
 )
 
 app = FastAPI(
@@ -194,6 +196,33 @@ def get_rule(
         ]
         payload["filter"] = {"category": category.value, "matched": len(payload["provisions"])}
     return payload
+
+
+@app.post("/api/rules/ask", summary="规则问答（只引用原文条款，查不到落到缺口）", tags=["规则"])
+def ask_rules(body: RuleAskIn):
+    """带引用的问答：命中给条号 + 逐字引用，不命中落到 `gaps`（校级文件没写、去哪里查）。
+
+    检索与作答模板是确定性的（`rule_qa.py`，零依赖、有单测）——
+    无 API Key 时这就是最终答案；有 Key 时再把命中的条款/缺口作为**唯一上下文**
+    交给模型写成通顺的话，引文仍以 citations 为准。
+    """
+    question = body.question.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="问题不能为空")
+    if len(question) > 500:
+        raise HTTPException(status_code=422, detail="问题太长（最多 500 字）")
+    try:
+        rules = load_rules()
+    except DataError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+
+    result = answer_rule_question(rules, question)
+    provider = get_provider()
+    if provider.name == "mock":
+        result["provider"] = provider.name
+    else:
+        result.update(compose_rule_answer(result, provider))
+    return result
 
 
 @app.get("/api/programs/{program_id}/sample-plan", summary="开箱即用的样例规划", tags=["规划"])
