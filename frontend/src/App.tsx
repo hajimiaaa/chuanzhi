@@ -48,6 +48,9 @@ export default function App() {
   const [majors, setMajors] = useState<MajorsDoc | null>(null)
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [loadError, setLoadError] = useState('')
+  // 首次进入（本地没有记录过专业）不默认替用户选「产品设计」，而是先让用户选专业；
+  // 这个开关允许还没选专业时先看「转专业规则」（认知入口不依赖培养方案）。
+  const [landingRules, setLandingRules] = useState(false)
 
   useEffect(() => {
     if (health.status !== 'ok') return
@@ -62,10 +65,11 @@ export default function App() {
         setPrograms(list.items)
         setMajors(doc)
         setLoadError('')
-        // 优先用上次选的专业；它已不存在（被删/改名）时退回第一个
+        // 优先用上次选的专业；没有记录时**不默认**替用户选第一个专业，
+        // 而是停在选专业页（评审实测：默认给「产品设计」会让人以为网站没有自己的专业）
         const saved = localStorage.getItem(PROGRAM_KEY)
         const restored = saved && list.items.some((item) => item.id === saved) ? saved : null
-        setCurrentId((current) => current ?? restored ?? list.items[0]?.id ?? null)
+        setCurrentId((current) => current ?? restored ?? null)
       })
       .catch((cause: unknown) => {
         if (controller.signal.aborted) return
@@ -98,7 +102,7 @@ export default function App() {
             <span className="muted small">正在连接后端…</span>
           </div>
         )}
-        {health.status === 'ok' && (!currentId || !majors) && (
+        {health.status === 'ok' && !majors && (
           <>
             <div className="shell__bar">
               <h1 className="shell__title">课径 CoursePath</h1>
@@ -108,6 +112,55 @@ export default function App() {
               <div className="panel" style={{ margin: 24 }}>
                 <p className="secondary small">{loadError}</p>
               </div>
+            )}
+          </>
+        )}
+        {health.status === 'ok' && majors && !currentId && (
+          <>
+            <header className="shell__bar">
+              <h1 className="shell__title">课径 CoursePath</h1>
+              <span className="muted small">
+                {landingRules ? '转专业之前，先查清规则' : '先选你的专业'}
+              </span>
+              <span className="shell__spacer" />
+              <button className="btn tiny" onClick={() => setLandingRules((open) => !open)}>
+                {landingRules ? '← 返回选择专业' : '不选专业，先查转专业规则 →'}
+              </button>
+              <span className="badge badge--mono">
+                {!health.data || health.data.llm.mode === 'mock'
+                  ? 'LLM: mock'
+                  : `LLM: ${health.data.llm.provider}`}
+              </span>
+            </header>
+            {landingRules ? (
+              <RulesView />
+            ) : (
+              <main className="landing">
+                <div className="landing__intro">
+                  <h2 className="landing__title">你是哪个专业的？</h2>
+                  <p className="secondary small">
+                    培养方案、学分进度、补修核算都按你选的专业来算。
+                    已接入教务处公示的 2023 级培养方案；找不到自己的专业可以上传 PDF，
+                    或者先看转专业规则。
+                  </p>
+                  <p className="muted tiny">
+                    选过一次之后会记住，下次打开直接进入。
+                  </p>
+                </div>
+                <div className="landing__picker">
+                  <MajorPicker
+                    doc={majors}
+                    programs={programs}
+                    currentId={null}
+                    showAll
+                    onPick={setCurrentId}
+                    onImported={(summary) => {
+                      refreshPrograms()
+                      setCurrentId(summary.id)
+                    }}
+                  />
+                </div>
+              </main>
             )}
           </>
         )}

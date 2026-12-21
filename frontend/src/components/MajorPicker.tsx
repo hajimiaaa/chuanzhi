@@ -3,6 +3,9 @@
  *
  * 只有已经接入培养方案的专业可选 —— 其余明确标注「培养方案未接入」，
  * 而不是隐藏。让"我们覆盖了什么、没覆盖什么"一眼可见。
+ *
+ * 匹配逻辑抽到了 `lib/programIndex.ts`（纯函数，有单测）：
+ * 同名多方向全部保留、样例不抢目录 key、目录未列的官方方案单独成段。
  */
 
 import { useMemo, useRef, useState } from 'react'
@@ -10,6 +13,12 @@ import { useMemo, useRef, useState } from 'react'
 import { describeError } from '@/api/client'
 import { importProgram } from '@/api/endpoints'
 import type { MajorsDoc, ProgramSummary } from '@/api/types'
+import {
+  buildCatalogRows,
+  buildProgramIndex,
+  findUnlisted,
+  normalizeMajorName,
+} from '@/lib/programIndex'
 
 interface Props {
   doc: MajorsDoc
@@ -18,10 +27,20 @@ interface Props {
   onPick: (programId: string) => void
   /** 上传解析成功后回调：App 需要刷新方案列表并切到新方案 */
   onImported: (summary: ProgramSummary) => void
+  /** 首次进入的选专业页：列出目录全部 108 个专业（未接入的置灰），列表拉高 */
+  showAll?: boolean
 }
 
-export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Props) {
+export function MajorPicker({
+  doc,
+  programs,
+  currentId,
+  onPick,
+  onImported,
+  showAll = false,
+}: Props) {
   const [query, setQuery] = useState('')
+  const [expanded, setExpanded] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
@@ -50,84 +69,27 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
     }
   }
 
-  // 两级索引：
-  //   exact —— 「学院|专业名」，最可靠
-  //   base  —— 只按专业名，跨学院兜底
-  //
-  // 为什么需要兜底：培养方案是 2023 级、专业目录是 2024 级，
-  // 两年之间院系调整过——「人工智能 / 物联网工程 / 数据科学与大数据技术」
-  // 在方案里挂在信息科学与工程学院，在目录里已经划到人工智能学院。
-  // 只按「学院|专业」精确匹配，这些专业永远显示「未接入」。
-  const index = useMemo(() => {
-    const exact = new Map<string, ProgramSummary>()
-    const base = new Map<string, ProgramSummary[]>()
-    for (const summary of programs) {
-      // 3+2 与专科不是四年制本科，不能挂到目录里的同名专业上
-      if (summary.total_terms !== 8) continue
-      // 去掉「专业」后缀与方向括号：
-      // 「计算机科学与技术（云计算）专业」→「计算机科学与技术」
-      const bare = summary.name.replace(/专业$/, '').replace(/[（(].*?[)）]/g, '')
-      const key = `${summary.college}|${bare}`
-      if (!exact.has(key)) exact.set(key, summary)
-      const list = base.get(bare) ?? []
-      list.push(summary)
-      base.set(bare, list)
-    }
-    return { exact, base }
-  }, [programs])
+  const index = useMemo(() => buildProgramIndex(programs), [programs])
+  const rows = useMemo(() => buildCatalogRows(doc, index), [doc, index])
+  const unlisted = useMemo(() => findUnlisted(doc, index), [doc, index])
 
-  /**
-   * 兜底匹配：只认「去掉括号后同名，且**本身不是特殊学制**」的专业。
-   *
-   * 不能无条件按裸名匹配 —— 目录里 `计算机科学与技术` / `（春季）` / `(专升本)` 是
-   * 三个不同的招生口径，把它们都标成"已接入培养方案"是错的（而且它们本来就
-   * 不在"可转专业"的范围内，见《通知》的不得转专业条款）。
-   */
-  const matchProgram = (college: string, majorName: string, tags?: string[]) => {
-    if (tags && tags.length > 0) return undefined   // （春季）/（专升本）等特殊招生口径不匹配
-    const bare = majorName.replace(/[（(].*?[)）]/g, '')
+  const needle = query.trim().toLowerCase()
+  const hit = (text: string) => !needle || text.toLowerCase().includes(needle)
 
-    // ① 同学院 + 同名
-    const hit = index.exact.get(`${college}|${majorName}`) ?? index.exact.get(`${college}|${bare}`)
-    if (hit) return hit
+  const visibleRows = rows.filter((row) => hit(`${row.college}${row.major}`))
+  const readyRows = visibleRows.filter((row) => row.programs.length > 0)
+  const uncoveredRows = showAll ? visibleRows.filter((row) => row.programs.length === 0) : []
+  const visibleUnlisted = unlisted.filter((p) => hit(`${p.college}${p.name}`))
+  const visibleDemos = index.demos.filter((p) => hit(`${p.college}${p.name}`))
 
-    // ② 跨学院按专业名兜底（应对 2023→2024 的院系调整）。
-    //    同一个专业名可能有多个方案（如「计算机科学与技术」的三个方向），
-    //    取第一个——名字里带着方向，用户点进去能看到是哪个。
-    const same = index.base.get(majorName) ?? index.base.get(bare)
-    return same?.[0]
-  }
-
-  const rows = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    const out: { key: string; college: string; campus: string; major: string; level: string; program?: ProgramSummary }[] = []
-    for (const college of doc.colleges) {
-      for (const major of college.majors) {
-        if (needle) {
-          const haystack = `${college.name}${major.name}`.toLowerCase()
-          if (!haystack.includes(needle)) continue
-        }
-        out.push({
-          key: `${college.name}|${major.name}`,
-          college: college.name,
-          campus: college.campus,
-          major: major.name,
-          level: major.level,
-          program: matchProgram(college.name, major.name, major.tags),
-        })
-      }
-    }
-    return out
-    // matchProgram 依赖 programs，后者已进依赖数组
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc, query, index])
-
-  const ready = rows.filter((r) => r.program)
   // 用户上传的方案：college 是「用户上传」，与专业目录不对应，单独成段
   const imported = programs.filter((p) => p.college === '用户上传')
 
+  const programMeta = (summary: ProgramSummary) =>
+    `${summary.total_min_credits} 学分 · ${summary.course_count} 门`
+
   return (
-    <div className="picker" id="major-picker">
+    <div className={`picker ${showAll ? 'picker--landing' : ''}`} id="major-picker">
       <div className="picker__head">
         <span className="panel__title">专业（{doc.stats.majors}）</span>
         <span className="badge badge--mono">{doc.source.school}</span>
@@ -188,13 +150,70 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
       )}
 
       <div className="picker__list" role="listbox" aria-label="专业列表">
-        {ready.length === 0 && rows.length > 0 && (
+        {readyRows.length === 0 && !showAll && visibleRows.length > 0 && (
           <div className="muted small" style={{ padding: '8px 4px' }}>
             没有已接入培养方案的专业
           </div>
         )}
-        {ready.map((row) => {
-          const summary = row.program!
+
+        {readyRows.map((row) => {
+          const [first, ...rest] = row.programs
+          // 同名多方向：点目录项展开，每个方向都能单独点进去
+          if (rest.length > 0) {
+            const open = expanded === row.key
+            const active = row.programs.some((p) => p.id === currentId)
+            return (
+              <div key={row.key} className="picker__group">
+                <button
+                  role="option"
+                  aria-selected={active}
+                  aria-expanded={open}
+                  className={`picker__item ${active ? 'picker__item--active' : ''}`}
+                  onClick={() => setExpanded(open ? null : row.key)}
+                >
+                  <span className="picker__item-name">
+                    {row.major}
+                    <span className="picker__caret">{open ? '▾' : '▸'}</span>
+                  </span>
+                  <span className="picker__item-meta muted tiny">
+                    {row.college} · {row.campus}
+                  </span>
+                  <span className="picker__item-tail">
+                    <span className="badge">{row.programs.length} 个方向</span>
+                  </span>
+                </button>
+                {open && (
+                  <div className="picker__children">
+                    {row.programs.map((summary) => (
+                      <button
+                        key={summary.id}
+                        role="option"
+                        aria-selected={summary.id === currentId}
+                        className={`picker__item picker__item--child ${
+                          summary.id === currentId ? 'picker__item--active' : ''
+                        }`}
+                        onClick={() => onPick(summary.id)}
+                      >
+                        <span className="picker__item-name">
+                          {summary.name.replace(/专业$/, '')}
+                        </span>
+                        <span className="picker__item-meta muted tiny">
+                          {normalizeMajorName(summary.name) === row.major
+                            ? `${summary.college} · 官方培养方案`
+                            : `${summary.college}`}
+                        </span>
+                        <span className="picker__item-tail">
+                          <span className="tabular tiny muted">{programMeta(summary)}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          }
+
+          const summary = first
           const active = summary.id === currentId
           return (
             <button
@@ -207,21 +226,97 @@ export function MajorPicker({ doc, programs, currentId, onPick, onImported }: Pr
               <span className="picker__item-name">{row.major}</span>
               <span className="picker__item-meta muted tiny">
                 {row.college} · {row.campus}
+                {summary.name !== row.major && summary.name !== `${row.major}专业`
+                  ? ` · ${summary.name.replace(/专业$/, '')}`
+                  : ''}
               </span>
               <span className="picker__item-tail">
-                {summary.data_status === 'sample' && <span className="badge badge--sample">样例</span>}
-                <span className="tabular tiny muted">{summary.course_count} 门</span>
+                <span className="tabular tiny muted">{programMeta(summary)}</span>
               </span>
             </button>
           )
         })}
 
-        {query && rows.length > ready.length && (
+        {uncoveredRows.length > 0 && (
+          <>
+            <div className="picker__section muted tiny">
+              培养方案未接入（{uncoveredRows.length}）
+            </div>
+            {uncoveredRows.map((row) => (
+              <div
+                key={row.key}
+                role="option"
+                aria-selected={false}
+                aria-disabled="true"
+                className="picker__item picker__item--off"
+              >
+                <span className="picker__item-name">{row.major}</span>
+                <span className="picker__item-meta muted tiny">
+                  {row.college} · {row.campus}
+                </span>
+                <span className="picker__item-tail">
+                  <span className="badge">未接入</span>
+                </span>
+              </div>
+            ))}
+          </>
+        )}
+
+        {query && !showAll && visibleRows.length > readyRows.length && (
           <div className="picker__more muted tiny">
-            另有 {rows.length - ready.length} 个专业匹配，但培养方案尚未接入
+            另有 {visibleRows.length - readyRows.length} 个专业匹配，但培养方案尚未接入
           </div>
         )}
       </div>
+
+      {/* 目录没列、但官方方案确实在：动画 / 金融数学等。
+          2024 目录对它们只列了春季、专升本、专科等特殊口径，不能因此就假装没接入。 */}
+      {visibleUnlisted.length > 0 && (
+        <div className="picker__unlisted">
+          <div className="picker__section muted tiny">
+            已接入 · 目录未单列（{visibleUnlisted.length}）
+          </div>
+          {visibleUnlisted.map((summary) => (
+            <button
+              key={summary.id}
+              role="option"
+              aria-selected={summary.id === currentId}
+              className={`picker__item ${summary.id === currentId ? 'picker__item--active' : ''}`}
+              onClick={() => onPick(summary.id)}
+            >
+              <span className="picker__item-name">{summary.name.replace(/专业$/, '')}</span>
+              <span className="picker__item-meta muted tiny">{summary.college}</span>
+              <span className="picker__item-tail">
+                <span className="tabular tiny muted">{programMeta(summary)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {visibleDemos.length > 0 && (
+        <div className="picker__demos">
+          <div className="picker__section muted tiny">演示样例（非官方）</div>
+          {visibleDemos.map((summary) => (
+            <button
+              key={summary.id}
+              role="option"
+              aria-selected={summary.id === currentId}
+              className={`picker__item ${summary.id === currentId ? 'picker__item--active' : ''}`}
+              onClick={() => onPick(summary.id)}
+            >
+              <span className="picker__item-name">{summary.name}</span>
+              <span className="picker__item-meta muted tiny">
+                {summary.college} · 演示用，不是官方方案
+              </span>
+              <span className="picker__item-tail">
+                <span className="badge badge--sample">样例</span>
+                <span className="tabular tiny muted">{programMeta(summary)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <p className="muted tiny" style={{ marginTop: 8 }}>
         专业目录来源：{doc.source.raw_file}（{doc.source.generator}）
