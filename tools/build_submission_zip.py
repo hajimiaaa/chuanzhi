@@ -36,6 +36,7 @@ SKIP_DIRS = {
     "__pycache__",
     ".pytest_cache",
     ".claude",
+    ".workbuddy",   # 本地 AI 工具的状态目录（已在 .gitignore，打包也要排除）
     "recordings",  # 录屏原片：视频走 B站/抖音链接，不进作品包
     ".idea",
     ".vscode",
