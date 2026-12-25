@@ -78,6 +78,9 @@ def iter_files(root: Path):
         # 桌面截图（表单截图）不是作品材料
         if path.name.startswith("微信图片_"):
             continue
+        # 部署过程的截图含服务器控制台信息（.gitignore 已排除，打包也要排除）
+        if path.parent.name == "服务器" and path.suffix.lower() == ".png":
+            continue
         yield path
 
 
